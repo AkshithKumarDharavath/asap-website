@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+releases/
+.release-*/
+.test-*/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+content-backups/
+src/data/.content-import.lock
+src/data/.content-import-*/
+.build-*/
+dist.previous-*/

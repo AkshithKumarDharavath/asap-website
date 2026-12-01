@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-01",
+  "reviewScope": "Public source review through a web retrieval service. Retrieved/cached content is not a continuous health check. Metadata verification is not an accessibility or pedagogical review, and linked external files are not copied into the backup.",
+  "program": {
+    "title": "Arizona STEM Acceleration Project",
+    "shortName": "ASAP",
+    "summary": "ASAP connects Arizona K–12 educators with STEM teaching resources, professional learning, and program support.",
+    "url": "https://stemteachers.asu.edu/about-asap",
+    "reviewedAt": "2026-12-01",
+    "status": "verified-public-summary",
+    "sourceRefs": [
+      "turn123330186view0"
+    ]
+  },
+  "fellowship": {
+    "title": "APS Foundation ASAP Fellowship",
+    "summary": "The 2026–27 fellowship supports STEM educators through professional learning, lesson development, and classroom projects.",
+    "url": "https://stemteachers.asu.edu/",
+    "reviewedAt": "2026-12-01",
+    "status": "2026-27-announced-window-closed",
+    "applicationsOpen": false,
+    "applicationDeadlineDate": "2026-08-15",
+    "applicationDeadlineTime": null,
+    "cohortStartDate": "2026-07-31",
+    "cohortEndDate": "2027-05-01",
+    "futureApplicationWindow": null,
+    "statusExplanation": "The retrieved ASAP homepage says final applications were received by August 15 and notifications were sent in early September. No future application window was verified. An active funded cohort does not mean applications are open.",
+    "currentFundingCorroborationUrl": "https://news.asu.edu/20261106-arts-humanities-and-education-stem-initiative-boon-arizona-teachers",
+    "sourceRefs": [
+      "turn848055012view0",
+      "turn745505443view0"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "fermentation-bag-lab",
+      "title": "Fermentation in a Bag Lab",
+      "author": "Vicky Manning",
+      "summary": "Compare yeast fermentation across plant materials, graph observations, and connect the results to biofuel production.",
+      "gradeBand": "10",
+      "subject": "Science",
+      "durationMinutes": null,
+      "durationText": "At least two class periods, including overnight fermentation.",
+      "sourceUrl": "https://stemteachers.asu.edu/stem-lesson-plans/fermentation-bag-lab",
+      "resourceUrl": "https://docs.google.com/presentation/d/1nMjyt_Edc3lXRCmX5B7I4Vk8GZUueJCa/edit",
+      "accessibleResourceUrl": "https://docs.google.com/presentation/d/1nMjyt_Edc3lXRCmX5B7I4Vk8GZUueJCa/htmlpresent",
+      "reviewNote": "ASAP lists grade 10 and Vicky Manning. The deck still has a grade-level and author placeholder; review this metadata before official launch.",
+      "sourceRefs": [
+        "turn723499736view0",
+        "turn538020329view0"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "verified-public-metadata",
+      "sample": false,
+      "deadline": null,
+      "publicationRecommendation": "publish-metadata-with-source-and-review-date"
+    },
+    {
+      "slug": "cia-triad-confidentiality",
+      "title": "Introduction to the CIA Triad: Confidentiality, Passwords, and the Longevity of Posted Data",
+      "author": "Jason Scott",
+      "summary": "Explore confidentiality, password choices, and the lasting privacy effects of sharing information online.",
+      "gradeBand": "7–8",
+      "subject": "Computer science",
+      "durationMinutes": null,
+      "durationText": null,
+      "sourceUrl": "https://stemteachers.asu.edu/stem-lesson-plans/introduction-cia-triad-confidentiality-passwords-and-longevity-posted-data",
+      "resourceUrl": "https://docs.google.com/presentation/d/1JNsNp22vyQPEqVjc8s_qaKap6aIyIP_w/edit",
+      "accessibleResourceUrl": "https://docs.google.com/presentation/d/1JNsNp22vyQPEqVjc8s_qaKap6aIyIP_w/htmlpresent",
+      "reviewNote": "Junior high audience and Jason Scott are confirmed in the linked deck. Exact lesson duration is not stated.",
+      "sourceRefs": [
+        "turn723499736view1",
+        "turn538020329view1"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "verified-public-metadata",
+      "sample": false,
+      "deadline": null,
+      "publicationRecommendation": "publish-metadata-with-source-and-review-date"
+    },
+    {
+      "slug": "strawberry-dna-extraction",
+      "title": "Strawberry DNA Extraction",
+      "author": "Jonathan Bailey",
+      "summary": "Extract strawberry DNA and use observations, data, and writing to connect the activity to inheritance.",
+      "gradeBand": "8",
+      "subject": "Science",
+      "durationMinutes": 90,
+      "durationText": "The deck labels its agenda 90 minutes.",
+      "sourceUrl": "https://stemteachers.asu.edu/stem-lesson-plans/strawberry-dna-extraction-0",
+      "resourceUrl": "https://docs.google.com/presentation/d/1tt-DqpShvO_Vp15DLj7LavHvdcjp2KKP/edit",
+      "accessibleResourceUrl": "https://docs.google.com/presentation/d/1tt-DqpShvO_Vp15DLj7LavHvdcjp2KKP/htmlpresent",
+      "reviewNote": "The linked deck contains the matching lesson, author, grade, and agenda.",
+      "sourceRefs": [
+        "turn723499736view4",
+        "turn538020329view2"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "verified-public-metadata",
+      "sample": false,
+      "deadline": null,
+      "publicationRecommendation": "publish-metadata-with-source-and-review-date"
+    },
+    {
+      "slug": "get-your-brick-on",
+      "title": "Get Your Brick On!",
+      "author": "Jaime Hansen",
+      "summary": "Plan and create a stop-motion story with LEGO, then share the film and reflect on the process.",
+      "gradeBand": "3–4",
+      "subject": "Technology",
+      "durationMinutes": null,
+      "durationText": "Two to three sessions of 45–60 minutes.",
+      "sourceUrl": "https://stemteachers.asu.edu/stem-lesson-plans/get-your-brick",
+      "resourceUrl": "https://docs.google.com/presentation/d/11Y1tx84YvTtSA9Mp-AAu-SNV5IalXs_zXtCk2WmK5lg/edit",
+      "accessibleResourceUrl": "https://docs.google.com/presentation/d/11Y1tx84YvTtSA9Mp-AAu-SNV5IalXs_zXtCk2WmK5lg/htmlpresent",
+      "reviewNote": "ASAP uses the title Get Your Brick On; the matching deck uses Get Your Brick Film On. Author and grades agree.",
+      "sourceRefs": [
+        "turn723499736view5",
+        "turn538020329view3"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "verified-public-metadata",
+      "sample": false,
+      "deadline": null,
+      "publicationRecommendation": "publish-metadata-with-source-and-review-date"
+    },
+    {
+      "slug": "insulation-innovation",
+      "title": "Insulation Innovation",
+      "author": "Jessica Pitts",
+      "summary": "Apply energy-transfer concepts and the engineering design process while building a pizza-box solar oven.",
+      "gradeBand": "6",
+      "subject": "Engineering",
+      "durationMinutes": null,
+      "durationText": null,
+      "sourceUrl": "https://stemteachers.asu.edu/stem-lesson-plans/insulation-innovation",
+      "resourceUrl": "https://docs.google.com/presentation/d/1oW4MSvu4_7_Pc6gyJbnqGgSL-C-buMN0/edit",
+      "accessibleResourceUrl": "https://docs.google.com/presentation/d/1oW4MSvu4_7_Pc6gyJbnqGgSL-C-buMN0/htmlpresent",
+      "reviewNote": "Lesson page identifies author and grade; the linked deck is accessible and matches the project title.",
+      "sourceRefs": [
+        "turn723499736view6",
+        "turn538020329view4"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "verified-public-metadata",
+      "sample": false,
+      "deadline": null,
+      "publicationRecommendation": "publish-metadata-with-source-and-review-date"
+    },
+    {
+      "slug": "design-perfect-desert-animal",
+      "title": "Design The Perfect Desert Animal",
+      "author": "Linsey Poirier",
+      "summary": "Research Sonoran Desert adaptations and combine them into a designed animal suited to the desert.",
+      "gradeBand": "3",
+      "subject": "Science",
+      "durationMinutes": null,
+      "durationText": null,
+      "sourceUrl": "https://stemteachers.asu.edu/stem-lesson-plans/design-perfect-desert-animal",
+      "resourceUrl": "https://docs.google.com/presentation/d/1xseq3Ydhqw6nyiSZKRT44cG5DCsndxoy/edit",
+      "accessibleResourceUrl": "https://docs.google.com/presentation/d/1xseq3Ydhqw6nyiSZKRT44cG5DCsndxoy/htmlpresent",
+      "reviewNote": "Lesson page identifies author and grade; the linked deck is accessible and matches the project title.",
+      "sourceRefs": [
+        "turn723499736view7",
+        "turn538020329view5"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "verified-public-metadata",
+      "sample": false,
+      "deadline": null,
+      "publicationRecommendation": "publish-metadata-with-source-and-review-date"
+    }
+  ],
+  "heldForReview": [
+    {
+      "slug": "algae-bead",
+      "title": "Photosynthesis & Cellular Respiration via Algae Bead",
+      "author": "Jentry Yard",
+      "gradeBand": "11–12",
+      "summary": "Investigate photosynthesis and respiration with algae beads.",
+      "sourceUrl": "https://stemteachers.asu.edu/stem-lesson-plans/photosynthesis-cellular-respiration-algae-bead",
+      "linkedResourceUrl": "https://docs.google.com/presentation/d/1Nw4tdgeh6H8reGNwsmyd8WlMD3eP9XwG/edit",
+      "linkedResourceTitle": "The Art of Chromatography ASAP STEM Lesson",
+      "reviewedAt": "2026-12-01",
+      "status": "needs-review",
+      "publicationRecommendation": "hold-resource-link",
+      "reason": "The public lesson title and linked presentation title do not match. Obtain the correct lesson file before publishing an action link.",
+      "sourceRefs": [
+        "turn723499736view2",
+        "turn609458307view2"
+      ]
+    }
+  ],
+  "providerResources": [
+    {
+      "slug": "arizona-educational-foundation",
+      "title": "Arizona Educational Foundation",
+      "summary": "Explore educator training and classroom-to-career learning resources.",
+      "url": "https://azedfoundation.org/workforce-development/",
+      "sourceRefs": [
+        "turn545563612view1"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "provider-resource-verified",
+      "deadline": null,
+      "availabilityNote": "Check the provider for current dates, eligibility, costs, and availability.",
+      "asapRelationshipVerified": false
+    },
+    {
+      "slug": "sarsef",
+      "title": "SARSEF",
+      "summary": "Find student research programs, educator learning, and community STEM experiences.",
+      "url": "https://sarsef.org/programs/",
+      "sourceRefs": [
+        "turn545563612view2"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "provider-resource-verified",
+      "deadline": null,
+      "availabilityNote": "Check the provider for current dates, eligibility, costs, and availability.",
+      "asapRelationshipVerified": false
+    },
+    {
+      "slug": "waters-center",
+      "title": "Waters Center for Systems Thinking",
+      "summary": "Browse systems-thinking workshops and professional learning.",
+      "url": "https://waterscenterst.org/workshops",
+      "sourceRefs": [
+        "turn545563612view3"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "provider-resource-verified",
+      "deadline": null,
+      "availabilityNote": "Check the provider for current dates, eligibility, costs, and availability.",
+      "asapRelationshipVerified": false
+    },
+    {
+      "slug": "srp-educator-support",
+      "title": "SRP Educator Support",
+      "summary": "Explore teacher training, classroom resources, and grant information.",
+      "url": "https://www.srpnet.com/about/community-support/educator-support",
+      "sourceRefs": [
+        "turn745505443view2"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "provider-resource-verified",
+      "deadline": null,
+      "availabilityNote": "Check the provider for current dates, eligibility, costs, and availability.",
+      "asapRelationshipVerified": false
+    },
+    {
+      "slug": "arizona-science-center",
+      "title": "Arizona Science Center",
+      "summary": "Browse educator workshops, teaching programs, and professional learning resources.",
+      "url": "https://www.azscience.org/learn/educators/professional-development/",
+      "sourceRefs": [
+        "turn745505443view1"
+      ],
+      "reviewedAt": "2026-12-01",
+      "status": "provider-resource-verified",
+      "deadline": null,
+      "availabilityNote": "Check the provider for current dates, eligibility, costs, and availability.",
+      "asapRelationshipVerified": false
+    }
+  ],
+  "archivedOpportunities": [
+    {
+      "slug": "aps-phoenix-suns-stem-teacher-grants-2026",
+      "title": "APS/Phoenix Suns STEM Teacher Grants — 2026 cycle",
+      "summary": "ASAP announced this grant cycle with an October application window.",
+      "sourceUrl": "https://stemteachers.asu.edu/",
+      "providerUrl": "https://www.aps.com/en/About/Community/In-the-Community/Education/APS-Phoenix-Suns-STEM-Teacher-Grants",
+      "announcedOpenDate": "2026-10-01",
+      "announcedCloseDate": "2026-10-31",
+      "deadline": null,
+      "timezone": null,
+      "reviewedAt": "2026-12-01",
+      "status": "archive-only",
+      "deadlineVerification": "Dates recorded from ASAP announcement; exact closing time and original provider cycle not reverified.",
+      "sourceRefs": [
+        "turn848055012view0"
+      ]
+    },
+    {
+      "slug": "srp-energizing-education-2026",
+      "title": "SRP Energizing Education Grant — 2026 cycle",
+      "summary": "ASAP announced a classroom-materials award cycle that ended in November.",
+      "sourceUrl": "https://stemteachers.asu.edu/",
+      "providerUrl": "https://www.srpnet.com/about/community-support/educator-support",
+      "announcedOpenDate": "2026-10-01",
+      "announcedCloseDate": "2026-11-30",
+      "deadline": "2026-11-30T23:59:00-07:00",
+      "timezone": "America/Phoenix",
+      "reviewedAt": "2026-12-01",
+      "status": "archive-only",
+      "deadlineVerification": "Closing date and Arizona 11:59 p.m. time recorded from ASAP announcement; current provider availability must be checked separately.",
+      "sourceRefs": [
+        "turn848055012view0"
+      ]
+    }
+  ],
+  "oldEventRegister": [
+    {
+      "title": "Arizona STEM Adventure — 2026",
+      "eventDate": "2026-11-20",
+      "sourceUrl": "https://stemteachers.asu.edu/",
+      "reviewedAt": "2026-12-01",
+      "status": "past-event-record-only",
+      "migrationAction": "Retain this record separately; do not migrate an old event node.",
+      "sourceRefs": [
+        "turn848055012view0"
+      ]
+    }
+  ],
+  "contact": {
+    "name": "Amanda Whitehurst",
+    "role": "ASAP program contact",
+    "email": "Amanda.Whitehurst@asu.edu",
+    "sourceUrl": "https://stemteachers.asu.edu/",
+    "reviewedAt": "2026-12-01",
+    "status": "public-contact-on-retrieved-homepage",
+    "contactPageUrl": "https://stemteachers.asu.edu/contact-us",
+    "contactPageStatus": "Unavailable to access currently",
+    "sourceRefs": [
+      "turn848055012view0",
+      "turn123330186view4"
+    ]
+  },
+  "news": [
+    {
+      "title": "STEM initiative a boon for Arizona teachers",
+      "url": "https://news.asu.edu/20261106-arts-humanities-and-education-stem-initiative-boon-arizona-teachers",
+      "publishedDate": "2026-11-06",
+      "reviewedAt": "2026-12-01",
+      "summary": "ASU reports new ASAP support from the APS Foundation and the Office of Naval Research, and highlights the program team and educator work.",
+      "status": "verified-public-news-link",
+      "sourceRefs": [
+        "turn545563612view0",
+        "turn745505443view0"
+      ]
+    }
+  ],
+  "contentIssues": [
+    {
+      "url": "https://stemteachers.asu.edu/contact-us",
+      "status": "Unavailable to access currently",
+      "detail": "Retrieval returned 504 Gateway Timeout."
+    },
+    {
+      "url": "https://stemteachers.asu.edu/stem-lesson-plans/ndee-apache-head-body-parts",
+      "status": "Unavailable to access currently",
+      "detail": "Individual lesson retrieval timed out. Library listing alone is insufficient to verify its resource link."
+    },
+    {
+      "url": "https://stemteachers.asu.edu/pd-partners",
+      "status": "needs-review",
+      "detail": "Retrieved partner page was crawled about 1.1 years ago. Provider resource URLs were checked separately; current partnership claims need ASAP confirmation."
+    },
+    {
+      "url": "https://stemteachers.asu.edu/about-asap",
+      "status": "needs-review",
+      "detail": "The about page describes a 75-person APS-funded group while the homepage and November ASU News article refer to funding for 100. Avoid presenting these as the same verified headcount."
+    },
+    {
+      "url": "https://stemteachers.asu.edu/",
+      "status": "needs-review",
+      "detail": "Retrieved Current Opportunities includes already-past 2026 dates and an old 2024 grant entry. Do not copy their current/open status."
+    }
+  ],
+  "newsletter": {
+    "title": "ASAP mailing list",
+    "url": "https://mailchi.mp/005f2b6773fa/asap-mailing-list-sign-up",
+    "summary": "Receive ASAP news and announcements through the program mailing list.",
+    "reviewedAt": "2026-12-01",
+    "status": "public-signup-page-accessible",
+    "sourceRefs": [
+      "turn848055012view0",
+      "turn293475667view0"
+    ]
+  },
+  "providerDirectoryHeading": "Resource organizations"
+}

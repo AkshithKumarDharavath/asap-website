@@ -1,0 +1,228 @@
+/** Public content boundary shared by the build, validation script, and tests. */
+export type PublicationStatus = 'draft' | 'published' | 'archived';
+export type OpportunityCategory = 'Grant' | 'Workshop' | 'Community';
+
+export interface Opportunity {
+  slug: string;
+  title: string;
+  summary: string;
+  category: OpportunityCategory;
+  audience: string;
+  deadline: string;
+  timezone: string;
+  sourceUrl: string;
+  publicationStatus: PublicationStatus;
+  sample: boolean;
+  reviewedAt: string;
+}
+
+export interface Lesson {
+  slug: string;
+  title: string;
+  summary: string;
+  subject: string;
+  gradeBand: string;
+  durationMinutes: number | null;
+  sourceUrl: string;
+  sample: boolean;
+  publicationStatus: PublicationStatus;
+  reviewedAt: string;
+  author?: string;
+  sourcePageUrl?: string;
+  durationText?: string;
+  reviewNote?: string;
+}
+
+type RecordValue = Record<string, unknown>;
+
+function object(value: unknown, label: string): RecordValue {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error(`${label} must be an object.`);
+  }
+  return value as RecordValue;
+}
+
+function text(record: RecordValue, key: string, maximum: number): string {
+  const value = record[key];
+  if (typeof value !== 'string' || !value.trim() || value.trim().length > maximum) {
+    throw new Error(`${key} must contain 1–${maximum} characters.`);
+  }
+  return value.trim();
+}
+
+function slug(record: RecordValue): string {
+  const value = text(record, 'slug', 80);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) {
+    throw new Error('slug must use lowercase letters, numbers, and single hyphens.');
+  }
+  return value;
+}
+
+function choice<T extends string>(record: RecordValue, key: string, values: readonly T[]): T {
+  const value = record[key];
+  if (typeof value !== 'string' || !values.includes(value as T)) {
+    throw new Error(`${key} must be one of: ${values.join(', ')}.`);
+  }
+  return value as T;
+}
+
+function sample(record: RecordValue): boolean {
+  if (typeof record.sample !== 'boolean') throw new Error('sample must be true or false.');
+  return record.sample;
+}
+
+function calendarDate(value: string, label: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new Error(`${label} must be a YYYY-MM-DD calendar date.`);
+  }
+  const date = new Date(`${value}T00:00:00.000Z`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    throw new Error(`${label} must be a real calendar date.`);
+  }
+  return value;
+}
+
+function reviewedAt(record: RecordValue): string {
+  return calendarDate(text(record, 'reviewedAt', 10), 'reviewedAt');
+}
+
+function sourceUrl(record: RecordValue): string {
+  const value = text(record, 'sourceUrl', 2048);
+  // URL() normalizes some control characters and backslashes; reject them first.
+  if (/[\u0000-\u0020\u007f\\]/.test(value)) {
+    throw new Error('sourceUrl cannot contain whitespace, control characters, or backslashes.');
+  }
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error('sourceUrl must be a complete HTTPS URL.');
+  }
+  if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) {
+    throw new Error('sourceUrl must use HTTPS without embedded credentials.');
+  }
+  return url.href;
+}
+
+function deadline(record: RecordValue): { deadline: string; timezone: string } {
+  const value = text(record, 'deadline', 40);
+  const zone = text(record, 'timezone', 100);
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+  if (!match) {
+    throw new Error('deadline must be an ISO timestamp with an explicit UTC offset.');
+  }
+  calendarDate(match[1], 'deadline');
+  if (Number(match[2]) > 23 || Number(match[3]) > 59 || Number(match[4] ?? 0) > 59) {
+    throw new Error('deadline must contain a valid clock time.');
+  }
+  const offset = match[6];
+  const offsetHours = offset === 'Z' ? 0 : Number(offset.slice(1, 3));
+  const offsetMinutes = offset === 'Z' ? 0 : Number(offset.slice(4, 6));
+  if (offsetHours > 14 || offsetMinutes > 59 || (offsetHours === 14 && offsetMinutes !== 0)) {
+    throw new Error('deadline must contain a valid UTC offset.');
+  }
+  const timestamp = Date.parse(value);
+  if (!Number.isFinite(timestamp)) throw new Error('deadline must be a valid timestamp.');
+
+  let zoneOffset: string | undefined;
+  try {
+    zoneOffset = new Intl.DateTimeFormat('en-US', {
+      timeZone: zone,
+      timeZoneName: 'longOffset',
+    }).formatToParts(new Date(timestamp)).find((part) => part.type === 'timeZoneName')?.value;
+  } catch {
+    throw new Error('timezone must be a recognized IANA timezone, such as America/Phoenix.');
+  }
+  const signedOffset = (offset === 'Z' ? 0 : (offset[0] === '-' ? -1 : 1)) *
+    (offsetHours * 60 + offsetMinutes);
+  const zoneMatch = /^GMT(?:([+-])(\d{2}):(\d{2}))?$/.exec(zoneOffset ?? '');
+  const zoneMinutes = zoneMatch
+    ? (zoneMatch[1] === '-' ? -1 : 1) * (Number(zoneMatch[2] ?? 0) * 60 + Number(zoneMatch[3] ?? 0))
+    : NaN;
+  if (signedOffset !== zoneMinutes) {
+    throw new Error('deadline UTC offset must match timezone at that date.');
+  }
+  return { deadline: value, timezone: zone };
+}
+
+function validateList<T>(value: unknown, label: string, validate: (record: RecordValue) => T & { slug: string }): T[] {
+  if (!Array.isArray(value)) throw new Error(`${label} must be an array.`);
+  const seen = new Set<string>();
+  return value.map((entry, index) => {
+    try {
+      const result = validate(object(entry, `${label}[${index}]`));
+      if (seen.has(result.slug)) throw new Error(`Duplicate slug: ${result.slug}.`);
+      seen.add(result.slug);
+      return result;
+    } catch (error) {
+      throw new Error(`${label}[${index}]: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  });
+}
+
+export function validateOpportunities(value: unknown): Opportunity[] {
+  return validateList<Opportunity>(value, 'opportunities', (record) => ({
+    slug: slug(record),
+    title: text(record, 'title', 120),
+    summary: text(record, 'summary', 500),
+    category: choice(record, 'category', ['Grant', 'Workshop', 'Community'] as const),
+    audience: text(record, 'audience', 160),
+    ...deadline(record),
+    sourceUrl: sourceUrl(record),
+    publicationStatus: choice(record, 'publicationStatus', ['draft', 'published', 'archived'] as const),
+    sample: sample(record),
+    reviewedAt: reviewedAt(record),
+  }));
+}
+
+export function validateLessons(value: unknown): Lesson[] {
+  return validateList<Lesson>(value, 'lessons', (record) => {
+    if (record.durationMinutes !== null && (typeof record.durationMinutes !== 'number' || !Number.isInteger(record.durationMinutes) ||
+      record.durationMinutes < 1 || record.durationMinutes > 1440)) {
+      throw new Error('durationMinutes must be null when unknown, or a whole number from 1 to 1440.');
+    }
+    return {
+      slug: slug(record),
+      title: text(record, 'title', 120),
+      summary: text(record, 'summary', 500),
+      subject: text(record, 'subject', 80),
+      gradeBand: text(record, 'gradeBand', 40),
+      durationMinutes: record.durationMinutes,
+      sourceUrl: sourceUrl(record),
+      sample: sample(record),
+      publicationStatus: choice(record, 'publicationStatus', ['draft', 'published', 'archived'] as const),
+      reviewedAt: reviewedAt(record),
+      ...(record.author === undefined ? {} : { author: text(record, 'author', 160) }),
+      ...(record.sourcePageUrl === undefined ? {} : { sourcePageUrl: sourceUrl({ sourceUrl: record.sourcePageUrl }) }),
+      ...(record.durationText === undefined ? {} : { durationText: text(record, 'durationText', 200) }),
+      ...(record.reviewNote === undefined ? {} : { reviewNote: text(record, 'reviewNote', 400) }),
+    };
+  });
+}
+
+function currentTime(now: Date): number {
+  const timestamp = now.getTime();
+  if (!Number.isFinite(timestamp)) throw new Error('now must be a valid Date.');
+  return timestamp;
+}
+
+/** At the exact closing instant, the opportunity is no longer current. */
+export function getCurrentOpportunities(records: readonly Opportunity[], now: Date): Opportunity[] {
+  const timestamp = currentTime(now);
+  return records.filter((record) => record.publicationStatus === 'published' &&
+    Date.parse(record.deadline) > timestamp)
+    .sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline));
+}
+
+/** An editor can archive early; draft records never enter either public list. */
+export function getArchivedOpportunities(records: readonly Opportunity[], now: Date): Opportunity[] {
+  const timestamp = currentTime(now);
+  return records.filter((record) => record.publicationStatus === 'archived' ||
+    (record.publicationStatus === 'published' && Date.parse(record.deadline) <= timestamp))
+    .sort((a, b) => Date.parse(b.deadline) - Date.parse(a.deadline));
+}
+
+export function getPublicLessons(records: readonly Lesson[]): Lesson[] {
+  return records.filter((record) => record.publicationStatus === 'published')
+    .sort((a, b) => a.title.localeCompare(b.title));
+}

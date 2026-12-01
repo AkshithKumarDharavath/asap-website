@@ -1,0 +1,48 @@
+{
+  "name": "Arizona STEM Acceleration Project",
+  "description": "Teaching resources, fellowship information, and professional learning for Arizona educators.",
+  "reviewedAt": "2026-12-01",
+  "contactEmail": "Amanda.Whitehurst@asu.edu",
+  "newsletterUrl": "https://mailchi.mp/005f2b6773fa/asap-mailing-list-sign-up",
+  "aboutSummary": "ASAP connects Arizona K–12 educators with STEM teaching resources, professional learning, and program support.",
+  "sourceUrls": [
+    "https://stemteachers.asu.edu/about-asap",
+    "https://news.asu.edu/20261106-arts-humanities-and-education-stem-initiative-boon-arizona-teachers"
+  ],
+  "partners": [
+    {
+      "name": "Arizona Educational Foundation",
+      "url": "https://azedfoundation.org/workforce-development/",
+      "description": "Explore educator training and classroom-to-career learning resources."
+    },
+    {
+      "name": "SARSEF",
+      "url": "https://sarsef.org/programs/",
+      "description": "Find student research programs, educator learning, and community STEM experiences."
+    },
+    {
+      "name": "Waters Center for Systems Thinking",
+      "url": "https://waterscenterst.org/workshops",
+      "description": "Browse systems-thinking workshops and professional learning."
+    },
+    {
+      "name": "SRP Educator Support",
+      "url": "https://www.srpnet.com/about/community-support/educator-support",
+      "description": "Explore teacher training, classroom resources, and grant information."
+    },
+    {
+      "name": "Arizona Science Center",
+      "url": "https://www.azscience.org/learn/educators/professional-development/",
+      "description": "Browse educator workshops, teaching programs, and professional learning resources."
+    }
+  ],
+  "fellowship": {
+    "title": "APS Foundation ASAP Fellowship",
+    "applicationStatus": "closed",
+    "cohort": "2026–2027",
+    "startsAt": "2026-07-31",
+    "endsAt": "2027-05-01",
+    "summary": "The current cohort runs through May 2027. The 2026 application deadline has passed; a future application round has not been verified.",
+    "sourceUrl": "https://stemteachers.asu.edu/"
+  }
+}
