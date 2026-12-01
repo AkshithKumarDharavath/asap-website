@@ -25,6 +25,10 @@ try {
       // A fragment-only navigation has no new HTTP response.
       if (response && !response.ok()) throw new Error(`HTTP ${response.status()}`);
       if (!response && new URL(page.url()).href !== new URL(url).href) throw new Error('The expected page was not reached.');
+      await page.waitForFunction(() => [...document.querySelectorAll('main img')].filter(image => {
+        const box = image.getBoundingClientRect();
+        return box.width > 0 && box.height > 0 && box.top < innerHeight && box.bottom > 0;
+      }).every(image => image.complete && image.naturalWidth > 0), { timeout: 15000 });
       await page.screenshot({ path: `verification-screenshots/${name}.png`, animations: 'disabled', timeout: 15000 });
       console.log(`Captured visual review: ${name}`);
     } catch (error) {

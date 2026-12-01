@@ -263,6 +263,7 @@ dd { margin: 0; color: var(--muted); }
   .hero-photo figcaption { font-size: 12px; }
   .photo-note { left: 24px; bottom: 50px; right: 20px; font-size: 30px; }
   .hero-bottom { display: block; padding-block: 20px; font-size: 11px; }
+  .hero-bottom > span { display: block; }
   .hero-bottom a { display: inline-flex; align-items: center; margin-top: 8px; }
   .impact-heading, .mission-grid { grid-template-columns: 1fr; gap: 24px; }
   .impact-heading .eyebrow { margin: 0; }
