@@ -1,5 +1,5 @@
 {
-  "importedAt": "2026-12-01T19:14:13.988Z",
+  "importedAt": "2026-12-01T20:02:06.047Z",
   "assets": [
     {
       "path": "public/images/asap-learning-hero.jpg",
@@ -56,6 +56,414 @@
       "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill",
       "bytes": 16626,
       "sha256": "b6243ee1951b63ad6e291be771d9802d3960a54819b3745b6a95f1ac01c075e7"
+    },
+    {
+      "path": "public/images/fellow-jackie-nichols.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/inline-images/Image3.jpg",
+      "alt": "A student building a model future city",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-jackie-nichols",
+      "bytes": 1727296,
+      "sha256": "a3deb859bab1e8b17b63bcb5c1c504dec3b45ad68296c9370a6e21b11637ccc7"
+    },
+    {
+      "path": "public/images/fellow-laura-mitchell.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/story_hero/public/2023-07/STEMNightGraphic.png?itok=f0W9BjfN",
+      "alt": "Graphic from Laura Mitchell’s Family STEM Night highlight",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-laura-mitchell",
+      "bytes": 706247,
+      "sha256": "2e29cf0407a3fd50d5b5bc63d172c576750b44be6923675f7c7a96e6d91a3f78"
+    },
+    {
+      "path": "public/images/fellow-nancy-parra-quinlan.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/inline-images/Picture1_0.jpg",
+      "alt": "Teacher holding a model airplane in an open field",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nancy-parra-quinlan",
+      "bytes": 12574,
+      "sha256": "7ea8620eee154033afd0bccd58120c8a915b2740bcffe0e00fc642c3e4a2c71f"
+    },
+    {
+      "path": "public/images/fellow-nathan-stumpf.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/inline-images/Picture1.jpg",
+      "alt": "Students taking part in a science experiment",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nathan",
+      "bytes": 12172,
+      "sha256": "93970a3b4d7f22eac2448dabd67d382b7e8be823869a5d920ec3214ca7a0557e"
+    },
+    {
+      "path": "public/images/fellows-celebration.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-02/fellows-hero.jpg",
+      "alt": "Celebrating Fellows",
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+      "bytes": 309780,
+      "sha256": "566b674dd624a66353a015907345c8daaa85085b385adb0582d2c8f553769896"
+    },
+    {
+      "path": "public/images/fellows-professional-learning.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-08/DaNelHogan2_0.jpg?itok=blExmavU",
+      "alt": "ASAP fellowship program",
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+      "bytes": 42581,
+      "sha256": "21a26a119de8c6c0df39e554a9b8d72be04179834741fb4e6e6d9d8b525846d3"
+    },
+    {
+      "path": "public/images/fellows-stem-exchange.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-08/ASAPSTEMExchange.png?itok=qrXSeUcu",
+      "alt": "ASAP STEM Exchange",
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+      "bytes": 572998,
+      "sha256": "0784edb1361237708e1faf45afbeecde64e0951b9528b437f13a0253973cea9c"
+    },
+    {
+      "path": "public/images/partner-aatm.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/aatm_1.png",
+      "alt": "Arizona Association of Teachers of Mathematics logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 38440,
+      "sha256": "d5a23b24f51e617dfd05d97c6e5faec6cc71420824c896c41754d549f6035ec1"
+    },
+    {
+      "path": "public/images/partner-amta.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/amta.png",
+      "alt": "American Modeling Teachers Association logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 37982,
+      "sha256": "3d1f579f6cac920c2dd3abe1be5f7bf8ef767810ddac6d90512771e4596aeeb3"
+    },
+    {
+      "path": "public/images/partner-asta.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/asta.png",
+      "alt": "Arizona Science Teachers Association logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 100209,
+      "sha256": "3cd7790e53cdcaa38d0eda4d21364ad6a8077934882625011c2405e79b1d1768"
+    },
+    {
+      "path": "public/images/partner-arizona-educational-foundation.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/az_educational_foundation.png",
+      "alt": "Arizona Educational Foundation logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 40699,
+      "sha256": "f02a5246225382343da392555ec230265dd6592d9afc449976a9ab1c73010d7d"
+    },
+    {
+      "path": "public/images/partner-arizona-k12-center.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/az_k12_center.png",
+      "alt": "Arizona K12 Center logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 22544,
+      "sha256": "1d4720b140c9fa1d7b43237783fc5956631a5688ec54c5041fdb931637e2fda7"
+    },
+    {
+      "path": "public/images/partner-arizona-stem-ecosystem.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/az_sci_tech_institute.png",
+      "alt": "Arizona STEM Ecosystem — SciTech Institute logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 44359,
+      "sha256": "8579a03a101fc5bfc4020d2e47f81302d049c78e0d148c93b9b0abe3eb7ec5f8"
+    },
+    {
+      "path": "public/images/partner-arizona-stem-education-collaborative.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/az_stem_collaborative_0.png",
+      "alt": "Arizona STEM Education Collaborative logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 226656,
+      "sha256": "e37179035e1c6df88538ffc3a7f0bad6f908684f87eb4e900edaea4e07ca570e"
+    },
+    {
+      "path": "public/images/partner-aztea.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/az_tea.png",
+      "alt": "Arizona Technology in Education Association (AzTEA) logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 39434,
+      "sha256": "612f4666c44751d97faba40c0d0a8ecef537c09c7a4cea94fe0fab4294e66f4f"
+    },
+    {
+      "path": "public/images/partner-canyon-professional-development.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/canyon_pd.png",
+      "alt": "Canyon Professional Development logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 24900,
+      "sha256": "886ad9e5706d531252c2facab5daa4ddf43d7e0b7a29af2646af241fa96f796d"
+    },
+    {
+      "path": "public/images/partner-sarsef.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/sarsef_0.png",
+      "alt": "SARSEF logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 86515,
+      "sha256": "9e681872049441309ee78c590ec3fd3caad91d3f889698a03083576270c8250b"
+    },
+    {
+      "path": "public/images/partner-srp-education.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/SRP%20logo_education_BLUE.png",
+      "alt": "SRP Education logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 90140,
+      "sha256": "f8d7be5acee0bcf19ab767b809b39665df7ee2d6a1e3831e98f1c834b39b8535"
+    },
+    {
+      "path": "public/images/partner-stemteachersphx.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/stem_teachers_phx.png",
+      "alt": "STEMteachersPHX logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 176425,
+      "sha256": "fd567f8f4ed12b832b5486cce4206427b3664f624c8f4efe7d88ec6a25b5baf9"
+    },
+    {
+      "path": "public/images/partner-stem-plus-c.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/stem%2Bc.png",
+      "alt": "STEM+C logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 39575,
+      "sha256": "7e4b974dda2e61783e2629adcdbbc4a6cdc0595cc73be45642f97b20348b52b5"
+    },
+    {
+      "path": "public/images/partner-stemazing.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/stemazing_pima_0.png",
+      "alt": "The STEMAZing Project logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 34992,
+      "sha256": "3f8245dbcbae43048f421f288373ee3985e65f8dfcf1274a4f9ce1bd2b46a029"
+    },
+    {
+      "path": "public/images/partner-stemology-club.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/stemology.png",
+      "alt": "STEMology Club logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 21100,
+      "sha256": "b7c8da0b4a37d22bf1f78880de14e30ac6e4def239588d86810ddf648463a2d5"
+    },
+    {
+      "path": "public/images/partner-urban-farming-education.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/urban_farming_education.png",
+      "alt": "Urban Farming Education logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 29858,
+      "sha256": "a9fade5c48b53493988e5b2870b91c0b7aac463c64dc93a62090d9d08c482032"
+    },
+    {
+      "path": "public/images/partner-thinking-tools-studio.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-04/Waters%20Insitute%20.png",
+      "alt": "Thinking Tools Studio — Waters Center for Systems Thinking logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 161561,
+      "sha256": "7496cb6dd5f497145f6358b01ad1bbc721f11af5e2bc5b3059010e9f7da949a9"
+    },
+    {
+      "path": "public/images/partner-invention-convention.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-07/Invention%20Convention%20Logo.png",
+      "alt": "Invention Convention Worldwide — The Henry Ford logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 64325,
+      "sha256": "11277eacb5b7928ff427fde7937f2b05797be42caffab3f7f76dd4d26d20d3a7"
+    },
+    {
+      "path": "public/images/partner-arizona-council-economic-education.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-07/Resized%20ACEE%20Logo.png",
+      "alt": "Arizona Council on Economic Education logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 30247,
+      "sha256": "ac5897cf466be552064ab42f212210c4a4e93246d19d922e77b9270708320b59"
+    },
+    {
+      "path": "public/images/partner-arizona-science-center.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-09/AZScienceCenter_0.png",
+      "alt": "Arizona Science Center logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 21139,
+      "sha256": "c3c804cd395cc06a43a08559fc5044037a7ee4046fc865894b5fe498600c20b8"
+    },
+    {
+      "path": "public/images/partner-nau-stem-teaching-learning.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-09/NAU-Center-for-Science-Teaching-and-Learning_600x102.png",
+      "alt": "NAU Center for STEM Teaching and Learning logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 16922,
+      "sha256": "2ba7f50c0ed67a7f2607b723da5f3d1621efa2cd442f5d52be307c04b5cd5b7c"
+    },
+    {
+      "path": "public/images/partner-air-space-forces-association.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2023-09/AFA_Symbol_AFA_Text3_Feature-scaled.jpg?itok=1pAi_jmG",
+      "alt": "Air & Space Forces Association logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 11515,
+      "sha256": "e9e291e7704409b4bd684e1f1ca1bc61205a9cd785e645b5a02881f86a7a8835"
+    },
+    {
+      "path": "public/images/partner-waters-center.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-09/wcst%20logo_0.png",
+      "alt": "Waters Center for Systems Thinking logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 7836,
+      "sha256": "eb32a2853c61983b480091a93c8c6cc0f265857cce4986883eb95a322ecc2871"
+    },
+    {
+      "path": "public/images/partner-borderlands-education-center.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-10/image003%20%281%29_0.png",
+      "alt": "Borderlands Education Center — University of Arizona logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 11162,
+      "sha256": "907037a92de9f8ba8aad3616c0e2fbacaa18716ef479f980c0ec9c67cc56a422"
+    },
+    {
+      "path": "public/images/partner-sin-fronteras.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-10/image004.png",
+      "alt": "Sin Fronteras — Borderlands Education Center logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 12051,
+      "sha256": "b395c18525f3d1eb1fa53e1541d15877047e74279f1cbefa7cf8dc5911466e9a"
+    },
+    {
+      "path": "public/images/partner-maricopa-school-superintendent.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-09/Image.jpeg",
+      "alt": "Office of Maricopa County School Superintendent logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 39527,
+      "sha256": "860d7a9fb83fb7554e1ab1f56f1a7274beacfd1066068884075157bda5397e50"
+    },
+    {
+      "path": "public/images/partner-civil-air-patrol.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-01/CivilAirPatrolLogo4.png?itok=r1tYdJfZ",
+      "alt": "Civil Air Patrol logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 18691,
+      "sha256": "9001ffe4bfb3e8b8ca732bf3f48185fe28b02872f6a95c216ec9ee2012b24931"
+    },
+    {
+      "path": "public/images/partner-aps-foundation.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-04/APSFoundationLogoTransparent_0.png",
+      "alt": "APS Foundation logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 36104,
+      "sha256": "5b38a9f9b5ae3dd560d3dfdb29206e9b84e58e59347df638da3d69a676f9e52c"
+    },
+    {
+      "path": "public/images/partner-peac-cochise.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-06/PEACE%20Logo_0.png",
+      "alt": "Professionals and Educators Around Cochise (PEAC) logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 1557756,
+      "sha256": "2a65afb52013ff5d5b0c40a7d2560439842090c541e66c8b5fbc206d4e91600c"
+    },
+    {
+      "path": "public/images/partner-csta-arizona.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-06/CSTAAzLogo.png",
+      "alt": "CSTA Arizona logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 1338050,
+      "sha256": "740a1d62ae36438d6bb2da03b81b407ef5804d2cdc3971d5c8b627d7fe0c4f74"
+    },
+    {
+      "path": "public/images/partner-asu-student-sustainability-officers.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2026-07/ASU%20sustainability%20program%20logos_0.png?itok=w_wfuLws",
+      "alt": "ASU Student Council Sustainability Officers logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 131772,
+      "sha256": "ce304a4ffd852e78bb27a97363db917d9d6e134bd84ed6c1f04e4a93102c7018"
+    },
+    {
+      "path": "public/images/partner-walton-sustainability-teachers-academy.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-06/ASURW2.jpg",
+      "alt": "Walton Sustainability Teachers Academy logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 16970,
+      "sha256": "85db9088af3f777105de32398bd7943062d5d1f7777c3088a30885408455d34b"
+    },
+    {
+      "path": "public/images/partner-braided-stem.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-07/BraidedSTEM_Logo.png",
+      "alt": "braided STEM logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 249233,
+      "sha256": "c15a94362fc19015491826eafa153f269a5fd03293bcb8f7c132b60a310cc708"
+    },
+    {
+      "path": "public/images/partner-bisbee-science.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-07/BSERC.png",
+      "alt": "Bisbee Science Exploration & Research Center / Bisbee Science Lab logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 2020482,
+      "sha256": "dbf989311756d71fc093e3a7ad3cbfc7f72fb9ad88c330122eaa6954a1733a2d"
+    },
+    {
+      "path": "public/images/partner-arizona-mesa.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2026-09/MESA%20logo_final.png?itok=Zz34EB1-",
+      "alt": "Arizona MESA logo",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 28860,
+      "sha256": "47135736bf5daac6e290e9e056fe9b4a14f5911c31f8314f463dae05a19b4bef"
+    },
+    {
+      "path": "public/images/partners-luncheon.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2024-09/Luncheon.jpg",
+      "alt": "Educators gathered at an ASAP luncheon",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 3475089,
+      "sha256": "f74047122a084f248adfb5321b940a96a982e50a46e3c4865ee2ef0af2095347"
+    },
+    {
+      "path": "public/images/partners-learning.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-08/DaNelHogan.jpg?itok=J5FmEjI_",
+      "alt": "An educator participating in an ASAP event",
+      "sourceUrl": "https://stemteachers.asu.edu/pd-partners",
+      "bytes": 33767,
+      "sha256": "909cb3a8db234cb704102d48c5058bde835920ab095d3480d3d30256fd3de326"
+    },
+    {
+      "path": "public/images/about-educators.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-02/about-hero.jpg",
+      "alt": "Educators reimagining STEM",
+      "sourceUrl": "https://stemteachers.asu.edu/about-asap",
+      "bytes": 325175,
+      "sha256": "4f20d18c3fbe880a7d36951fab9984c04066013e6d446c74b6cddc7cdac33e86"
+    },
+    {
+      "path": "public/images/about-program-1.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-05/maxresdefault%20%282%29.jpg?itok=aGOelo1d",
+      "alt": "Program image from ASAP’s original About page",
+      "sourceUrl": "https://stemteachers.asu.edu/about-asap",
+      "bytes": 24527,
+      "sha256": "c99215451182811c0229edbe685a4aaff05bf032735ceb8b5a8a9a010b711600"
+    },
+    {
+      "path": "public/images/about-program-2.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-05/maxresdefault%20%283%29.jpg?itok=pPUGZRie",
+      "alt": "Program image from ASAP’s original About page",
+      "sourceUrl": "https://stemteachers.asu.edu/about-asap",
+      "bytes": 36982,
+      "sha256": "df6a5a318cc57dc8391b06eec87d041be907b36c951eb5268dcee33eb30858e2"
+    },
+    {
+      "path": "public/images/about-program-3.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-05/maxresdefault%20%281%29.jpg?itok=Nz8joaI4",
+      "alt": "Program image from ASAP’s original About page",
+      "sourceUrl": "https://stemteachers.asu.edu/about-asap",
+      "bytes": 23999,
+      "sha256": "b62cc5b657d39ae2eaa6f026903b07d2631f6fa8e3f96497cdf019694c0a8e9e"
+    },
+    {
+      "path": "public/images/about-program-4.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-05/maxresdefault.jpg?itok=EpQTzDuR",
+      "alt": "Program image from ASAP’s original About page",
+      "sourceUrl": "https://stemteachers.asu.edu/about-asap",
+      "bytes": 32523,
+      "sha256": "9438ffabf0e0cf83f55ae58b44a6e2fbd0cdb2dbb7f5f0a1934f96b38a46d31c"
+    },
+    {
+      "path": "public/images/about-program-5.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-09/ImpactPhoto14.png?itok=cfXPsZ4t",
+      "alt": "ASAP teacher perspective",
+      "sourceUrl": "https://stemteachers.asu.edu/about-asap",
+      "bytes": 420861,
+      "sha256": "b40582e3b706a6e74a67cfa25f8c38d20b7d833adc42df235b8b286ec45882a2"
+    },
+    {
+      "path": "public/images/about-fellows-map.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-03/map1.png",
+      "alt": "ASAP fellow schools map",
+      "sourceUrl": "https://stemteachers.asu.edu/about-asap",
+      "bytes": 567563,
+      "sha256": "47a5f11b6c69f971157e3c332b2f5f9515402ec2ec57284b7e2999649accb3ee"
     }
   ]
 }
