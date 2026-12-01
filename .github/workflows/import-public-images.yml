@@ -1,0 +1,30 @@
+name: Import original public ASAP images
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - config/public-images.json
+      - scripts/import-public-images.mjs
+      - .github/workflows/import-public-images.yml
+
+permissions:
+  contents: read
+
+jobs:
+  import-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Import approved public photographs as local assets
+        env:
+          ASSET_IMPORT_TOKEN: ${{ github.token }}
+        run: node scripts/import-public-images.mjs

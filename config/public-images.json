@@ -1,0 +1,46 @@
+{
+  "assets": [
+    {
+      "path": "public/images/asap-learning-hero.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-02/home-hero.jpg",
+      "alt": "People taking part in a hands-on learning activity",
+      "sourceUrl": "https://stemteachers.asu.edu/"
+    },
+    {
+      "path": "public/images/amanda-whitehurst.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-03/contact-whitehurst.png",
+      "alt": "Amanda Whitehurst",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+    },
+    {
+      "path": "public/images/ruth-wylie.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-03/contact-wylie.png",
+      "alt": "Ruth Wylie",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+    },
+    {
+      "path": "public/images/aarini-gupta.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-03/Screenshot%202026-03-23%20at%2010.29.02%E2%80%AFAM_1.png",
+      "alt": "Aarini Gupta",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+    },
+    {
+      "path": "public/images/akshith-kumar-dharavath.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-03/contact-akshith_1.png",
+      "alt": "Akshith Kumar Dharavath",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+    },
+    {
+      "path": "public/images/cougars-clash-robotics.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/inline-images/CougarsClash.png",
+      "alt": "Cougars Clash robotics tournament",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-elizabeth-colton"
+    },
+    {
+      "path": "public/images/kaitlin-mcgill-project.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/inline-images/KM_Picture2.jpg",
+      "alt": "Lettuce growing as part of a classroom agriculture project",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill"
+    }
+  ]
+}
