@@ -66,7 +66,9 @@ try {
   plain.on('pageerror', error => errors.push(error.message));
   await plain.goto(route('lessons/'));
   assert.equal(await plain.locator('[data-search-item]').count(), records.length);
-  assert(await plain.locator('[data-filter-fields]').isDisabled());
+  assert.notEqual(await plain.locator('[data-filter-fields]').getAttribute('disabled'), null);
+  assert(await plain.locator('#lesson-search').isDisabled());
+  assert(await plain.locator('#lesson-grade').isDisabled());
   await plain.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Fellowship', exact: true }).click();
   assert(await plain.locator('h1').isVisible());
 
