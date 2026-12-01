@@ -1,0 +1,8 @@
+{
+  "createdAt": "2026-12-01T20:24:42.872Z",
+  "payloadFiles": 2252,
+  "archiveBytes": 21773859,
+  "archiveSha256": "112477ef721c5f30f2ca9a7098f6c26be0567a8cc75ca5e5b15e60c324783277",
+  "sourceCommit": "a4d0f217e231c03ae1123f9c45ebe69349726107",
+  "restoreVerified": true
+}

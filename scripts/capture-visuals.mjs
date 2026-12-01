@@ -22,7 +22,9 @@ try {
   for (const [name, url] of cases) {
     try {
       const response = await page.goto(url, { waitUntil: 'load', timeout: 45000 });
-      if (!response?.ok()) throw new Error(`HTTP ${response?.status()}`);
+      // A fragment-only navigation has no new HTTP response.
+      if (response && !response.ok()) throw new Error(`HTTP ${response.status()}`);
+      if (!response && new URL(page.url()).href !== new URL(url).href) throw new Error('The expected page was not reached.');
       await page.screenshot({ path: `verification-screenshots/${name}.png`, animations: 'disabled', timeout: 15000 });
       console.log(`Captured visual review: ${name}`);
     } catch (error) {
