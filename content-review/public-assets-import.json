@@ -1,0 +1,61 @@
+{
+  "importedAt": "2026-12-01T19:14:13.988Z",
+  "assets": [
+    {
+      "path": "public/images/asap-learning-hero.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-02/home-hero.jpg",
+      "alt": "People taking part in a hands-on learning activity",
+      "sourceUrl": "https://stemteachers.asu.edu/",
+      "bytes": 440698,
+      "sha256": "5867b9453ae2d1772604ca797ec8ce5643c6f6c96776c6fb78a1156674b81972"
+    },
+    {
+      "path": "public/images/amanda-whitehurst.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-03/contact-whitehurst.png",
+      "alt": "Amanda Whitehurst",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+      "bytes": 31131,
+      "sha256": "b2b8fbaa1d27d67d277f1e8a27ff592e4fe0895a89cba8b4edf1d611850ab33e"
+    },
+    {
+      "path": "public/images/ruth-wylie.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-03/contact-wylie.png",
+      "alt": "Ruth Wylie",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+      "bytes": 29817,
+      "sha256": "abe04c7ee7339594ff3468fea34771847ea0443b21f17fdcf91965a35c220367"
+    },
+    {
+      "path": "public/images/aarini-gupta.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-03/Screenshot%202026-03-23%20at%2010.29.02%E2%80%AFAM_1.png",
+      "alt": "Aarini Gupta",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+      "bytes": 33413,
+      "sha256": "e88e6e8fe5c81367fd60884116d01dfd7040de804f543d1f10d0d8a284793467"
+    },
+    {
+      "path": "public/images/akshith-kumar-dharavath.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-03/contact-akshith_1.png",
+      "alt": "Akshith Kumar Dharavath",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+      "bytes": 32241,
+      "sha256": "fca0e4f31980a902efe9a65d3c30cb2e8d23dfad8a8307c1617f4acd5c5d3616"
+    },
+    {
+      "path": "public/images/cougars-clash-robotics.png",
+      "url": "https://stemteachers.asu.edu/sites/default/files/inline-images/CougarsClash.png",
+      "alt": "Cougars Clash robotics tournament",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-elizabeth-colton",
+      "bytes": 647341,
+      "sha256": "446f05c3c6ab483904e8b3bfc730f2a000e39913822e61346f1c74e9e86595d9"
+    },
+    {
+      "path": "public/images/kaitlin-mcgill-project.jpg",
+      "url": "https://stemteachers.asu.edu/sites/default/files/inline-images/KM_Picture2.jpg",
+      "alt": "Lettuce growing as part of a classroom agriculture project",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill",
+      "bytes": 16626,
+      "sha256": "b6243ee1951b63ad6e291be771d9802d3960a54819b3745b6a95f1ac01c075e7"
+    }
+  ]
+}
