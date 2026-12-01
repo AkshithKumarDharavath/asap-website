@@ -9,14 +9,15 @@ const token = process.env.ASSET_IMPORT_TOKEN;
 assert(repository === 'AkshithKumarDharavath/asap-website' && token, 'Run through the repository image-import workflow.');
 assert(process.env.GITHUB_REF_NAME === 'main', 'Import public assets on main only.');
 const { assets } = JSON.parse(await readFile(new URL('../config/public-images.json', import.meta.url), 'utf8'));
-assert(Array.isArray(assets) && assets.length > 0 && assets.length <= 12);
+assert(Array.isArray(assets) && assets.length > 0 && assets.length <= 80);
 const paths = new Set();
 for (const asset of assets) {
   assert(/^public\/images\/[a-z0-9-]+\.(?:png|jpg)$/u.test(asset.path), 'Use an approved local image path.');
   assert(!paths.has(asset.path), 'Duplicate image path.'); paths.add(asset.path);
   const url = new URL(asset.url);
   assert(url.protocol === 'https:' && url.hostname === 'stemteachers.asu.edu' && url.pathname.startsWith('/sites/default/files/'));
-  assert(!url.username && !url.password && !url.search && !url.hash);
+  assert(!url.username && !url.password && !url.hash);
+  assert([...url.searchParams.keys()].every(key => key === 'itok'), 'Only public Drupal image-style query strings are permitted.');
 }
 
 async function api(path, method = 'GET', value) {
@@ -49,7 +50,15 @@ async function download(asset) {
   }
   throw failure;
 }
-const downloaded = await Promise.all(assets.map(download));
+// Bound concurrent requests to the original site's frequently overloaded backend.
+const downloaded = new Array(assets.length);
+let nextAsset = 0;
+await Promise.all(Array.from({ length: Math.min(4, assets.length) }, async () => {
+  while (nextAsset < assets.length) {
+    const index = nextAsset++;
+    downloaded[index] = await download(assets[index]);
+  }
+}));
 const head = await api('git/ref/heads/main');
 const parent = await api(`git/commits/${head.object.sha}`);
 const entries = await Promise.all(downloaded.map(async ({ asset, bytes }) => {
