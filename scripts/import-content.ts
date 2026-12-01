@@ -17,7 +17,7 @@ async function regularFile(filename: string): Promise<Buffer> {
 export async function importContentBundle({ bundlePath, projectRoot }: ImportOptions): Promise<ImportResult> {
   const root = path.resolve(projectRoot ?? fileURLToPath(new URL('../', import.meta.url)));
   const bytes = await regularFile(path.resolve(bundlePath));
-  if (bytes.length > 2 * 1024 * 1024) throw new Error('Content bundle exceeds the 2 MB import limit.');
+  if (bytes.length > 10 * 1024 * 1024) throw new Error('Content bundle exceeds the 10 MB import limit.');
   const bundle: unknown = JSON.parse(bytes.toString('utf8'));
   if (!bundle || typeof bundle !== 'object' || Array.isArray(bundle)) throw new Error('Content bundle must be an object.');
   const value = bundle as Record<string, unknown>;

@@ -1,0 +1,243 @@
+{
+  "reviewedAt": "2026-12-01",
+  "impact": {
+    "eyebrow": "The difference teachers make",
+    "title": "Stronger teaching. More possibilities for Arizona students.",
+    "period": "ASAP’s first two years, as reported on its website",
+    "sourceUrl": "https://stemteachers.asu.edu/",
+    "researchUrl": "https://stemteachers.asu.edu/impact",
+    "stats": [
+      {
+        "value": "247,000+",
+        "numericValue": 247000,
+        "prefix": "",
+        "suffix": "+",
+        "label": "Students reached",
+        "detail": "Reported impact over the program’s first two years."
+      },
+      {
+        "value": "2,000+",
+        "numericValue": 2000,
+        "prefix": "",
+        "suffix": "+",
+        "label": "STEM lessons created",
+        "detail": "Teaching ideas developed through the program."
+      },
+      {
+        "value": "Nearly 900",
+        "numericValue": 900,
+        "prefix": "Nearly ",
+        "suffix": "",
+        "label": "Fellow-led STEM projects",
+        "detail": "Projects hosted by ASAP Fellows."
+      },
+      {
+        "value": "Nearly 35,000",
+        "numericValue": 35000,
+        "prefix": "Nearly ",
+        "suffix": "",
+        "label": "Hours of professional learning",
+        "detail": "Professional development attended by Fellows."
+      }
+    ],
+    "story": "Support for educators becomes new learning experiences, shared teaching resources, and hands-on STEM projects in Arizona classrooms.",
+    "researchHighlight": {
+      "value": "90.1%",
+      "label": "Reported stronger student engagement",
+      "detail": "At the end of Year 2, 90.1% of responding Fellows strongly affirmed that their students appeared more engaged during STEM activities.",
+      "qualification": "Teacher-reported perceptions from the program evaluation; this is not a causal estimate or a current statewide student measure.",
+      "sourceUrl": "https://stemteachers.asu.edu/sites/default/files/2024-10/ASAP-report-impactsStudents.pdf"
+    },
+    "reports": [
+      {
+        "title": "Student engagement, interest, and learning",
+        "summary": "Read the evaluation of Fellows’ reports about their students’ STEM experiences.",
+        "url": "https://stemteachers.asu.edu/sites/default/files/2024-10/ASAP-report-impactsStudents.pdf"
+      },
+      {
+        "title": "Participating for two years",
+        "summary": "Explore findings about continuing participation, confidence, teaching, and classroom experiences.",
+        "url": "https://stemteachers.asu.edu/sites/default/files/2024-10/ASAP-report-impact2YRS.pdf"
+      },
+      {
+        "title": "STEM teaching in Arizona classrooms",
+        "summary": "Explore themes from first-year Fellows’ interviews about resources, teaching, and student perspectives.",
+        "url": "https://stemteachers.asu.edu/sites/default/files/2024-10/ASAP-report-impactClassroom.pdf"
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "text": "We will cherish all we have been able to achieve…",
+      "author": "Kasi Brandt Johnson",
+      "sourceUrl": "https://stemteachers.asu.edu/",
+      "isExcerpt": true
+    },
+    {
+      "text": "Much more willing to take risks…",
+      "author": "Rob Lynch",
+      "sourceUrl": "https://stemteachers.asu.edu/",
+      "isExcerpt": true
+    },
+    {
+      "text": "…all students want to learn. If the teacher has a passion, they will learn.",
+      "author": "Kaitlin McGill",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill",
+      "isExcerpt": true
+    }
+  ],
+  "contact": {
+    "title": "People behind the possibilities.",
+    "intro": "ASAP brings together Arizona State University’s Center for Science and the Imagination and Mary Lou Fulton College for Teaching and Learning Innovation.",
+    "teamIntro": "Founded in 2022, the ASAP team includes many former classroom teachers working to strengthen STEM education across Arizona.",
+    "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+    "collaborators": [
+      {
+        "name": "Center for Science and the Imagination",
+        "url": "https://csi.asu.edu/"
+      },
+      {
+        "name": "Mary Lou Fulton College for Teaching and Learning Innovation",
+        "url": "https://education.asu.edu/"
+      }
+    ],
+    "team": [
+      {
+        "name": "Amanda Whitehurst",
+        "roles": [
+          "Convergence Lead, co-PI",
+          "Arizona STEM Acceleration Project"
+        ],
+        "email": "Arober16@asu.edu",
+        "alternateEmail": "Amanda.Whitehurst@asu.edu",
+        "alternateEmailSourceUrl": "https://stemteachers.asu.edu/",
+        "phone": "520-551-0454",
+        "imageUrl": "https://stemteachers.asu.edu/sites/default/files/2023-03/contact-whitehurst.png",
+        "imageKey": "amanda",
+        "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+      },
+      {
+        "name": "Ruth Wylie",
+        "roles": [
+          "Co-Director, Center for Science and the Imagination",
+          "Associate Research Professor, Mary Lou Fulton College for Teaching and Learning Innovation"
+        ],
+        "email": "Ruth.Wylie@asu.edu",
+        "phone": null,
+        "imageUrl": "https://stemteachers.asu.edu/sites/default/files/2023-03/contact-wylie.png",
+        "imageKey": "ruth",
+        "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+      },
+      {
+        "name": "Aarini Gupta",
+        "roles": [
+          "Social Media Aide",
+          "Arizona STEM Acceleration Project"
+        ],
+        "email": "agupt484@asu.edu",
+        "phone": null,
+        "imageUrl": "https://stemteachers.asu.edu/sites/default/files/2026-03/Screenshot%202026-03-23%20at%2010.29.02%E2%80%AFAM_1.png",
+        "imageKey": "aarini",
+        "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+      },
+      {
+        "name": "Akshith Kumar Dharavath",
+        "roles": [
+          "Social Media Aide",
+          "Arizona STEM Acceleration Project"
+        ],
+        "email": "adharava@asu.edu",
+        "phone": null,
+        "imageUrl": "https://stemteachers.asu.edu/sites/default/files/2026-03/contact-akshith_1.png",
+        "imageKey": "akshith",
+        "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+      }
+    ],
+    "newsletterUrl": "https://mailchi.mp/005f2b6773fa/asap-mailing-list-sign-up",
+    "formFields": [
+      "First Name",
+      "Last Name",
+      "Email",
+      "Message"
+    ],
+    "formImplementationNote": "The original page has a Drupal-backed contact form. Copying the fields does not recreate its delivery backend. A mailto-based implementation must be labeled as opening the visitor’s email app, not as sending a message."
+  },
+  "classroomStories": [
+    {
+      "title": "Robotics that keeps students coming back",
+      "teacher": "Elizabeth Colton",
+      "school": "Crane Middle School",
+      "students": 340,
+      "summary": "Students coded robots, designed team identities, and took part in classroom robotics tournaments.",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-elizabeth-colton",
+      "imageKey": "robotics-story"
+    },
+    {
+      "title": "Connecting agriculture with space exploration",
+      "teacher": "Kaitlin McGill",
+      "school": "Crane Middle School",
+      "students": 120,
+      "summary": "A classroom project connects hydroponics, local agriculture, and research about growing plants on Mars.",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill",
+      "imageKey": "agriculture-story"
+    }
+  ],
+  "images": [
+    {
+      "key": "hero",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-02/home-hero.jpg",
+      "suggestedLocalName": "asap-learning-hero.jpg",
+      "alt": "People taking part in a hands-on learning activity",
+      "sourceUrl": "https://stemteachers.asu.edu/"
+    },
+    {
+      "key": "amanda",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-03/contact-whitehurst.png",
+      "suggestedLocalName": "amanda-whitehurst.png",
+      "alt": "Amanda Whitehurst",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+    },
+    {
+      "key": "ruth",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-03/contact-wylie.png",
+      "suggestedLocalName": "ruth-wylie.png",
+      "alt": "Ruth Wylie",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+    },
+    {
+      "key": "aarini",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-03/Screenshot%202026-03-23%20at%2010.29.02%E2%80%AFAM_1.png",
+      "suggestedLocalName": "aarini-gupta.png",
+      "alt": "Aarini Gupta",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+    },
+    {
+      "key": "akshith",
+      "url": "https://stemteachers.asu.edu/sites/default/files/2026-03/contact-akshith_1.png",
+      "suggestedLocalName": "akshith-kumar-dharavath.png",
+      "alt": "Akshith Kumar Dharavath",
+      "sourceUrl": "https://stemteachers.asu.edu/contact-us"
+    },
+    {
+      "key": "robotics-story",
+      "url": "https://stemteachers.asu.edu/sites/default/files/inline-images/CougarsClash.png",
+      "suggestedLocalName": "cougars-clash-robotics.png",
+      "alt": "Cougars Clash robotics tournament",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-elizabeth-colton"
+    },
+    {
+      "key": "agriculture-story",
+      "url": "https://stemteachers.asu.edu/sites/default/files/inline-images/KM_Picture2.jpg",
+      "suggestedLocalName": "kaitlin-mcgill-project.jpg",
+      "alt": "Lettuce growing as part of a classroom agriculture project",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill"
+    }
+  ],
+  "sourceCautions": [
+    "The homepage’s four main impact figures describe the program’s first two years. Do not label them as current cumulative totals.",
+    "The mailing-list page separately states more than 900 fellowships and over 250,000 students since launch, without the same reporting period. Do not combine these figures into the first-two-year set.",
+    "The contact page lists Arober16@asu.edu for Amanda; the homepage lists Amanda.Whitehurst@asu.edu. Both are public, but the difference is preserved rather than silently resolved.",
+    "Ruth, Aarini, and Akshith have no public phone number on the source contact page; do not add internal numbers.",
+    "Images were located on the original public organization site. These URLs are not a statement that local copies were downloaded or that the original origin will remain available."
+  ]
+}

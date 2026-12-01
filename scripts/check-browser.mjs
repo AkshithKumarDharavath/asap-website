@@ -1,103 +1,135 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-// Playwright is installed only by the verification job, not by the site build.
+// Browser packages are verification-only; the website build has no dependencies.
 const base = new URL(process.env.SITE_URL ?? '');
 assert.equal(base.protocol, 'https:', 'SITE_URL must be the deployed HTTPS address.');
 assert(!base.username && !base.password && !base.search && !base.hash);
 if (!base.pathname.endsWith('/')) base.pathname += '/';
 const route = value => new URL(value, base).href;
+const original = JSON.parse(await readFile(new URL('../content-bundle.json', import.meta.url), 'utf8'));
+const site = JSON.parse(await readFile(new URL('../src/data/site.json', import.meta.url), 'utf8'));
 const errors = [];
 const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
 console.log('Browser version:', browser.version());
+const watch = page => page.on('pageerror', error => errors.push(error.message));
+const stableJSON = value => JSON.stringify(value, (_key, item) => item && typeof item === 'object' && !Array.isArray(item) ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b))) : item);
+const digest = value => createHash('sha256').update(stableJSON(value)).digest('hex');
+async function loadedImages(page) {
+  for (const image of await page.locator('main img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(image => image.decode());
+    assert(await image.evaluate(image => image.naturalWidth > 0), 'An original site photograph did not load.');
+    assert.equal(new URL(await image.getAttribute('src'), base).origin, base.origin);
+  }
+}
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-  const page = await context.newPage();
-  page.on('pageerror', error => errors.push(error.message));
-  page.setDefaultTimeout(15000);
-  await page.goto(base.href, { waitUntil: 'networkidle' });
+  const page = await context.newPage(); watch(page); page.setDefaultTimeout(15000);
+  await page.goto(base.href, { waitUntil: 'load' });
   assert.equal(await page.locator('h1').count(), 1);
   assert(await page.locator('main').isVisible());
+  assert.equal(await page.locator('#impact .impact-stat').count(), site.impact.stats.length);
+  assert((await page.locator('#impact').textContent()).includes('247,000+'));
+  assert((await page.locator('.impact-period').textContent()).includes(site.impact.period));
+  const carousel = page.locator('[data-quote-carousel]');
+  assert.equal(await carousel.locator('[data-quote-item]').count(), site.quotes.length);
+  await carousel.locator('[data-quote-controls]:not([hidden])').waitFor();
+  const currentQuote = carousel.locator('[data-quote-item]:not([hidden]) cite');
+  assert.equal(await currentQuote.textContent(), site.quotes[0].author);
+  await carousel.locator('[data-quote-next]').click();
+  assert.equal(await currentQuote.textContent(), site.quotes[1].author);
+  await carousel.locator('[data-quote-prev]').click();
+  assert.equal(await currentQuote.textContent(), site.quotes[0].author);
+  await loadedImages(page);
+  const footer = await page.locator('footer').textContent();
+  for (const removed of ['Generation time does not mean every source was reverified', 'No production availability or automatic failover is represented']) assert(!footer.includes(removed));
+
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Lesson plans', exact: true }).click();
   await page.waitForSelector('[data-filter-fields]:not([disabled])');
-  const records = await page.locator('[data-search-item]').evaluateAll(items => items.map(item => ({
-    text: item.dataset.searchText.toLowerCase(), grade: item.dataset.grade,
-    href: item.querySelector('h3 a').getAttribute('href'),
-  })));
-  assert(records.length > 0, 'The deployed library must contain public lesson resources.');
+  const records = await page.locator('[data-search-item]').evaluateAll(items => items.map(item => ({ text: item.dataset.searchText.toLowerCase(), grades: JSON.parse(item.dataset.gradeValues || JSON.stringify([item.dataset.grade])), subjects: JSON.parse(item.dataset.subjectValues || JSON.stringify([item.dataset.subject])), href: item.querySelector('h3 a').getAttribute('href') })));
+  assert.equal(records.length, original.lessons.filter(item => item.publicationStatus === 'published').length);
+  assert(records.length > 0, 'The deployed catalog must contain published resources.');
+  const pageSize = Number(await page.locator('[data-filter-root]').getAttribute('data-page-size')) || 24;
+  const visible = page.locator('[data-search-item]:not([hidden])');
+  const waitCount = n => page.waitForFunction(n => document.querySelectorAll('[data-search-item]:not([hidden])').length === n, n);
+  await waitCount(Math.min(records.length, pageSize));
+  if (records.length > pageSize) { await page.locator('[data-filter-more]').click(); await waitCount(Math.min(records.length, pageSize * 2)); }
   const term = records.some(item => item.text.includes('password')) ? 'password' : records[0].text.split(/\s+/)[0];
-  const expected = records.filter(item => item.text.includes(term)).length;
   await page.locator('#lesson-search').fill(`  ${term.toUpperCase()}  `);
-  await page.waitForFunction(n => document.querySelectorAll('[data-search-item]:not([hidden])').length === n, expected);
-  const shown = await page.locator('[data-search-item]:visible').allTextContents();
-  assert.equal(shown.length, expected);
-  await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
-  await page.waitForFunction(n => document.querySelectorAll('[data-search-item]:not([hidden])').length === n, records.length);
-  const grade = records.some(item => item.grade === '8') ? '8' : records[0].grade;
+  await waitCount(Math.min(records.filter(item => item.text.includes(term)).length, pageSize));
+  assert((await visible.evaluateAll(items => items.map(item => item.dataset.searchText.toLowerCase()))).every(text => text.includes(term)));
+  await page.getByRole('button', { name: 'Clear filters', exact: true }).click(); await waitCount(Math.min(records.length, pageSize));
+  const gradeOptions = await page.locator('#lesson-grade option').evaluateAll(items => items.map(item => item.value).filter(Boolean));
+  const grade = gradeOptions.includes('8') ? '8' : gradeOptions[0]; assert(grade);
   await page.locator('#lesson-grade').selectOption(grade);
-  await page.waitForFunction(n => document.querySelectorAll('[data-search-item]:not([hidden])').length === n, records.filter(item => item.grade === grade).length);
-  assert((await page.locator('[data-search-item]:visible').evaluateAll(items => items.map(item => item.dataset.grade))).every(value => value === grade));
+  const gradeRecords = records.filter(item => item.grades.includes(grade));
+  await waitCount(Math.min(gradeRecords.length, pageSize));
+  assert((await visible.evaluateAll(items => items.map(item => JSON.parse(item.dataset.gradeValues)))).every(values => values.includes(grade)));
+  const subjectOptions = await page.locator('#lesson-subject option').evaluateAll(items => items.map(item => item.value).filter(Boolean));
+  const subject = subjectOptions.find(value => gradeRecords.some(item => item.subjects.includes(value))); assert(subject);
+  await page.locator('#lesson-subject').selectOption(subject);
+  await waitCount(Math.min(gradeRecords.filter(item => item.subjects.includes(subject)).length, pageSize));
+  assert((await visible.evaluateAll(items => items.map(item => JSON.parse(item.dataset.subjectValues)))).every(values => values.includes(subject)));
   await page.locator('#lesson-search').fill('asap-no-matching-resource-8c71df09');
-  await page.waitForSelector('[data-filter-empty]:not([hidden])');
-  assert.equal(await page.locator('[data-search-item]:visible').count(), 0);
-  await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
-  await page.waitForFunction(n => document.querySelectorAll('[data-search-item]:not([hidden])').length === n, records.length);
+  await page.waitForSelector('[data-filter-empty]:not([hidden])'); assert.equal(await visible.count(), 0);
+  await page.getByRole('button', { name: 'Clear filters', exact: true }).click(); await waitCount(Math.min(records.length, pageSize));
 
   const detail = new URL(records.find(item => item.text.includes('confidentiality'))?.href ?? records[0].href, base).href;
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const url of [base.href, route('lessons/'), detail]) {
-      await page.goto(url, { waitUntil: 'networkidle' });
+    for (const url of [base.href, route('lessons/'), detail, route('contact/')]) {
+      await page.goto(url, { waitUntil: 'load' });
       const dimensions = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth }));
       assert(dimensions.page <= dimensions.viewport + 1, `Horizontal overflow at ${width}px on ${url}: ${JSON.stringify(dimensions)}`);
       assert.equal(await page.locator('h1').count(), 1);
     }
   }
-  await page.goto(base.href);
-  await page.keyboard.press('Tab');
+  const team = page.locator('.team-card'); assert.equal(await team.count(), site.contact.team.length);
+  for (let index = 0; index < site.contact.team.length; index++) {
+    const person = site.contact.team[index], card = team.nth(index);
+    assert.equal(await card.locator('h3').textContent(), person.name);
+    assert.equal(await card.locator('a[href^="mailto:"]').getAttribute('href'), `mailto:${person.email}`);
+    if (person.phone) assert.equal(await card.locator('a[href^="tel:"]').getAttribute('href'), `tel:${person.phone.replace(/[^+0-9]/g, '')}`);
+  }
+  await page.locator('[data-contact-fields]:not([disabled])').waitFor();
+  for (const name of ['firstName', 'lastName', 'email', 'message']) assert(await page.locator(`[data-contact-form] [name="${name}"]`).isEnabled());
+  assert(await page.getByRole('button', { name: 'Prepare email' }).isVisible());
+  await loadedImages(page); // No submit: this flow prepares a local mail draft, never a fake sent message.
+  await page.goto(base.href); await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '#main');
-  await page.keyboard.press('Enter');
-  assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+  await page.keyboard.press('Enter'); assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
 
   const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-  const plain = await noScript.newPage();
-  plain.on('pageerror', error => errors.push(error.message));
-  await plain.goto(route('lessons/'));
+  const plain = await noScript.newPage(); watch(plain); await plain.goto(route('lessons/'));
   assert.equal(await plain.locator('[data-search-item]').count(), records.length);
-  assert.notEqual(await plain.locator('[data-filter-fields]').getAttribute('disabled'), null);
   assert(await plain.locator('#lesson-search').isDisabled());
-  assert(await plain.locator('#lesson-grade').isDisabled());
-  await plain.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Fellowship', exact: true }).click();
-  assert(await plain.locator('h1').isVisible());
+  await plain.goto(route('contact/')); assert.equal(await plain.locator('.team-card a[href^="mailto:"]').count(), site.contact.team.length);
+  assert(await plain.locator('[name="firstName"]').isDisabled());
+  const reduced = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+  const calm = await reduced.newPage(); watch(calm); await calm.goto(base.href, { waitUntil: 'load' });
+  assert.equal(await calm.evaluate(() => document.documentElement.classList.contains('motion-enabled')), false);
+  assert.equal(await calm.locator('h1').evaluate(element => getComputedStyle(element).opacity), '1');
 
-  const bundleUrl = new URL('../content-bundle.json', import.meta.url);
-  const original = JSON.parse(await readFile(bundleUrl, 'utf8'));
-  const studio = await context.newPage();
-  studio.on('pageerror', error => errors.push(error.message));
-  await studio.goto(pathToFileURL(fileURLToPath(new URL('../tools/content-studio/index.html', import.meta.url))).href);
-  await studio.locator('#bundle-file').setInputFiles(fileURLToPath(bundleUrl));
+  const studio = await context.newPage(); watch(studio);
+  await studio.goto(new URL('../tools/content-studio/index.html', import.meta.url).href);
+  await studio.locator('#bundle-file').setInputFiles(fileURLToPath(new URL('../content-bundle.json', import.meta.url)));
   await studio.waitForFunction(n => document.querySelector('#bundle-status').textContent.includes(`${n} lessons`), original.lessons.length);
-  await studio.locator('[data-kind="lessons"]').click();
+  await studio.locator('[data-kind="lessons"]').click(); assert.equal(await studio.locator('#record-list .item').count(), Math.min(100, original.lessons.length));
+  if (original.lessons.length > 100) { await studio.locator('#show-more').click(); assert.equal(await studio.locator('#record-list .item').count(), Math.min(200, original.lessons.length)); }
+  await studio.locator('#record-search').fill(original.lessons[0].slug);
   await studio.locator('#record-list .item button').first().click();
   assert.equal(await studio.locator('#field-author').inputValue(), original.lessons[0].author ?? '');
-  await studio.locator('#preview').click();
-  assert(await studio.locator('#preview-dialog').isVisible());
-  assert.equal(await studio.locator('#preview-title').textContent(), original.lessons[0].title);
-  await studio.locator('#close-preview').click();
-  const downloadEvent = studio.waitForEvent('download');
-  await studio.locator('#download').click();
-  const download = await downloadEvent;
-  const stream = await download.createReadStream();
-  assert(stream, 'Content Studio must produce a downloadable bundle.');
-  const chunks = [];
-  for await (const chunk of stream) chunks.push(chunk);
-  const roundtrip = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  assert.deepEqual(roundtrip, original, 'Offline load/download must preserve the public content and attribution.');
+  await studio.locator('#preview').click(); assert(await studio.locator('#preview-dialog').isVisible());
+  assert.equal(await studio.locator('#preview-title').textContent(), original.lessons[0].title); await studio.locator('#close-preview').click();
+  const event = studio.waitForEvent('download'); await studio.locator('#download').click();
+  const stream = await (await event).createReadStream(); assert(stream, 'Content Studio must download its bundle.');
+  const chunks = []; for await (const chunk of stream) chunks.push(chunk);
+  assert.equal(digest(JSON.parse(Buffer.concat(chunks).toString('utf8'))), digest(original), 'The full catalog and attribution must survive an offline roundtrip.');
   assert.deepEqual(errors, [], 'Pages must not raise uncaught JavaScript errors.');
-  console.log('Browser checks passed: navigation, search, grade filtering, empty/reset, 320/390/1440px reflow, keyboard skip link, no-JS reading, and offline editor preview/download.');
-  console.log('These functional checks do not establish full WCAG conformance or pedagogical review.');
-} finally {
-  await browser.close();
-}
+  console.log(`Browser checks passed: ${records.length} records, pagination, multi-value facets, impact/reflections, team/photos, 320/390/1440px reflow, keyboard, no-JS/reduced-motion, offline editor roundtrip.`);
+  console.log('Functional checks do not establish full WCAG conformance or pedagogical review.');
+} finally { await browser.close(); }

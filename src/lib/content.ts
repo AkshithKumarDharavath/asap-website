@@ -31,6 +31,9 @@ export interface Lesson {
   sourcePageUrl?: string;
   durationText?: string;
   reviewNote?: string;
+  gradeLevels?: string[];
+  subjects?: string[];
+  catalogSnapshotDate?: string;
 }
 
 type RecordValue = Record<string, unknown>;
@@ -84,6 +87,15 @@ function calendarDate(value: string, label: string): string {
 
 function reviewedAt(record: RecordValue): string {
   return calendarDate(text(record, 'reviewedAt', 10), 'reviewedAt');
+}
+
+function labels(record: RecordValue, key: string): string[] {
+  const value = record[key];
+  if (!Array.isArray(value) || value.length > 30) throw new Error(`${key} must be an array of up to 30 labels.`);
+  return [...new Set(value.map(entry => {
+    if (typeof entry !== 'string' || !entry.trim() || entry.trim().length > 80) throw new Error(`Invalid ${key} label.`);
+    return entry.trim();
+  }))];
 }
 
 function sourceUrl(record: RecordValue): string {
@@ -183,7 +195,7 @@ export function validateLessons(value: unknown): Lesson[] {
     }
     return {
       slug: slug(record),
-      title: text(record, 'title', 120),
+      title: text(record, 'title', 240),
       summary: text(record, 'summary', 500),
       subject: text(record, 'subject', 80),
       gradeBand: text(record, 'gradeBand', 40),
@@ -196,6 +208,9 @@ export function validateLessons(value: unknown): Lesson[] {
       ...(record.sourcePageUrl === undefined ? {} : { sourcePageUrl: sourceUrl({ sourceUrl: record.sourcePageUrl }) }),
       ...(record.durationText === undefined ? {} : { durationText: text(record, 'durationText', 200) }),
       ...(record.reviewNote === undefined ? {} : { reviewNote: text(record, 'reviewNote', 400) }),
+      ...(record.gradeLevels === undefined ? {} : { gradeLevels: labels(record, 'gradeLevels') }),
+      ...(record.subjects === undefined ? {} : { subjects: labels(record, 'subjects') }),
+      ...(record.catalogSnapshotDate === undefined ? {} : { catalogSnapshotDate: calendarDate(text(record, 'catalogSnapshotDate', 10), 'catalogSnapshotDate') }),
     };
   });
 }

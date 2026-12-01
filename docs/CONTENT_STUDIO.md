@@ -8,14 +8,16 @@ The tool has no server, staff accounts, network requests, or automatic publishin
 
 1. Obtain the current `content-bundle.json` from the maintainer. Begin with this complete bundle so existing records are preserved.
 2. Open `tools/content-studio/index.html` and select the bundle file.
-3. Choose Opportunities or Lesson plans. Select a record or use the add button.
+3. Choose Opportunities or Lesson plans. Search the complete loaded list by title, teacher/author, or page slug, then select a record or use the add button. The first 100 matching records appear in their original source order; use **Show 100 more records** to continue. Search always covers the full list, including records not yet displayed. The bundle status shows the full loaded totals.
 4. Enter the authoritative source URL, a short description, audience or grade band, and the date the source was checked. Keep existing page slugs stable so links continue working.
-5. For an opportunity, preserve the exact closing timestamp, UTC offset, and named timezone from the source. Phoenix uses `America/Phoenix` and UTC−07:00. For another region, ask the maintainer to check the source timezone and daylight saving time. Unknown lesson duration should remain blank.
+5. For an opportunity, preserve the exact closing timestamp, UTC offset, and named timezone from the source. Phoenix uses `America/Phoenix` and UTC−07:00. For another region, ask the maintainer to check the source timezone and daylight saving time. Unknown lesson duration should remain blank. Lesson titles support up to 240 characters; opportunity titles support up to 120.
 6. Choose Draft, Published, or Archived. “Published” marks content eligible for a later build; it does not publish a website or provide approval permissions. The production build excludes drafts and places expired published opportunities in the archive.
 7. Use Preview to inspect the current form, then save the record in the bundle. Download the complete reviewed bundle when finished.
 8. Give that downloaded file to the maintainer. No live website has changed yet.
 
 Use public information only. Do not load private contact records, application responses, consent forms, internal notes, or credentials. Records contain only the fields required by the website's public content contract.
+
+Bundles up to 10 MB are supported in both the browser tool and the maintainer importer, allowing the full lesson catalog to be edited together. Optional teacher attribution, source-page links, duration descriptions, and public review notes are preserved. Grade and subject arrays appear as one complete label per line; a comma within a label does not divide it. The catalog snapshot date is retained as read-only provenance when editing an imported record. It is not changed to today's date or treated as a new source review.
 
 ## For the website maintainer
 

@@ -107,11 +107,15 @@ test('offline editor load/download validation preserves public attribution and s
   });
   const publicLesson = {
     ...lesson,
+    title: 'A'.repeat(131),
     durationMinutes: null,
     author: 'Approved teacher name',
     sourcePageUrl: 'https://example.org/asap/lesson',
     durationText: 'Two class sessions',
     reviewNote: 'The source describes a multi-session activity.',
+    gradeLevels: ['Middle school', 'High school'],
+    subjects: ['Science', 'Engineering, design and technology'],
+    catalogSnapshotDate: '2026-11-24',
   };
   const bundle = { formatVersion: 1, opportunities: [opportunity], lessons: [{ ...publicLesson, internalNotes: 'private' }] };
   const loaded = JSON.parse(JSON.stringify(normalize(bundle)));
@@ -119,14 +123,53 @@ test('offline editor load/download validation preserves public attribution and s
   assert.deepEqual(downloaded.lessons, [publicLesson]);
   assert.doesNotMatch(JSON.stringify(downloaded), /internalNotes|private/u);
   assert.throws(() => normalize({ ...bundle, lessons: [{ ...publicLesson, sourcePageUrl: 'javascript:alert(1)' }] }), /HTTPS/u);
+  assert.throws(() => normalize({ ...bundle, lessons: [{ ...publicLesson, gradeLevels: 'Middle school' }] }), /separate labels/u);
+  assert.throws(() => normalize({ ...bundle, lessons: [{ ...publicLesson, catalogSnapshotDate: '2026-02-30' }] }), /real calendar date/u);
+  assert.throws(() => normalize({ ...bundle, opportunities: [{ ...opportunity, title: 'A'.repeat(131) }] }), /title/u);
 });
 
 test('maintainer import preserves optional lesson provenance', async () => {
   const f = await fixture();
   try {
-    const publicLesson = { ...lesson, durationMinutes: null, author: 'Approved teacher name', sourcePageUrl: 'https://example.org/asap/lesson', durationText: 'Two sessions', reviewNote: 'Public review note.' };
+    const publicLesson = { ...lesson, title: 'A'.repeat(131), durationMinutes: null, author: 'Approved teacher name', sourcePageUrl: 'https://example.org/asap/lesson', durationText: 'Two sessions', reviewNote: 'Public review note.', gradeLevels: ['6', '7'], subjects: ['Science', 'Engineering'], catalogSnapshotDate: '2026-11-24' };
     await fs.writeFile(f.bundlePath, JSON.stringify({ ...f.bundle, lessons: [publicLesson] }));
     await importContentBundle({ bundlePath: f.bundlePath, projectRoot: f.root });
     assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.dataDir, 'lessons.json'), 'utf8')), [publicLesson]);
+  } finally { await f.cleanup(); }
+});
+
+test('offline edit preserves structured catalog labels, long titles, and an existing snapshot date', async () => {
+  const html = await fs.readFile(new URL('../tools/content-studio/index.html', import.meta.url), 'utf8');
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert(script);
+  const record = { ...lesson, title: 'A'.repeat(131), gradeLevels: ['6', '7'], subjects: ['Science', 'Engineering, design and technology'], catalogSnapshotDate: '2026-11-24' };
+  const controls = new Map<string, { value: string; checked?: boolean }>();
+  const context = vm.createContext({ URL, Intl, Date, Set, Error, document: { querySelector: (selector: string) => controls.get(selector) } });
+  vm.runInContext(script.slice(0, script.indexOf("$('#bundle-file').addEventListener")), context);
+  vm.runInContext(`kind='lessons';editing=0;bundle=${JSON.stringify({ formatVersion: 1, opportunities: [], lessons: [record] })};`, context);
+  const fields = vm.runInContext('descriptors()', context);
+  for (const field of fields) {
+    const value = (record as Record<string, unknown>)[field.key];
+    controls.set('#field-' + field.key, { value: field.list ? ((value as string[] | undefined) ?? []).join('\n') : String(value ?? '') });
+  }
+  controls.set('#field-sample', { value: '', checked: record.sample });
+  const saved = JSON.parse(vm.runInContext('JSON.stringify(formRecord())', context));
+  assert.deepEqual(saved, record);
+  assert.equal(vm.runInContext("descriptors().find(field=>field.key==='catalogSnapshotDate').readOnly", context), true);
+  assert.equal(vm.runInContext("recordMatches(bundle.lessons[0], 'science-investigation')", context), true);
+  assert.equal(vm.runInContext("recordMatches({title:'A lesson',author:'A Teacher',slug:'source-slug'}, 'teacher')", context), true);
+  assert.equal(vm.runInContext("recordMatches({title:'A lesson',author:'A Teacher',slug:'source-slug'}, 'absent')", context), false);
+});
+
+test('bundles above the former 2 MB limit import while payloads over 10 MB are rejected', async () => {
+  const f = await fixture();
+  try {
+    await fs.writeFile(f.bundlePath, JSON.stringify(f.bundle) + ' '.repeat(2 * 1024 * 1024));
+    const imported = await importContentBundle({ bundlePath: f.bundlePath, projectRoot: f.root });
+    assert.equal(imported.lessons, 1);
+    const before = await fs.readFile(path.join(f.dataDir, 'lessons.json'), 'utf8');
+    await fs.writeFile(f.bundlePath, JSON.stringify(f.bundle) + ' '.repeat(10 * 1024 * 1024));
+    await assert.rejects(importContentBundle({ bundlePath: f.bundlePath, projectRoot: f.root }), /10 MB/u);
+    assert.equal(await fs.readFile(path.join(f.dataDir, 'lessons.json'), 'utf8'), before);
   } finally { await f.cleanup(); }
 });

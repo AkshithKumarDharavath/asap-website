@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-01",
+  "source": {
+    "requestedFolderUrl": "https://drive.google.com/drive/folders/0AGpT3MS04WURUk9PVA",
+    "catalogTitle": "ASAP Published Lessons.xlsx",
+    "catalogModifiedAt": "2024-12-15T01:58:25.175Z",
+    "catalogSheet": "Lesson Plan Export",
+    "catalogRowsScanned": 3488,
+    "publicationRule": "Moderation state exactly Published and Published exactly On; archived states excluded even when On.",
+    "catalogReference": "Internal program CMS export in the user-selected lesson collection; exact source routing retained outside the public repository."
+  },
+  "coverage": {
+    "publishedCatalogRows": 2131,
+    "excludedCatalogRows": 1357,
+    "stateCounts": [
+      {
+        "moderationState": "Published",
+        "publishedFlag": "On",
+        "rows": 2131
+      },
+      {
+        "moderationState": "Draft",
+        "publishedFlag": "Off",
+        "rows": 306
+      },
+      {
+        "moderationState": "Archived or archived-with-review-notes",
+        "rows": 1051
+      }
+    ],
+    "rootFolderListingCount": 1000,
+    "rootFolderListingComplete": false,
+    "rootListingLimitation": "Folder listing is capped at 1000 and omits its continuation cursor. Paginated search returns a different sparse subset and is not treated as complete shared-drive enumeration.",
+    "subfoldersScanned": [
+      {
+        "id": "1RgX2MaoyjCjMkZfQwpSZkzw2VqkXEqWN",
+        "items": 2,
+        "listingBelow1000Limit": true,
+        "continuationCursorAdvertisedByFolderWrapper": false,
+        "exhaustiveFolderCoverageProven": false
+      },
+      {
+        "id": "1DM6Pf_t6wWP-sc6a8uy7ljtN8IVUfzYa",
+        "items": 96,
+        "listingBelow1000Limit": true,
+        "continuationCursorAdvertisedByFolderWrapper": false,
+        "exhaustiveFolderCoverageProven": false
+      },
+      {
+        "id": "1ct31Jr2ZWms3eZ5TJ9MP2igvB2D8MaJI",
+        "items": 108,
+        "listingBelow1000Limit": true,
+        "continuationCursorAdvertisedByFolderWrapper": false,
+        "exhaustiveFolderCoverageProven": false
+      }
+    ],
+    "metadataOnly": true,
+    "individualResourceAccessibilityVerified": false,
+    "publicSharingVerified": false,
+    "privateColumnsExcluded": [
+      "ASAP Fellowship ID",
+      "Authored by",
+      "Email",
+      "ID",
+      "Revision ID",
+      "UUID",
+      "internal moderation notes",
+      "unpublished or archived titles and bodies",
+      "exact private workbook URL and unpublished collection file inventory"
+    ],
+    "unconfirmed2025FileCount": 96,
+    "supplementaryResourceCount": 108,
+    "folderEnumerationComplete": false,
+    "metadataSearchPagesInspected": 9
+  },
+  "duplicateResourceGroups": [],
+  "resourceResolutionCounts": {
+    "google-file-id-canonicalized": 1752,
+    "truncated-id-resolved-against-folder-metadata": 150,
+    "resource-link-recovered-from-public-ASAP-page": 175,
+    "truncated-or-invalid-resource-url": 53,
+    "exact-title-match-in-requested-folder": 1
+  },
+  "publicationNotes": [
+    "The public lesson metadata is a complete extraction of the 2131 Published+On rows in the December2024 catalog, not a fresh review of every linked teaching document.",
+    "The user-provided folder has a newer 2025 collection; retain separately verified newer public lessons and merge by Google resource file id.",
+    "Unknown duration remains null. Author, grade, and subject fields come from the catalog and are not invented.",
+    "No Google Drive permission was changed. Linked materials may require sign-in or provider access.",
+    "The raw workbook contains private columns and excluded records and is not part of this output.",
+    "After initial extraction, every one of the 228 truncated-resource fallbacks was attempted against its public ASAP page. Recovered full links and per-record evidence are in recovered-links.json; unavailable pages retain the original ASAP link. Catalog publication status and snapshot dates remain unchanged."
+  ],
+  "lessonsFile": "published-lessons.json",
+  "lessonCount": 2131,
+  "linkRecovery": {
+    "reviewedAt": "2026-12-01",
+    "evidenceFile": "recovered-links.json",
+    "fallbacksAttempted": 228,
+    "recoveredLinks": 175,
+    "remainingASAPPageFallbacks": 53,
+    "directResourceLinks": 2078,
+    "changedPublicResourceLinks": 1,
+    "method": "Primary resource hyperlink on the corresponding public ASAP lesson page; some web responses are cached. Unavailable pages skipped without retry.",
+    "sourceSharingPermissionsChanged": false,
+    "resourceBodiesMirrored": false
+  }
+}

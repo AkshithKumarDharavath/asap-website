@@ -1,14 +1,25 @@
 # Changelog
 
+## Unreleased — Full catalog and impact-first redesign
+
+- Expanded the public library to 2,137 indexed lessons: 2,131 explicitly Published/On rows from the December 15, 2024 catalog snapshot, plus six newer individually reviewed resources. Excluded draft and archived catalog rows and retained the historical snapshot provenance.
+- Preserved author, grade, subject, source, and resource-resolution metadata without copying private CMS fields or changing teaching-document permissions. Teaching resources remain external links rather than mirrored files.
+- Added multi-value grade/subject filtering, text search, and batches of 24, while retaining complete readable HTML without JavaScript.
+- Redesigned the homepage around the program's reported first-two-year impact, three attributed excerpts, original ASAP photographs served locally, and classroom stories.
+- Added the four public team profiles and contact routes, plus an explicitly labeled email-draft form with no fake submission confirmation.
+- Added progressive motion with reduced-motion and no-JavaScript paths, and expanded verification scripts for the complete catalog, images, contact behavior, filters, and offline editing.
+
+The last successful local build recorded 2,147 HTML pages, 2,159 total files, and 42,941 checked internal links/assets. The current native-suite result, deployment, and browser-verification status belong in `docs/VERIFICATION.md`; this entry does not claim a successful public redesign deployment or WCAG conformance.
+
 ## 0.2.0 — Built review release — December 1, 2026
 
 - Replaced the uncompiled framework foundation with a dependency-free TypeScript/Node static build.
-- Integrated six reviewed public lesson records, a historical grant, provider resources, public contact, and the verified newsletter link.
+- Integrated an initial reviewed public lesson subset, a historical grant, provider resources, public contact, and the verified newsletter link.
 - Added offline Content Studio, validated import with original-file backups, and a shared build/import lock.
-- Added real static output, hosting base-path support, deployment instructions, and an inactive GitHub Pages workflow.
+- Added real static output, hosting base-path support, deployment instructions, and a GitHub Pages workflow.
 - Verified generated page structure, public/private boundaries, links, preview HTTP behavior, and standby integrity.
 
-This is an independent review release. Public hosting, organizational adoption, browser layout, and assistive-technology verification are not claimed.
+The initial independent review release was deployed to GitHub Pages. That deployment is separate from the newer redesign/catalog work above. Organizational adoption and manual assistive-technology verification are not claimed.
 
 ## 0.1.0 — Development foundation — December 1, 2026
 

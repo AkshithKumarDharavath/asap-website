@@ -44,5 +44,129 @@
     "endsAt": "2027-05-01",
     "summary": "The current cohort runs through May 2027. The 2026 application deadline has passed; a future application round has not been verified.",
     "sourceUrl": "https://stemteachers.asu.edu/"
-  }
+  },
+  "impact": {
+    "period": "ASAP’s first two years, as reported on its website",
+    "sourceUrl": "https://stemteachers.asu.edu/",
+    "summary": "Support for educators becomes new learning experiences, shared teaching resources, and hands-on STEM projects in Arizona classrooms.",
+    "stats": [
+      {
+        "value": "247,000+",
+        "label": "Students reached",
+        "detail": "Reported impact over the program’s first two years."
+      },
+      {
+        "value": "2,000+",
+        "label": "STEM lessons created",
+        "detail": "Teaching ideas developed through the program."
+      },
+      {
+        "value": "Nearly 900",
+        "label": "Fellow-led STEM projects",
+        "detail": "Projects hosted by ASAP Fellows."
+      },
+      {
+        "value": "Nearly 35,000",
+        "label": "Hours of professional learning",
+        "detail": "Professional development attended by Fellows."
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "text": "We will cherish all we have been able to achieve…",
+      "author": "Kasi Brandt Johnson",
+      "sourceUrl": "https://stemteachers.asu.edu/"
+    },
+    {
+      "text": "Much more willing to take risks…",
+      "author": "Rob Lynch",
+      "sourceUrl": "https://stemteachers.asu.edu/"
+    },
+    {
+      "text": "…all students want to learn. If the teacher has a passion, they will learn.",
+      "author": "Kaitlin McGill",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill"
+    }
+  ],
+  "hero": {
+    "imageUrl": "/images/asap-learning-hero.jpg",
+    "alt": "People taking part in a hands-on learning activity",
+    "credit": "Arizona STEM Acceleration Project"
+  },
+  "contact": {
+    "intro": "ASAP brings together Arizona State University’s Center for Science and the Imagination and Mary Lou Fulton College for Teaching and Learning Innovation.",
+    "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+    "collaborators": [
+      {
+        "name": "Center for Science and the Imagination",
+        "url": "https://csi.asu.edu/"
+      },
+      {
+        "name": "Mary Lou Fulton College for Teaching and Learning Innovation",
+        "url": "https://education.asu.edu/"
+      }
+    ],
+    "team": [
+      {
+        "name": "Amanda Whitehurst",
+        "roles": [
+          "Convergence Lead, co-PI",
+          "Arizona STEM Acceleration Project"
+        ],
+        "email": "Arober16@asu.edu",
+        "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+        "phone": "520-551-0454",
+        "imageUrl": "/images/amanda-whitehurst.png"
+      },
+      {
+        "name": "Ruth Wylie",
+        "roles": [
+          "Co-Director, Center for Science and the Imagination",
+          "Associate Research Professor, Mary Lou Fulton College for Teaching and Learning Innovation"
+        ],
+        "email": "Ruth.Wylie@asu.edu",
+        "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+        "imageUrl": "/images/ruth-wylie.png"
+      },
+      {
+        "name": "Aarini Gupta",
+        "roles": [
+          "Social Media Aide",
+          "Arizona STEM Acceleration Project"
+        ],
+        "email": "agupt484@asu.edu",
+        "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+        "imageUrl": "/images/aarini-gupta.png"
+      },
+      {
+        "name": "Akshith Kumar Dharavath",
+        "roles": [
+          "Social Media Aide",
+          "Arizona STEM Acceleration Project"
+        ],
+        "email": "adharava@asu.edu",
+        "sourceUrl": "https://stemteachers.asu.edu/contact-us",
+        "imageUrl": "/images/akshith-kumar-dharavath.png"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "title": "Robotics that keeps students coming back",
+      "summary": "Students coded robots, designed team identities, and took part in classroom robotics tournaments.",
+      "teacher": "Elizabeth Colton",
+      "school": "Crane Middle School",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-elizabeth-colton",
+      "imageUrl": "/images/cougars-clash-robotics.png"
+    },
+    {
+      "title": "Connecting agriculture with space exploration",
+      "summary": "A classroom project connects hydroponics, local agriculture, and research about growing plants on Mars.",
+      "teacher": "Kaitlin McGill",
+      "school": "Crane Middle School",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill",
+      "imageUrl": "/images/kaitlin-mcgill-project.jpg"
+    }
+  ]
 }
