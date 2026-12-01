@@ -1,10 +1,10 @@
 # Hosting the ASAP backup website
 
-**Status:** Deployment instructions and a prepared workflow. A hosting account, repository, public URL, and accepted operating owner must be recorded after a real deployment. The presence of these files does not mean the site is hosted.
+**Status:** First review deployment completed successfully on GitHub Pages on December 1, 2026. Public URL: [https://akshithkumardharavath.github.io/asap-website/](https://akshithkumardharavath.github.io/asap-website/). This is an independent review version; ASAP/ASU adoption and institutional operating ownership have not been established.
 
 ## Recommended first setup
 
-Use a new project repository in Akshith's GitHub account for the first review deployment, then agree the institutional owner before ASAP relies on it. Keep the initial site clearly labeled as a review copy. This is a recommendation, not a statement that a repository or hosting account has been created.
+The first review deployment uses [https://github.com/AkshithKumarDharavath/asap-website](https://github.com/AkshithKumarDharavath/asap-website) in Akshith’s GitHub account. Keep this site labeled as a review copy and agree institutional ownership before ASAP relies on it.
 
 Create the repository at [GitHub's new repository page](https://github.com/new), choose the intended owner and an unused project name, and return the actual repository link to the person setting up the deployment. A repository name alone does not establish write access. Do not put unrelated private records into it.
 
@@ -64,15 +64,15 @@ If a content change is wrong, revert its source change, rebuild, and verify the 
 
 | Item | Verified value |
 | --- | --- |
-| Hosting account and primary owner | Not assigned |
+| Hosting account and primary owner | GitHub account AkshithKumarDharavath; first review deployment |
 | Second administrator | Not assigned |
-| Repository URL and default branch | Not recorded |
-| Hosted URL | Not deployed/recorded |
-| Deployment commit or release ID | Not recorded |
-| HTTPS and page checks | Not verified on a public host |
+| Repository URL and default branch | [https://github.com/AkshithKumarDharavath/asap-website](https://github.com/AkshithKumarDharavath/asap-website), main |
+| Hosted URL | [https://akshithkumardharavath.github.io/asap-website/](https://akshithkumardharavath.github.io/asap-website/) |
+| Deployment commit or release ID | Initial deployed commit 5072782f96d42d0ca0f209ed637d049c0637e4e1; subsequent releases tracked in Actions |
+| HTTPS and page checks | Initial deployment reported success; post-deploy HTTP/browser checks run in the publishing workflow |
 | Content review and refresh owner | Not assigned |
 | Alert recipient and support route | Not assigned |
-| Standby location and restoration result | Record after the actual exercise |
+| Standby location and restoration result | Initial release archive restored and its payload verified; independent team storage still to assign |
 
 ## Official references
 
@@ -82,4 +82,4 @@ If a content change is wrong, revert its source change, rebuild, and verify the 
 - [GitHub Pages: HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
 - [Cloudflare Pages: Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
 
-Checked December 1, 2026. These are provider instructions; they do not establish ASU approval or a completed deployment.
+Checked December 1, 2026. The deployment record above establishes the first review deployment; provider instructions do not establish ASU approval or organizational adoption.

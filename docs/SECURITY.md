@@ -17,7 +17,7 @@ Integrate approved staff authentication and MFA, server-enforced editor/publishe
 
 The host must provide HTTPS and a reviewed security-header configuration. Test a Content Security Policy against the actual compiled output, including any scripts added later, before enforcing it. Confirm appropriate cache rules and keep authenticated or private data out of public caches.
 
-This release has no third-party packages. Maintain Node, review any dependencies added later, preserve the lockfile, scan for secrets, and use least-privilege institutional release credentials. Document incident response and recovery ownership.
+The public website build has no third-party packages. The post-deployment browser job installs a pinned Playwright version only in its temporary verification runner. Maintain Node, review any dependencies added later, preserve the lockfile, scan for secrets, and use least-privilege institutional release credentials. Document incident response and recovery ownership.
 
 This document records boundaries and work to complete; it is not a security certification.
 

@@ -2,7 +2,7 @@
 
 A public website and portable backup candidate, initiated by **Akshith Kumar Dharavath**, ASU Computer Science senior and ASAP Social Media Aide.
 
-This release contains a working static website built from reviewed public sources. It is an independent review version, not an adopted ASU service or automatic failover system. Hosting and institutional ownership are recorded only after an actual deployment.
+This release contains a working static website built from reviewed public sources. It is an independent review version, not an adopted ASU service or automatic failover system. The first public review version is hosted at [https://akshithkumardharavath.github.io/asap-website/](https://akshithkumardharavath.github.io/asap-website/). Source: [https://github.com/AkshithKumarDharavath/asap-website](https://github.com/AkshithKumarDharavath/asap-website). Institutional adoption and long-term ownership remain separate decisions.
 
 ## Start here
 
@@ -58,7 +58,7 @@ Publish only the contents of `dist/`. For a GitHub project repository:
 SITE_BASE_PATH=/asap-website/ npm run build
 ```
 
-The deployment workflow gets the actual base path from GitHub Pages metadata. See `docs/DEPLOYMENT.md`. The deployment workflow is ready in `.github/workflows/pages.yml`; it can run after the source is pushed to a repository and its Pages publishing source is configured. No production domain or hosted URL has been created by this release.
+The deployment workflow gets the actual base path from GitHub Pages metadata. See `docs/DEPLOYMENT.md`. The deployment workflow is ready in `.github/workflows/pages.yml`; it can run after the source is pushed to a repository and its Pages publishing source is configured. The public review version is deployed to GitHub Pages. Hosting of the official ASAP domain remains an institutional decision.
 
 ## Create and verify a standby release
 
@@ -88,7 +88,7 @@ Exports live in `releases/` and require `tar`, available on typical macOS/Linux 
 
 `npm test` runs native Node tests. `npm run build` validates the datasets, runs those tests, generates the static site, and checks internal links/assets. The source contains no third-party runtime/build package dependency. Keep the Node runtime maintained.
 
-Full browser layout and assistive-technology testing remain outstanding because a browser executable was not available in the build environment. Automated checks and an HTTP smoke test do not establish WCAG conformance. A public host still needs real deployment verification, HTTPS, appropriate security headers, and an operating owner.
+Post-deployment HTTPS and Playwright browser checks run on GitHub after publication, including filters, keyboard navigation, responsive reflow, and JavaScript-disabled reading. Playwright is installed only in the verification runner; the site build remains dependency-free. Consult the latest Actions run for its result. Manual assistive-technology and accessibility review remain necessary; automated checks do not establish WCAG conformance. A public host still needs real deployment verification, HTTPS, appropriate security headers, and an operating owner.
 
 A static build reflects its generation time. Deadline expiry needs monitored refreshes; a scheduled GitHub workflow is best-effort, not an exact timer. External lesson documents, the mailing list, email, and provider sites have independent availability. The public site does not collect application responses or store fellow records.
 

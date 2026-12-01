@@ -1,4 +1,4 @@
-# Inactive example. Review and copy to .github/workflows/pages.yml to enable.
+# Deployment workflow. Requires a repository with GitHub Pages configured for Actions.
 # Requires Pages configured with GitHub Actions and a build that honors SITE_BASE_PATH.
 name: Build and publish ASAP backup
 
@@ -58,7 +58,35 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      site_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy the checked artifact
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    env:
+      SITE_URL: ${{ needs.deploy.outputs.site_url }}
+    steps:
+      - name: Check out verification scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up verification runtime
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+      - name: Check published HTTPS pages and assets
+        run: node scripts/check-live.mjs
+      # These packages are for runner-only browser checks, not website builds.
+      - name: Install pinned browser verification tools
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.65.1
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium
+      - name: Check browser interaction and responsive layouts
+        run: node scripts/check-browser.mjs
