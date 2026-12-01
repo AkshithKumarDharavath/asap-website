@@ -59,8 +59,12 @@ const lessonFields=[
  {key:'durationText',label:'Duration as described by the source — optional',max:200,optional:true,full:true},
  {key:'reviewNote',label:'Public resource review note — optional',max:400,optional:true,area:true,full:true,help:'This is public metadata. Do not enter internal notes.'},
  {key:'gradeLevels',label:'Grade labels — optional, one per line',list:true,optional:true,area:true,full:true,help:'Retain separate catalog labels on separate lines. Up to 30 labels, 80 characters each.'},
- {key:'subjects',label:'Subject labels — optional, one per line',list:true,optional:true,area:true,full:true,help:'Use one complete catalog label per line; commas within a label are preserved.'},
+ {key:'subjects',label:'Subject labels — optional, one per line',list:true,maxItems:64,optional:true,area:true,full:true,help:'Up to 64 source labels, one per line. Preserve commas within a label.'},
  {key:'catalogSnapshotDate',label:'Catalog snapshot date — preserved from import',type:'date',optional:true,readOnly:true,help:'The maintainer updates this provenance only when importing a new catalog snapshot.'},
+ {key:'tags',label:'Topic tags — optional, one per line',list:true,optional:true,area:true,full:true},
+ {key:'navalFocusAreas',label:'Naval S&T focus areas — only when recorded',list:true,optional:true,area:true,full:true},
+ {key:'subjectTaxonomyText',label:'Original source subject labels — preserved',max:5000,optional:true,readOnly:true,area:true,full:true},
+ {key:'tagsTaxonomyText',label:'Original source tags — preserved',max:2000,optional:true,readOnly:true,area:true,full:true},
  {key:'sourceDate',label:'Recorded lesson date — preserved from source',max:40,optional:true,readOnly:true,full:true,help:'Original lesson-record or teaching-file date; never replace this with an import or review date.'},
  {key:'sourceDateKind',label:'Recorded date type — preserved from source',max:30,optional:true,readOnly:true,full:true},
 ];
@@ -75,7 +79,7 @@ function validateRecord(value,type){
   const v=value[field.key];
   if(field.paragraphs){if(v===undefined)continue;if(!Array.isArray(v)||v.length<1||v.length>16)throw Error('Description must contain 1–16 paragraphs.');record[field.key]=v.map(paragraph=>{if(typeof paragraph!=='string'||!paragraph.trim()||paragraph.trim().length>2000)throw Error('Each description paragraph must contain 1–2,000 characters.');return paragraph.trim();});continue;}
   if(field.nullable&&(v===null||v==='')){record[field.key]=null;continue;}
-  if(field.list){if(v===undefined)continue;if(!Array.isArray(v)||v.length>30)throw Error(field.label+' must contain up to 30 separate labels.');record[field.key]=[...new Set(v.map(label=>{if(typeof label!=='string'||!label.trim()||label.trim().length>80)throw Error('Each label must contain 1–80 characters.');return label.trim();}))];continue;}
+  if(field.list){if(v===undefined)continue;if(!Array.isArray(v)||v.length>(field.maxItems||30))throw Error(field.label+' contains too many separate labels.');record[field.key]=[...new Set(v.map(label=>{if(typeof label!=='string'||!label.trim()||label.trim().length>80)throw Error('Each label must contain 1–80 characters.');return label.trim();}))];continue;}
   if(field.optional&&(v===undefined||v===null||(typeof v==='string'&&!v.trim())))continue;
   if(field.key==='durationMinutes'){if(v===null||v===''){record.durationMinutes=null;continue;}const n=typeof v==='number'?v:Number(v);if(!Number.isInteger(n)||n<1||n>1440)throw Error('Duration must be a whole number from 1 to 1440, or blank.');record.durationMinutes=n;continue;}
   if(typeof v!=='string'||!v.trim()||(field.max&&v.trim().length>field.max))throw Error('Check '+field.label.toLowerCase()+'.');

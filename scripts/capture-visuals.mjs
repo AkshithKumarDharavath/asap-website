@@ -15,6 +15,8 @@ try {
     ['site-home', base.href],
     ['site-lessons', new URL('lessons/', base).href],
     ['site-fellows', new URL('our-fellows/', base).href],
+    ['site-fellows-gallery', new URL('our-fellows/#meet-our-fellows', base).href],
+    ['site-profile', new URL('our-fellows/andrea-pineda/', base).href],
     ['site-partners', new URL('partners/', base).href],
   ];
   for (const [name, url] of cases) {

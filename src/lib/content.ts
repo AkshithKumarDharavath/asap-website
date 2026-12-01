@@ -42,6 +42,10 @@ export interface Lesson {
   reviewNote?: string;
   gradeLevels?: string[];
   subjects?: string[];
+  tags?: string[];
+  navalFocusAreas?: string[];
+  subjectTaxonomyText?: string;
+  tagsTaxonomyText?: string;
   catalogSnapshotDate?: string;
   sourceDate?: string;
   sourceDateKind?: 'cms-created' | 'published' | 'resource-created';
@@ -112,9 +116,9 @@ function sourceDate(record: RecordValue): string {
   return value;
 }
 
-function labels(record: RecordValue, key: string): string[] {
+function labels(record: RecordValue, key: string, maximum = 30): string[] {
   const value = record[key];
-  if (!Array.isArray(value) || value.length > 30) throw new Error(`${key} must be an array of up to 30 labels.`);
+  if (!Array.isArray(value) || value.length > maximum) throw new Error(`${key} must be an array of up to ${maximum} labels.`);
   return [...new Set(value.map(entry => {
     if (typeof entry !== 'string' || !entry.trim() || entry.trim().length > 80) throw new Error(`Invalid ${key} label.`);
     return entry.trim();
@@ -258,7 +262,11 @@ export function validateLessons(value: unknown): Lesson[] {
       ...(record.durationText === undefined ? {} : { durationText: text(record, 'durationText', 200) }),
       ...(record.reviewNote === undefined ? {} : { reviewNote: text(record, 'reviewNote', 400) }),
       ...(record.gradeLevels === undefined ? {} : { gradeLevels: labels(record, 'gradeLevels') }),
-      ...(record.subjects === undefined ? {} : { subjects: labels(record, 'subjects') }),
+      ...(record.subjects === undefined ? {} : { subjects: labels(record, 'subjects', 64) }),
+      ...(record.tags === undefined ? {} : { tags: labels(record, 'tags') }),
+      ...(record.navalFocusAreas === undefined ? {} : { navalFocusAreas: labels(record, 'navalFocusAreas') }),
+      ...(record.subjectTaxonomyText === undefined ? {} : { subjectTaxonomyText: text(record, 'subjectTaxonomyText', 5000) }),
+      ...(record.tagsTaxonomyText === undefined ? {} : { tagsTaxonomyText: text(record, 'tagsTaxonomyText', 2000) }),
       ...(record.catalogSnapshotDate === undefined ? {} : { catalogSnapshotDate: calendarDate(text(record, 'catalogSnapshotDate', 10), 'catalogSnapshotDate') }),
       ...(record.sourceDate === undefined ? {} : { sourceDate: sourceDate(record), sourceDateKind: choice(record, 'sourceDateKind', ['cms-created', 'published', 'resource-created'] as const) }),
     };

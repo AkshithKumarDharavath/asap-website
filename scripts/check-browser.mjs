@@ -25,6 +25,7 @@ async function loadedImages(page) {
     await image.evaluate(image => image.decode());
     assert(await image.evaluate(image => image.naturalWidth > 0), 'An original site photograph did not load.');
     assert.equal(new URL(await image.getAttribute('src'), base).origin, base.origin);
+    assert.equal(await image.evaluate(image => getComputedStyle(image).objectFit === 'cover'), false, 'Source photos and logos should remain uncropped.');
   }
 }
 try {
@@ -83,7 +84,7 @@ try {
 
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Lesson plans', exact: true }).click();
   await page.waitForSelector('[data-filter-fields]:not([disabled])');
-  const records = await page.locator('[data-search-item]').evaluateAll(items => items.map(item => ({ text: item.dataset.searchText.toLowerCase(), title: item.querySelector('h3 a').textContent, date: item.dataset.sourceDate || '', grades: JSON.parse(item.dataset.gradeValues || JSON.stringify([item.dataset.grade])), subjects: JSON.parse(item.dataset.subjectValues || JSON.stringify([item.dataset.subject])), href: item.querySelector('h3 a').getAttribute('href') })));
+  const records = await page.locator('[data-search-item]').evaluateAll(items => items.map(item => ({ text: item.dataset.searchText.toLowerCase(), title: item.querySelector('h3 a').textContent, date: item.dataset.sourceDate || '', grades: JSON.parse(item.dataset.gradeValues || JSON.stringify([item.dataset.grade])), subjects: JSON.parse(item.dataset.subjectValues || JSON.stringify([item.dataset.subject])), tags: JSON.parse(item.dataset.tagValues || '[]'), href: item.querySelector('h3 a').getAttribute('href') })));
   assert.equal(records.length, original.lessons.filter(item => item.publicationStatus === 'published').length);
   assert(records.length > 0, 'The deployed catalog must contain published resources.');
   const sources = new Map(original.lessons.filter(item => item.publicationStatus === 'published').map(item => [item.slug, item]));
@@ -91,6 +92,8 @@ try {
   for (let index = 0; index < records.length; index++) {
     const record = records[index], slug = new URL(record.href, base).pathname.split('/').filter(Boolean).at(-1);
     assert.equal(record.date, sources.get(slug)?.sourceDate ?? '', `Source date changed for ${slug}`);
+    assert.deepEqual(record.subjects, sources.get(slug)?.subjects ?? [sources.get(slug)?.subject], `Subject labels changed for ${slug}`);
+    assert.deepEqual(record.tags, sources.get(slug)?.tags ?? [], `Topic tags changed for ${slug}`);
     const timestamp = record.date ? Date.parse(record.date) : -Infinity;
     if (record.date) { assert(!unknownDatesStarted, 'Undated lessons must appear after dated lessons.'); assert(Number.isFinite(timestamp)); }
     else unknownDatesStarted = true;
@@ -128,6 +131,12 @@ try {
   await page.locator('#lesson-search').fill('asap-no-matching-resource-8c71df09');
   await page.waitForSelector('[data-filter-empty]:not([hidden])'); assert.equal(await visible.count(), 0);
   await page.getByRole('button', { name: 'Clear filters', exact: true }).click(); await waitCount(Math.min(records.length, pageSize));
+
+  const mostDetailed = original.lessons.filter(record => record.publicationStatus === 'published').sort((a,b)=>(b.subjects?.length||1)-(a.subjects?.length||1))[0];
+  await page.goto(route(`lessons/${mostDetailed.slug}/`), { waitUntil: 'load' });
+  const topics = textValue(await page.locator('.lesson-taxonomies').textContent());
+  for (const label of [...(mostDetailed.subjects ?? [mostDetailed.subject]), ...(mostDetailed.tags ?? [])]) assert(topics.includes(textValue(label)), `A source taxonomy label is missing: ${label}`);
+  await page.goto(route('lessons/'), { waitUntil: 'load' });
 
   const submitLink = page.locator('.lesson-share-panel a[href$="/lessons/submit/"]');
   assert.equal(await submitLink.count(), 1); await submitLink.click();

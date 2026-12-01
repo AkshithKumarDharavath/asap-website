@@ -1,13 +1,15 @@
 # Security boundaries and implementation work
 
-The independent review site serves reviewed public metadata. It has no staff login, backend, submission handling, or credentials. Public HTML is not an authorization boundary.
+The independent review site serves reviewed public metadata. It has no staff login, application backend, credential store, or local submission handling. Lesson submissions are handled by the existing published Google Form; the contact page prepares an email-app draft. Public HTML is not an authorization boundary.
 
 ## Present in this foundation
 
 - Content validation and explicit public field selection.
 - Publication filtering to exclude drafts from public lists.
 - Template interpolation instead of raw HTML insertion for content values.
-- Local public styles/scripts and no runtime CMS request for reading generated pages.
+- Local public styles/scripts, self-hosted photos/logos, and no runtime CMS request for reading generated pages.
+- An exact published Google Forms iframe is allowed only on the lesson submission page. Other external script/image/frame runtime dependencies are rejected by the build inspection; source links remain external.
+- Source text, dates, taxonomy labels, and attributes are escaped, with metadata whitelisting at the build and offline-editor boundaries.
 - A standby export restricted to build output, with symlink rejection and integrity records.
 - A preview label, noindex metadata, and robots exclusion. Search exclusion is not authentication.
 
@@ -21,4 +23,4 @@ The public website build has no third-party packages. The post-deployment browse
 
 This document records boundaries and work to complete; it is not a security certification.
 
-GitHub workflow actions are pinned to the commit SHAs resolved from their official release tags on December 1, 2026. Review and update these pins through a checked change as action releases evolve. The prepared workflow has not been run remotely.
+GitHub workflow actions are pinned to the commit SHAs resolved from their official release tags on December 1, 2026. Review and update these pins through a checked change as action releases evolve. The repository workflows have run remotely; source-specific build, deployment, HTTPS, browser, and visual-review evidence is recorded in docs/VERIFICATION.md.

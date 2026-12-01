@@ -14,3 +14,5 @@ src/data/.content-import.lock
 src/data/.content-import-*/
 .build-*/
 dist.previous-*/
+
+verification-screenshots/

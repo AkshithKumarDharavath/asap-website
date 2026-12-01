@@ -43,3 +43,5 @@ Handled replacement errors trigger restoration of both original files. A process
 If staff need to edit and publish directly online, integrate an approved CMS with institutional sign-in, server-enforced editor/publisher permissions, revisions, audit history, and preview. Keep that service separate from the public static website so a CMS outage does not require removing the last successful public release.
 
 Recorded lesson dates and their source type are preserved read-only. The public library orders these dates newest first. CMS creation dates and teaching-file creation dates describe different source events; neither is an import, review, or generation date. A maintainer must verify the source before replacing these fields.
+
+Subject labels support up to 64 entries, with topic tags and Naval focus labels kept separately. Keep source labels intact. The original catalog’s comma-delimited subject/tag strings are preserved read-only for comparison; a parsed label list is not a reconstruction of original CMS term IDs or parent relationships. Do not assign Naval focus areas unless the source explicitly lists them.

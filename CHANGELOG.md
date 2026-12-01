@@ -1,5 +1,11 @@
 # Changelog
 
+## Visual and taxonomy alignment — December 1, 2026
+
+- Restored full source subject/standards labels and topic tags for 2,137 lessons, preserving source text and explicitly recorded Naval focus areas.
+- Preserved complete taxonomy metadata through the offline editor, with larger source-backed subject-label lists.
+- Aligned navigation, typography, image proportions, and logo/portrait presentation with the original ASAP design.
+
 ## Chronology and navigation update — December 1, 2026
 
 - Ordered lessons newest first using verified source creation timestamps, preserving date provenance and the complete editable bundle.

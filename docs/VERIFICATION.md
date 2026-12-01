@@ -17,10 +17,10 @@ Scope: the upcoming expanded-content review release and the evidence from its pr
 | Reflections | Four genuine attributed excerpts, including Rose Bockian, with source links |
 | Lesson submission | `/lessons/submit/` uses the existing published Google Form with an external-link alternative; form access and submission remain with Google |
 | Contact | Four public team profiles and email-app draft preparation; no new contact-message delivery backend |
-| Image preparation | Manifest targets 58 public ASAP image assets plus five selected newsletter portraits; completed imports and hosted image decoding remain pending |
-| Targeted native checks | 31 targeted tests passed during integration |
-| Final complete native suite/build | Pending for the current expanded source |
-| Current generated page/file/link totals | Pending final successful build; prior counts below are historical |
+| Image preparation | 58 original public ASAP assets and five selected newsletter portraits imported successfully; all 63 local files decoded, and hosted loading passed in the chronology release |
+| Native checks | All 42 native tests passed after source dates and taxonomy integration; full offline normalization preserved 2,137 lessons and 23 opportunities |
+| Complete local build | 2,183 HTML pages; 2,251 public files; 45,942 internal links/assets checked |
+| Source taxonomy | 52 distinct subject/standards labels and 499 topic tags; all 2,137 records retain sourced dates, with 2,131 CMS-created dates and six teaching-file-created fallbacks |
 | Current full-catalog standby restoration | Pending a new accepted build/export/restore |
 | Current public deployment and HTTPS | Pending for this expanded source |
 | Current browser verification | Pending for this expanded source |
@@ -61,3 +61,7 @@ The initial smaller review release was source `5072782f96d42d0ca0f209ed637d049c0
 Manual screen-reader and broader accessibility review remain necessary even after functional browser checks pass. Verify the Google Form under the intended viewer access conditions without submitting test personal data unless specifically authorized. External lesson files, Google Forms, mailing-list signup, email applications, and provider sites have independent availability.
 
 Inspect the final `dist/release.json` for its actual build time and source metadata. Export and restore that accepted release, and verify a second maintainer can use the documented process. Point-in-time checks and a verified archive do not establish zero outages, automatic failover, institutional adoption, or a second operating host.
+
+## Chronology release verified before final visual alignment
+
+Source `9853727e304b9ecc6b57ff626f11de0e52613055` passed [publishing, HTTPS, browser interaction, chronology/navigation, and visual capture](https://github.com/AkshithKumarDharavath/asap-website/actions/runs/46735686818). Its screenshots were compared with the original ASAP homepage and lesson library. The final visual/taxonomy alignment is a newer source change and awaits its own hosted run.
