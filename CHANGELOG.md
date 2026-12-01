@@ -1,15 +1,16 @@
 # Changelog
 
-## Unreleased — Full catalog and impact-first redesign
+## Review update — December 1, 2026 — Full catalog and impact-first redesign
 
 - Expanded the public library to 2,137 indexed lessons: 2,131 explicitly Published/On rows from the December 15, 2024 catalog snapshot, plus six newer individually reviewed resources. Excluded draft and archived catalog rows and retained the historical snapshot provenance.
 - Preserved author, grade, subject, source, and resource-resolution metadata without copying private CMS fields or changing teaching-document permissions. Teaching resources remain external links rather than mirrored files.
+- Recovered 175 direct material links from public lesson pages; 53 remaining fallbacks are explicitly labeled.
 - Added multi-value grade/subject filtering, text search, and batches of 24, while retaining complete readable HTML without JavaScript.
 - Redesigned the homepage around the program's reported first-two-year impact, three attributed excerpts, original ASAP photographs served locally, and classroom stories.
 - Added the four public team profiles and contact routes, plus an explicitly labeled email-draft form with no fake submission confirmation.
 - Added progressive motion with reduced-motion and no-JavaScript paths, and expanded verification scripts for the complete catalog, images, contact behavior, filters, and offline editing.
 
-The last successful local build recorded 2,147 HTML pages, 2,159 total files, and 42,941 checked internal links/assets. The current native-suite result, deployment, and browser-verification status belong in `docs/VERIFICATION.md`; this entry does not claim a successful public redesign deployment or WCAG conformance.
+The last successful local build recorded 2,147 HTML pages, 2,159 total files, and 42,941 checked internal links/assets. All 37 native tests passed. The redesign was deployed and passed live HTTPS and browser checks, including 320/390/1440-pixel reflow and a full-catalog offline-editor roundtrip. A freshly exported backup was restored and verified against its separate integrity manifest. See `docs/VERIFICATION.md` for source commits and recorded evidence; these checks do not establish WCAG conformance.
 
 ## 0.2.0 — Built review release — December 1, 2026
 
