@@ -5,6 +5,7 @@ import {
   validateLessons,
   getCurrentOpportunities,
   getArchivedOpportunities,
+  getUndatedOpportunities,
   getPublicLessons,
 } from '../src/lib/content.ts';
 
@@ -30,6 +31,37 @@ test('a Phoenix deadline closes at the exact instant, independently of host time
   assert.equal(getArchivedOpportunities(records, before).length, 0);
   assert.equal(getCurrentOpportunities(records, exact).length, 0);
   assert.equal(getArchivedOpportunities(records, exact).length, 1);
+});
+
+test('unknown and seasonal dates stay visible without becoming invented upcoming deadlines', () => {
+  const records = validateOpportunities([
+    opportunity({ slug: 'ongoing-resource', deadline: null, dateKind: 'ongoing', displayDate: 'Ongoing · no fixed date' }),
+    opportunity({ slug: 'past-workshop', deadline: null, dateKind: 'event', datePrecision: 'unspecified', displayDate: 'April 25 · year not stated', publicationStatus: 'archived' }),
+    opportunity({ slug: 'private-draft', deadline: null, dateKind: 'ongoing', displayDate: 'Not announced', publicationStatus: 'draft' }),
+  ]);
+  const now = new Date('2026-12-01T18:00:00Z');
+  assert.deepEqual(getCurrentOpportunities(records, now), []);
+  assert.deepEqual(getUndatedOpportunities(records, now).map(r => r.slug), ['ongoing-resource']);
+  assert.deepEqual(getArchivedOpportunities(records, now).map(r => r.slug), ['past-workshop']);
+  assert.throws(() => validateOpportunities([opportunity({ deadline: null })]), /unknown deadline/);
+  assert.throws(() => validateOpportunities([opportunity({ deadline: null, dateKind: 'ongoing' })]), /displayDate/);
+});
+
+test('fellowship application closure is independent from its program period and metadata is public-only', () => {
+  const [record] = validateOpportunities([opportunity({
+    category: 'Fellowship', deadline: '2026-08-15T23:59:59-07:00', dateKind: 'deadline', datePrecision: 'day',
+    applicationStatus: 'closed', startDate: '2026-07-31', endDate: '2027-05-01',
+    description: ['Program details.', 'Requirements and benefits.'], location: 'Arizona',
+    sourcePageUrl: 'https://example.org/program', internalContact: 'PRIVATE_CONTACT_SENTINEL',
+  })]);
+  const now = new Date('2026-12-01T18:00:00Z');
+  assert.equal(getCurrentOpportunities([record], now).length, 0);
+  assert.equal(getArchivedOpportunities([record], now).length, 1);
+  assert.equal(record.endDate, '2027-05-01');
+  assert.equal(record.applicationStatus, 'closed');
+  assert.deepEqual(record.description, ['Program details.', 'Requirements and benefits.']);
+  assert(!JSON.stringify(record).includes('PRIVATE_CONTACT_SENTINEL'));
+  assert.throws(() => validateOpportunities([opportunity({ startDate: '2027-02-01', endDate: '2027-01-01' })]), /precede/);
 });
 
 test('publication state protects drafts and allows early manual archiving', () => {

@@ -173,3 +173,66 @@ test('bundles above the former 2 MB limit import while payloads over 10 MB are r
     assert.equal(await fs.readFile(path.join(f.dataDir, 'lessons.json'), 'utf8'), before);
   } finally { await f.cleanup(); }
 });
+
+test('opportunity editing preserves source date precision, a null cutoff, and repeated description paragraphs', async () => {
+  const html = await fs.readFile(new URL('../tools/content-studio/index.html', import.meta.url), 'utf8');
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert(script);
+  const record = {
+    ...opportunity,
+    category: 'Fellowship',
+    deadline: null,
+    dateKind: 'program',
+    datePrecision: 'season',
+    displayDate: 'Fall 2027; application dates not announced',
+    startDate: '2027-08-01',
+    endDate: '2028-05-31',
+    description: ['A public program description.', 'A repeated source paragraph.', 'A repeated source paragraph.', 'A paragraph containing\n\nits own line spacing.'],
+    location: 'Statewide',
+    sourcePageUrl: 'https://example.org/asap/fellowship',
+    applicationStatus: 'not-announced',
+  };
+  const controls = new Map<string, { value: string; checked?: boolean }>();
+  const context = vm.createContext({ URL, Intl, Date, Set, Error, document: { querySelector: (selector: string) => controls.get(selector) } });
+  vm.runInContext(script.slice(0, script.indexOf("$('#bundle-file').addEventListener")), context);
+  const bundle = { formatVersion: 1, opportunities: [{ ...record, internalNotes: 'private' }], lessons: [lesson] };
+  vm.runInContext(`kind='opportunities';editing=0;bundle=validateBundle(${JSON.stringify(bundle)});`, context);
+  const roundtrip = JSON.parse(vm.runInContext('JSON.stringify(validateBundle(bundle))', context));
+  assert.deepEqual(roundtrip.opportunities, [record]);
+  for (const field of vm.runInContext('descriptors()', context)) {
+    const value = (record as Record<string, unknown>)[field.key];
+    controls.set('#field-' + field.key, { value: field.paragraphs ? ((value as string[] | undefined) ?? []).join('\n\n') : String(value ?? '') });
+  }
+  controls.set('#field-sample', { value: '', checked: record.sample });
+  const saved = JSON.parse(vm.runInContext('JSON.stringify(formRecord())', context));
+  assert.deepEqual(saved, record);
+  assert.equal(saved.deadline, null);
+  assert.equal(saved.description[1], saved.description[2]);
+  assert.equal(saved.description.length, 4);
+
+  const normalize = vm.runInContext('validateBundle', context);
+  assert.throws(() => normalize({ ...bundle, opportunities: [{ ...record, displayDate: undefined }] }), /source’s date wording/u);
+  assert.throws(() => normalize({ ...bundle, opportunities: [{ ...record, datePrecision: 'minute' }] }), /Without an exact timestamp/u);
+  assert.throws(() => normalize({ ...bundle, opportunities: [{ ...record, endDate: '2027-07-31' }] }), /end date/u);
+  assert.throws(() => normalize({ ...bundle, opportunities: [{ ...record, timezone: 'Invalid/Zone' }] }), /recognized named timezone/u);
+});
+
+test('maintainer import retains nullable opportunity dates and all approved public program metadata', async () => {
+  const f = await fixture();
+  try {
+    const record = {
+      ...opportunity,
+      deadline: null,
+      dateKind: 'ongoing',
+      datePrecision: 'unspecified',
+      displayDate: 'Ongoing; no application cutoff announced',
+      description: ['Public paragraph.', 'Public paragraph.'],
+      location: 'Online',
+      sourcePageUrl: 'https://example.org/asap/ongoing',
+      applicationStatus: 'not-announced',
+    };
+    await fs.writeFile(f.bundlePath, JSON.stringify({ ...f.bundle, opportunities: [{ ...record, privateContact: 'excluded' }] }));
+    await importContentBundle({ bundlePath: f.bundlePath, projectRoot: f.root });
+    assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.dataDir, 'opportunities.json'), 'utf8')), [record]);
+  } finally { await f.cleanup(); }
+});

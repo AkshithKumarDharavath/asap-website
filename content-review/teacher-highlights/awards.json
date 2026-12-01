@@ -1,0 +1,24 @@
+{
+  "reviewedAt": "2026-12-01",
+  "awards": [
+    {
+      "title": "President’s Medal for Social Embeddedness",
+      "year": 2024,
+      "summary": "ASU recognized ASAP’s collaboration with Arizona educators and community partners to expand STEM learning through teacher support, funding and shared classroom resources.",
+      "sourceUrl": "https://community.asu.edu/presidents-medal-social-embeddedness",
+      "organization": "Arizona State University"
+    },
+    {
+      "title": "Governor’s Celebration of Innovation — Judges Award",
+      "year": 2024,
+      "summary": "ASAP received the Judges Award at the 2024 Governor’s Celebration of Innovation, which recognizes contributions to Arizona’s technology and innovation community.",
+      "sourceUrl": "https://www.aztechcouncil.org/news/arizona-technology-council-announces-2024-governors-celebration-of-innovation-award-recipients/",
+      "organization": "Arizona Technology Council, in partnership with the Arizona Commerce Authority"
+    }
+  ],
+  "sourceNotes": [
+    "Both awards were verified on public primary sources on December 1, 2026.",
+    "ASU’s award page lists Arizona STEM Acceleration Project under its 2024 recipients, with the Arizona Department of Education, APS Foundation and Arizona K–12 educators and schools listed as community partners.",
+    "The Arizona Technology Council’s November 13, 2024 announcement names Arizona STEM Acceleration Project – Tempe as the Judges Award winner. It verifies the award and presenting organizations; it does not give an ASAP-specific judging rationale."
+  ]
+}

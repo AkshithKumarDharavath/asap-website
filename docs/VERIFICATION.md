@@ -1,48 +1,63 @@
 # Verification record — December 1, 2026
 
-Scope: the current independent review redesign and full lesson catalog. This report records the successful local build, current public deployment, hosted browser checks, and a full-catalog backup restoration. It is not an availability measurement, a fresh review of every teaching document, or an accessibility certification.
+Scope: the upcoming expanded-content review release and the evidence from its previously deployed catalog/redesign release. A successful earlier deployment must not be presented as verification of newer pages, content, media, or code. These results are not an uptime measurement, a fresh review of every teaching document, or an accessibility certification.
 
-## Current source and local build
+## Current expanded release — verification in progress
 
-| Check | Recorded result |
+| Area | Current implementation or recorded result |
 | --- | --- |
-| Public lesson metadata | 2,137 indexed lessons: 2,131 historical Published/On catalog rows plus six newer individually reviewed resources |
-| Catalog publication boundary | Only rows with Moderation state = Published and Published = On included; draft and archived rows excluded |
-| Catalog provenance | Source file last modified December 15, 2024; later metadata extraction does not become a new review date for every linked document |
-| Opportunities | One historical grant in the archive; no verified upcoming deadline presented as current |
-| Native Node suite | 37 of 37 tests passed in the current local build |
-| Successful full-catalog build | 2,147 generated HTML pages; 2,159 total public files |
-| Internal links/assets | 42,941 checked in that successful build |
-| Homepage content | Four first-two-year impact measures, three attributed excerpts with source links, and classroom stories |
-| Original media | Seven original ASAP photographs and public staff images included as local assets; hosted browser decode/loading checks passed |
-| Contact behavior | Four public team profiles; contact form prepares a local email-app draft, with no delivery backend or fake sent confirmation |
-| Progressive interaction | Search and multi-value grade/subject filters show batches of 24; full HTML remains readable without JavaScript; reduced-motion path is implemented |
-| Publication/privacy boundary | Draft exclusion and removal of unknown private fields passed generated-output tests |
-| Offline editing | Native checks and the hosted-runner browser roundtrip preserved all 2,137 records and their public attribution/provenance |
-| Import/build coordination | Shared lock, original-file retention, handled import rollback, and previous-release retention passed native tests |
-| Hosting base paths | Root and project-path generation plus local HTTP behavior passed native tests |
-| Standby recovery | Fresh full-catalog archive extracted; all 2,160 payload files (including recovery notes) matched the separately retained SHA-256 manifest |
+| Lesson library | 2,137 indexed metadata records; publication/provenance boundaries unchanged |
+| Opportunities | 23 notices/resources: one upcoming event on February 12, 2027, 19 archived, and three ongoing as of source review |
+| Calendar interaction | Combined month-grouped calendar with native expandable details; no opportunity search |
+| Historical date uncertainty | Five archived workshops preserve missing-year wording; no year inferred from a weekday or adjacent listing |
+| Fellowship navigation | Information at `/opportunities/#fellowship`; separate menu item removed; legacy `/fellowship/` route retained |
+| Our Fellows | Navigation entry, original program sections, and 12 individual pages: six public highlights and six selected newsletter profiles |
+| Partners | 35 linked logo/program entries and all 11 Naval Science & Technology focus areas; not a claim of 35 distinct organizations |
+| About and recognition | Substantive original-page topics and photos represented; two source-verified 2024 awards |
+| Reflections | Four genuine attributed excerpts, including Rose Bockian, with source links |
+| Lesson submission | `/lessons/submit/` uses the existing published Google Form with an external-link alternative; form access and submission remain with Google |
+| Contact | Four public team profiles and email-app draft preparation; no new contact-message delivery backend |
+| Image preparation | Manifest targets 58 public ASAP image assets plus five selected newsletter portraits; completed imports and hosted image decoding remain pending |
+| Targeted native checks | 31 targeted tests passed during integration |
+| Final complete native suite/build | Pending for the current expanded source |
+| Current generated page/file/link totals | Pending final successful build; prior counts below are historical |
+| Current full-catalog standby restoration | Pending a new accepted build/export/restore |
+| Current public deployment and HTTPS | Pending for this expanded source |
+| Current browser verification | Pending for this expanded source |
 
-These counts describe the successful local full-catalog build reported during integration. They must be updated if a later build changes the output. Do not substitute an old build timestamp for the current release. The actual generated timestamp and source-review metadata are recorded in `dist/release.json` after each build. Changes to recovered external resource links require their own final source/build review even when page and file counts stay the same.
+The final build must validate all records, run the complete native suite, generate the site, and inspect internal links/assets. The image import must finish before the final hosted photo/logo checks. Record the actual output counts, source commit, Actions run, and restore result after these operations complete. Do not promote expected renderer/file counts or a configured browser assertion into a passed check.
 
-## Impact and catalog numbers mean different things
+## Source coverage and qualifications
 
-The homepage displays 247,000+ students, 2,000+ lessons created, nearly 900 Fellow-led projects, and nearly 35,000 professional-development hours, explicitly scoped to the first two years as reported by the source. The website's 2,137 indexed records are a catalog count, not an updated program-impact estimate.
+The library combines 2,131 rows explicitly marked both Moderation state = Published and Published = On in the December 15, 2024 catalog snapshot with six newer individually reviewed resources. Draft and archived catalog rows are excluded. The snapshot date remains historical provenance. Teaching documents are linked rather than mirrored; sharing settings were not changed or exhaustively reverified. Some resources may require sign-in. The prior resource-recovery work produced 2,084 direct material links and 53 labeled original-page fallbacks; the total remains 2,137.
 
-The catalog publication flags establish what was published in that export. External resource access, current sharing permissions, accessibility, and pedagogical quality were not exhaustively rechecked. Teaching documents are linked rather than mirrored; some may need sign-in. Unknown durations and unresolved direct resource links are not invented. See `content-review/drive-lessons/REPORT.md` and `content-review/REDESIGN_SOURCES.md` for source coverage and limitations.
+The opportunity timeline distinguishes event dates, application deadlines, ongoing resources, and source date precision. The February 12, 2027 entry is an event, not proof of an open registration or application window. The 2026–27 fellowship's application period is closed even while its cohort continues. Five archived workshops have no verified year; their existing date wording is preserved. See `content-review/opportunity-timeline/REPORT.md`.
 
-## Hosted and browser verification
+The selected newsletter-profile collection supplied six readable profiles. Its June shortcut returned HTTP 403, so no biography was inferred from its filename. Future-dated January/February 2027 sources were held. Five suitable adult portraits were selected; Jay Morganstern uses initials because no confirmed individual portrait was available. Role and school statements retain their source-period context. See `content-review/newsletter-profiles/REPORT.md`.
 
-The initial review release was deployed at [https://akshithkumardharavath.github.io/asap-website/](https://akshithkumardharavath.github.io/asap-website/). Initial source commit: `5072782f96d42d0ca0f209ed637d049c0637e4e1`. Initial successful publishing run: [GitHub Actions run 46717437736](https://github.com/AkshithKumarDharavath/asap-website/actions/runs/46717437736).
+The Partners page retains 35 original linked cards, including multiple programs or destinations associated with the same organization. This is not a count of 35 separate organizations or evidence that every partnership agreement was renewed. About-page content covers the substantive retrieved topics; no playable video URL is invented from a thumbnail. The source reports under `content-review/partners/`, `content-review/about-page/`, and `content-review/teacher-highlights/` record these boundaries.
 
-**The current redesign/full-catalog deployment, HTTPS checks, and browser checks passed.** Deployed source commit: `b9f0dff55c5ddef9f99dec2e23004e18f9d9b260`. [Successful publishing and verification run](https://github.com/AkshithKumarDharavath/asap-website/actions/runs/46726390324). The independent content/standby workflow also passed for this source commit.
+The homepage's 247,000+ students, 2,000+ lessons created, nearly 900 Fellow-led projects, and nearly 35,000 professional-development hours remain scoped to ASAP's reported first two years. The website's indexed-record count is separate from those program-impact figures.
 
-The publishing workflow checked eight live HTTPS pages, CSS, JavaScript, release metadata, and the custom 404. Playwright ran against the actual deployment in Chrome 158.0.8127.36. Passed browser assertions covered catalog completeness, pagination, combined filters, no-result/reset behavior, impact/excerpt controls, local photographs, all four team contacts, email-draft fields, keyboard access, 320/390/1440-pixel reflow, no-JavaScript reading, reduced motion, and the offline editor's complete-catalog roundtrip. The browser result was recorded at `2026-12-01T19:28:11.833Z` (12:28 p.m. Arizona time on December 1). These are point-in-time functional results.
+## Previously verified deployment — historical evidence
 
-Manual screen-reader and broader accessibility review remain outstanding even after functional browser checks pass. External lesson files, mailing-list signup, email applications, and provider sites retain their own availability. No zero-outage, official adoption, or automatic failover claim is made.
+The prior complete-catalog/impact-first release was deployed at [https://akshithkumardharavath.github.io/asap-website/](https://akshithkumardharavath.github.io/asap-website/), source commit `b9f0dff55c5ddef9f99dec2e23004e18f9d9b260`. Its [publishing and verification run 46726390324](https://github.com/AkshithKumarDharavath/asap-website/actions/runs/46726390324) passed. The independent content/standby workflow passed for that source as well.
 
-## Final resource recovery and backup
+| Prior-release check | Recorded historical result |
+| --- | --- |
+| Native suite | 37 of 37 passed |
+| Static build | 2,147 HTML pages; 2,159 public files; 42,941 internal links/assets checked |
+| Live HTTP/HTTPS | Eight pages, CSS, JavaScript, release metadata, and custom 404 checked |
+| Browser | Passed in Chrome 158.0.8127.36 at `2026-12-01T19:28:11.833Z` |
+| Browser scope | Catalog completeness, batches of 24, combined lesson filters, no-result/reset, impact/reflection controls, original photographs, four team contacts, email-draft fields, keyboard access, 320/390/1440-pixel reflow, no-JavaScript reading, reduced motion, and a complete-catalog offline-editor roundtrip |
+| Standby restoration | Archive exported at `2026-12-01T19:27:16.306Z`, extracted separately, and all 2,160 payload files matched the retained SHA-256 manifest; archive size 1,989,195 bytes |
 
-Recovered 175 complete material links from their corresponding public ASAP lesson pages. The merged library has 2,084 direct resource links and 53 original ASAP-page fallbacks. Those fallback detail pages clearly label the source and the unresolved direct link. The library total remains 2,137. No file identifier or access permission was invented.
+Those results apply to the specified earlier commit. They do not verify the new calendar, Fellows pages, expanded partner assets, About additions, lesson-submission embed, or subsequent code changes.
 
-The final local public build was exported at `2026-12-01T19:27:16.306Z`, extracted into a separate directory, and verified byte for byte against its independently retained manifest. All 2,160 payload files matched; the archive was 1,989,195 bytes. This exercises restoration of this snapshot; it does not set up a second production host.
+The initial smaller review release was source `5072782f96d42d0ca0f209ed637d049c0637e4e1`, with [publishing run 46717437736](https://github.com/AkshithKumarDharavath/asap-website/actions/runs/46717437736).
+
+## Verification still needed beyond automation
+
+Manual screen-reader and broader accessibility review remain necessary even after functional browser checks pass. Verify the Google Form under the intended viewer access conditions without submitting test personal data unless specifically authorized. External lesson files, Google Forms, mailing-list signup, email applications, and provider sites have independent availability.
+
+Inspect the final `dist/release.json` for its actual build time and source metadata. Export and restore that accepted release, and verify a second maintainer can use the documented process. Point-in-time checks and a verified archive do not establish zero outages, automatic failover, institutional adoption, or a second operating host.

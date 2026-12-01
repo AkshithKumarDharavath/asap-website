@@ -218,7 +218,10 @@ test('a release with no current opportunities still builds an honest useful arch
     const current = await fs.readFile(path.join(f.outDir, 'opportunities/index.html'), 'utf8');
     const archived = await fs.readFile(path.join(f.outDir, 'opportunities/archive/index.html'), 'utf8');
     const lessons = await fs.readFile(path.join(f.outDir, 'lessons/index.html'), 'utf8');
-    assert(!current.includes('/opportunities/details/classroom-materials/'));
+    assert.match(current, /id="previous"/u);
+    assert(current.indexOf('id="previous"') < current.indexOf('/opportunities/details/classroom-materials/'));
+    assert.match(current, /Previous opportunity/u);
+    assert(!current.includes('data-filter-root'));
     assert.match(current, /partners\//u);
     assert.match(archived, /Classroom materials support/u);
     assert.match(lessons, /Engineering paper bridges/u);

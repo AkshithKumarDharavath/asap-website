@@ -1,0 +1,123 @@
+{
+  "sourceUrl": "https://stemteachers.asu.edu/about-asap",
+  "reviewedAt": "2026-12-01",
+  "intro": [
+    "Founded in 2022, ASAP funds materials, professional learning, and partnerships that expand STEM opportunities in Arizona schools."
+  ],
+  "sections": [
+    {
+      "title": "Purpose",
+      "paragraphs": [
+        "A statewide grassroots response to learning loss and unequal STEM access."
+      ]
+    },
+    {
+      "title": "ASU collaborators",
+      "paragraphs": [
+        "ASAP collaborates with two ASU units."
+      ],
+      "links": [
+        {
+          "label": "Center for Science and the Imagination",
+          "url": "https://csi.asu.edu/"
+        },
+        {
+          "label": "Mary Lou Fulton College for Teaching and Learning Innovation",
+          "url": "https://education.asu.edu/"
+        }
+      ]
+    },
+    {
+      "title": "Highlights",
+      "paragraphs": [
+        "Permanently free teacher-built library: 2,000+ K–12 lessons across subjects.",
+        "30+ development partners funded free or reduced-cost workshops, emphasizing rural and underserved communities.",
+        "247,000+ students reached since launch.",
+        "Research with ASU’s University Office of Evaluation and Educational Effectiveness examines STEM funding.",
+        "STEM Exchange: free resources and training for nearly 300 educators.",
+        "2024 recognition: ASU President’s Medal for Social Embeddedness; Arizona Tech Council Judges Award for the Governor’s Award of Technology and Innovation."
+      ]
+    },
+    {
+      "title": "Fellows statewide",
+      "paragraphs": [
+        "900+ fellowships supported; blue map dots locate fellows’ schools.",
+        "APS Foundation supports 75 Arizona K–12 teachers through stipends and professional learning, prioritizing rural and tribal communities."
+      ]
+    },
+    {
+      "title": "Teacher perspective",
+      "paragraphs": [
+        "Michael Angelo DeLa Cruz, Arizona’s 2023 Science Teacher of the Year, credits ASAP’s resources, training, and support network."
+      ]
+    },
+    {
+      "title": "Development organizations",
+      "paragraphs": [
+        "Arizona nonprofit providers offer professional learning and educator resources."
+      ],
+      "links": [
+        {
+          "label": "Explore partners",
+          "url": "https://stemteachers.asu.edu/pd-partners"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-02/about-hero.jpg",
+      "alt": "Educators reimagining STEM",
+      "role": "hero",
+      "sourceRef": "turn525466369view0"
+    },
+    {
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-05/maxresdefault%20%282%29.jpg?itok=aGOelo1d",
+      "alt": "",
+      "role": "program-media-thumbnail",
+      "sourceRef": "turn525466369view1"
+    },
+    {
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-05/maxresdefault%20%283%29.jpg?itok=pPUGZRie",
+      "alt": "",
+      "role": "program-media-thumbnail",
+      "sourceRef": "turn525466369view2"
+    },
+    {
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-05/maxresdefault%20%281%29.jpg?itok=Nz8joaI4",
+      "alt": "",
+      "role": "program-media-thumbnail",
+      "sourceRef": "turn525466369view3"
+    },
+    {
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-05/maxresdefault.jpg?itok=EpQTzDuR",
+      "alt": "",
+      "role": "program-media-thumbnail",
+      "sourceRef": "turn525466369view4"
+    },
+    {
+      "url": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-09/ImpactPhoto14.png?itok=cfXPsZ4t",
+      "alt": "",
+      "role": "testimonial-image",
+      "sourceRef": "turn525466369view5"
+    },
+    {
+      "url": "https://stemteachers.asu.edu/sites/default/files/2023-03/map1.png",
+      "alt": "ASAP fellow schools map",
+      "role": "fellows-map",
+      "sourceRef": "turn525466369view6"
+    }
+  ],
+  "videos": [],
+  "videoDiscovery": {
+    "status": "not-exposed-by-text-reader",
+    "mediaThumbnailCount": 4,
+    "rawHtmlReadStatus": "HTTP 403 from local runtime",
+    "note": "No playable URL or video identifier was verified. Do not infer a video identifier from a thumbnail filename."
+  },
+  "contentNotes": {
+    "metricsBasis": "Figures reported by the About source page; no independent current-total claim.",
+    "sourceRef": "turn207190522view0",
+    "derivedCopyWordCount": 192
+  }
+}

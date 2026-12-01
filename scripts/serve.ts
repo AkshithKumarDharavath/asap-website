@@ -9,7 +9,7 @@ const mime: Record<string, string> = {
   '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf',
 };
-const csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+const csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; frame-src 'none'";
 
 export function createPreviewServer({ rootDir, basePath = '/' }: { rootDir: string; basePath?: string }): Server {
   const root = resolve(rootDir);
@@ -27,6 +27,9 @@ export function createPreviewServer({ rootDir, basePath = '/' }: { rootDir: stri
     }
     try {
       const pathname = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
+      if (pathname === `${prefix}lessons/submit/` || pathname === `${prefix}lessons/submit/index.html`) {
+        response.setHeader('Content-Security-Policy', csp.replace("frame-src 'none'", 'frame-src https://docs.google.com'));
+      }
       if (pathname.includes('\\') || pathname.includes('\0') || pathname.split('/').includes('..')) {
         response.writeHead(400); response.end('Invalid path'); return;
       }

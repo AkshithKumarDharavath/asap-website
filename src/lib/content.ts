@@ -1,6 +1,6 @@
 /** Public content boundary shared by the build, validation script, and tests. */
 export type PublicationStatus = 'draft' | 'published' | 'archived';
-export type OpportunityCategory = 'Grant' | 'Workshop' | 'Community';
+export type OpportunityCategory = 'Grant' | 'Workshop' | 'Community' | 'Fellowship';
 
 export interface Opportunity {
   slug: string;
@@ -8,12 +8,21 @@ export interface Opportunity {
   summary: string;
   category: OpportunityCategory;
   audience: string;
-  deadline: string;
+  deadline: string | null;
   timezone: string;
   sourceUrl: string;
   publicationStatus: PublicationStatus;
   sample: boolean;
   reviewedAt: string;
+  dateKind?: 'deadline' | 'event' | 'program' | 'ongoing';
+  datePrecision?: 'minute' | 'day' | 'month' | 'season' | 'unspecified';
+  displayDate?: string;
+  startDate?: string;
+  endDate?: string;
+  description?: string[];
+  location?: string;
+  sourcePageUrl?: string;
+  applicationStatus?: 'open' | 'closed' | 'not-announced';
 }
 
 export interface Lesson {
@@ -116,9 +125,18 @@ function sourceUrl(record: RecordValue): string {
   return url.href;
 }
 
-function deadline(record: RecordValue): { deadline: string; timezone: string } {
-  const value = text(record, 'deadline', 40);
+function deadline(record: RecordValue): { deadline: string | null; timezone: string } {
   const zone = text(record, 'timezone', 100);
+  if (record.deadline === null) {
+    if (record.dateKind !== 'ongoing' && !['month', 'season', 'unspecified'].includes(String(record.datePrecision))) {
+      throw new Error('An unknown deadline needs an ongoing date kind or explicitly imprecise date precision.');
+    }
+    text(record, 'displayDate', 200);
+    try { new Intl.DateTimeFormat('en-US', { timeZone: zone }); }
+    catch { throw new Error('timezone must be a recognized IANA timezone.'); }
+    return { deadline: null, timezone: zone };
+  }
+  const value = text(record, 'deadline', 40);
   const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?(Z|[+-]\d{2}:\d{2})$/.exec(value);
   if (!match) {
     throw new Error('deadline must be an ISO timestamp with an explicit UTC offset.');
@@ -173,18 +191,34 @@ function validateList<T>(value: unknown, label: string, validate: (record: Recor
 }
 
 export function validateOpportunities(value: unknown): Opportunity[] {
-  return validateList<Opportunity>(value, 'opportunities', (record) => ({
+  return validateList<Opportunity>(value, 'opportunities', (record) => {
+    const result: Opportunity = {
     slug: slug(record),
     title: text(record, 'title', 120),
     summary: text(record, 'summary', 500),
-    category: choice(record, 'category', ['Grant', 'Workshop', 'Community'] as const),
+    category: choice(record, 'category', ['Grant', 'Workshop', 'Community', 'Fellowship'] as const),
     audience: text(record, 'audience', 160),
     ...deadline(record),
     sourceUrl: sourceUrl(record),
     publicationStatus: choice(record, 'publicationStatus', ['draft', 'published', 'archived'] as const),
     sample: sample(record),
     reviewedAt: reviewedAt(record),
-  }));
+    };
+    if (record.dateKind !== undefined) result.dateKind = choice(record, 'dateKind', ['deadline', 'event', 'program', 'ongoing'] as const);
+    if (record.datePrecision !== undefined) result.datePrecision = choice(record, 'datePrecision', ['minute', 'day', 'month', 'season', 'unspecified'] as const);
+    if (record.displayDate !== undefined) result.displayDate = text(record, 'displayDate', 200);
+    if (record.startDate !== undefined) result.startDate = calendarDate(text(record, 'startDate', 10), 'startDate');
+    if (record.endDate !== undefined) result.endDate = calendarDate(text(record, 'endDate', 10), 'endDate');
+    if (result.startDate && result.endDate && result.startDate > result.endDate) throw new Error('endDate cannot precede startDate.');
+    if (record.description !== undefined) {
+      if (!Array.isArray(record.description) || !record.description.length || record.description.length > 16) throw new Error('description must contain 1–16 paragraphs.');
+      result.description = record.description.map(paragraph => text({ paragraph }, 'paragraph', 2000));
+    }
+    if (record.location !== undefined) result.location = text(record, 'location', 240);
+    if (record.sourcePageUrl !== undefined) result.sourcePageUrl = sourceUrl({ sourceUrl: record.sourcePageUrl });
+    if (record.applicationStatus !== undefined) result.applicationStatus = choice(record, 'applicationStatus', ['open', 'closed', 'not-announced'] as const);
+    return result;
+  });
 }
 
 export function validateLessons(value: unknown): Lesson[] {
@@ -225,16 +259,23 @@ function currentTime(now: Date): number {
 export function getCurrentOpportunities(records: readonly Opportunity[], now: Date): Opportunity[] {
   const timestamp = currentTime(now);
   return records.filter((record) => record.publicationStatus === 'published' &&
-    Date.parse(record.deadline) > timestamp)
-    .sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline));
+    record.deadline !== null && Date.parse(record.deadline) > timestamp)
+    .sort((a, b) => Date.parse(a.deadline!) - Date.parse(b.deadline!));
 }
 
 /** An editor can archive early; draft records never enter either public list. */
 export function getArchivedOpportunities(records: readonly Opportunity[], now: Date): Opportunity[] {
   const timestamp = currentTime(now);
   return records.filter((record) => record.publicationStatus === 'archived' ||
-    (record.publicationStatus === 'published' && Date.parse(record.deadline) <= timestamp))
-    .sort((a, b) => Date.parse(b.deadline) - Date.parse(a.deadline));
+    (record.publicationStatus === 'published' && record.deadline !== null && Date.parse(record.deadline) <= timestamp))
+    .sort((a, b) => (b.deadline ? Date.parse(b.deadline) : -Infinity) - (a.deadline ? Date.parse(a.deadline) : -Infinity));
+}
+
+/** Ongoing or unannounced dates stay separate from confirmed upcoming dates. */
+export function getUndatedOpportunities(records: readonly Opportunity[], now: Date): Opportunity[] {
+  currentTime(now);
+  return records.filter(record => record.publicationStatus === 'published' && record.deadline === null)
+    .sort((a, b) => a.title.localeCompare(b.title));
 }
 
 export function getPublicLessons(records: readonly Lesson[]): Lesson[] {

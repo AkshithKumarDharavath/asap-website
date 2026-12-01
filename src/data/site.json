@@ -11,29 +11,179 @@
   ],
   "partners": [
     {
+      "name": "Arizona Association of Teachers of Mathematics",
+      "url": "https://aatm.org/",
+      "imageUrl": "/images/partner-aatm.png"
+    },
+    {
+      "name": "American Modeling Teachers Association",
+      "url": "https://www.modelinginstruction.org/",
+      "imageUrl": "/images/partner-amta.png"
+    },
+    {
+      "name": "Arizona Science Teachers Association",
+      "url": "https://azsta.org/",
+      "imageUrl": "/images/partner-asta.png"
+    },
+    {
       "name": "Arizona Educational Foundation",
-      "url": "https://azedfoundation.org/workforce-development/",
-      "description": "Explore educator training and classroom-to-career learning resources."
+      "url": "https://www.azedfoundation.org/",
+      "imageUrl": "/images/partner-arizona-educational-foundation.png"
+    },
+    {
+      "name": "Arizona K12 Center",
+      "url": "https://www.azk12.org/",
+      "imageUrl": "/images/partner-arizona-k12-center.png"
+    },
+    {
+      "name": "Arizona STEM Ecosystem — SciTech Institute",
+      "url": "https://scitechinstitute.org/programs/stem-ecosystem/",
+      "imageUrl": "/images/partner-arizona-stem-ecosystem.png"
+    },
+    {
+      "name": "Arizona STEM Education Collaborative",
+      "url": "https://sites.google.com/view/azstemcollabunconference/join-az-stem-education-collaborative",
+      "imageUrl": "/images/partner-arizona-stem-education-collaborative.png"
+    },
+    {
+      "name": "Arizona Technology in Education Association (AzTEA)",
+      "url": "https://aztea.org/",
+      "imageUrl": "/images/partner-aztea.png"
+    },
+    {
+      "name": "Canyon Professional Development",
+      "url": "https://www.canyonpd.com/stem-pd/",
+      "imageUrl": "/images/partner-canyon-professional-development.png"
     },
     {
       "name": "SARSEF",
-      "url": "https://sarsef.org/programs/",
-      "description": "Find student research programs, educator learning, and community STEM experiences."
+      "url": "https://sarsef.org/",
+      "imageUrl": "/images/partner-sarsef.png"
     },
     {
-      "name": "Waters Center for Systems Thinking",
-      "url": "https://waterscenterst.org/workshops",
-      "description": "Browse systems-thinking workshops and professional learning."
+      "name": "SRP Education",
+      "url": "https://www.srpnet.com/education",
+      "imageUrl": "/images/partner-srp-education.png"
     },
     {
-      "name": "SRP Educator Support",
-      "url": "https://www.srpnet.com/about/community-support/educator-support",
-      "description": "Explore teacher training, classroom resources, and grant information."
+      "name": "STEMteachersPHX",
+      "url": "https://www.stemteachersphx.org/",
+      "imageUrl": "/images/partner-stemteachersphx.png"
+    },
+    {
+      "name": "STEM+C",
+      "url": "https://stemplusc.org/",
+      "imageUrl": "/images/partner-stem-plus-c.png"
+    },
+    {
+      "name": "The STEMAZing Project",
+      "url": "https://stemazing.org/",
+      "imageUrl": "/images/partner-stemazing.png"
+    },
+    {
+      "name": "STEMology Club",
+      "url": "https://www.stemology.club/",
+      "imageUrl": "/images/partner-stemology-club.png"
+    },
+    {
+      "name": "Urban Farming Education",
+      "url": "https://www.weareufe.org/",
+      "imageUrl": "/images/partner-urban-farming-education.png"
+    },
+    {
+      "name": "Thinking Tools Studio — Waters Center for Systems Thinking",
+      "url": "https://thinkingtoolsstudio.waterscenterst.org/cards",
+      "imageUrl": "/images/partner-thinking-tools-studio.png"
+    },
+    {
+      "name": "Invention Convention Worldwide — The Henry Ford",
+      "url": "https://inhub.thehenryford.org/icw/home",
+      "imageUrl": "/images/partner-invention-convention.png"
+    },
+    {
+      "name": "Arizona Council on Economic Education",
+      "url": "https://azecon.org/",
+      "imageUrl": "/images/partner-arizona-council-economic-education.png"
     },
     {
       "name": "Arizona Science Center",
-      "url": "https://www.azscience.org/learn/educators/professional-development/",
-      "description": "Browse educator workshops, teaching programs, and professional learning resources."
+      "url": "https://www.azscience.org/",
+      "imageUrl": "/images/partner-arizona-science-center.png"
+    },
+    {
+      "name": "NAU Center for STEM Teaching and Learning",
+      "url": "https://nau.edu/cstl/",
+      "imageUrl": "/images/partner-nau-stem-teaching-learning.png"
+    },
+    {
+      "name": "Air & Space Forces Association",
+      "url": "https://www.afa.org/",
+      "imageUrl": "/images/partner-air-space-forces-association.jpg"
+    },
+    {
+      "name": "Waters Center for Systems Thinking",
+      "url": "https://waterscenterst.org/",
+      "imageUrl": "/images/partner-waters-center.png"
+    },
+    {
+      "name": "Borderlands Education Center — University of Arizona",
+      "url": "https://borderlands.coe.arizona.edu/",
+      "imageUrl": "/images/partner-borderlands-education-center.png"
+    },
+    {
+      "name": "Sin Fronteras — Borderlands Education Center",
+      "url": "https://borderlands.coe.arizona.edu/about-us/sin-fronteras",
+      "imageUrl": "/images/partner-sin-fronteras.png"
+    },
+    {
+      "name": "Office of Maricopa County School Superintendent",
+      "url": "https://schoolsup.org/",
+      "imageUrl": "/images/partner-maricopa-school-superintendent.jpg"
+    },
+    {
+      "name": "Civil Air Patrol",
+      "url": "https://www.gocivilairpatrol.com/",
+      "imageUrl": "/images/partner-civil-air-patrol.png"
+    },
+    {
+      "name": "APS Foundation",
+      "url": "https://www.aps.com/en/residential/home",
+      "imageUrl": "/images/partner-aps-foundation.png"
+    },
+    {
+      "name": "Professionals and Educators Around Cochise (PEAC)",
+      "url": "https://peaccochise.org/",
+      "imageUrl": "/images/partner-peac-cochise.png"
+    },
+    {
+      "name": "CSTA Arizona",
+      "url": "https://arizona.csteachers.org/home",
+      "imageUrl": "/images/partner-csta-arizona.png"
+    },
+    {
+      "name": "ASU Student Council Sustainability Officers",
+      "url": "https://collegeofglobalfutures.asu.edu/student-life/student-council-sustainability-officers/",
+      "imageUrl": "/images/partner-asu-student-sustainability-officers.png"
+    },
+    {
+      "name": "Walton Sustainability Teachers Academy",
+      "url": "https://collegeofglobalfutures.asu.edu/teachers-academy/",
+      "imageUrl": "/images/partner-walton-sustainability-teachers-academy.jpg"
+    },
+    {
+      "name": "braided STEM",
+      "url": "https://braidedstem.org",
+      "imageUrl": "/images/partner-braided-stem.png"
+    },
+    {
+      "name": "Bisbee Science Exploration & Research Center / Bisbee Science Lab",
+      "url": "https://www.bisbeesciencelab.org/?utm_campaign=9fbfaf4b-f079-40e0-aab4-9ecc34816f60&utm_source=so&utm_medium=mail&cid=5ebb3530-0144-4c4b-896d-233398420e30",
+      "imageUrl": "/images/partner-bisbee-science.png"
+    },
+    {
+      "name": "Arizona MESA",
+      "url": "https://azmesa.arizona.edu/",
+      "imageUrl": "/images/partner-arizona-mesa.png"
     }
   ],
   "fellowship": {
@@ -79,7 +229,7 @@
       "sourceUrl": "https://stemteachers.asu.edu/"
     },
     {
-      "text": "Much more willing to take risks…",
+      "text": "Much more willing to take risks and step way outside my comfort zone!",
       "author": "Rob Lynch",
       "sourceUrl": "https://stemteachers.asu.edu/"
     },
@@ -87,6 +237,11 @@
       "text": "…all students want to learn. If the teacher has a passion, they will learn.",
       "author": "Kaitlin McGill",
       "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill"
+    },
+    {
+      "text": "It was a truly amazing experience. Lots of hands-on & resources to share. Thank you for your support to educators!",
+      "author": "Rose Bockian",
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows"
     }
   ],
   "hero": {
@@ -167,6 +322,556 @@
       "school": "Crane Middle School",
       "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill",
       "imageUrl": "/images/kaitlin-mcgill-project.jpg"
+    }
+  ],
+  "teacherProfiles": [
+    {
+      "slug": "elizabeth-colton",
+      "name": "Elizabeth Colton",
+      "summary": "Coding, robotics, and creative design came together in Elizabeth Colton’s student-led classroom tournaments.",
+      "paragraphs": [
+        "Elizabeth Colton’s ASAP highlight describes STEM electives at Crane Middle School where students programmed Edison Robots, developed team identities, and designed upgrades before competing in classroom robotics tournaments.",
+        "Her work also included game-design prototypes and student proposals for improving the school landscape. These projects combined making tools with opportunities to present ideas to school leaders and local expertise."
+      ],
+      "sourceUrls": [
+        "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-elizabeth-colton"
+      ],
+      "sourceLabel": "ASAP teacher highlight",
+      "school": "Crane Middle School",
+      "subjects": [
+        "STEM electives"
+      ],
+      "imageUrl": "/images/cougars-clash-robotics.png",
+      "imageAlt": "Cougars Clash robotics tournament"
+    },
+    {
+      "slug": "jackie-nichols",
+      "name": "Jackie Nichols",
+      "summary": "Jackie Nichols connected engineering design with sustainability, community issues, and students’ ideas for the future.",
+      "paragraphs": [
+        "In Jackie Nichols’ Future City project at Lauffer Middle School, small teams imagined cities a century ahead and designed infrastructure responding to climate change. Research, model-making, collaboration, and presentations helped students develop and communicate their ideas.",
+        "The published highlight describes community mentors, high school STEM mentors, guest speakers, and participation in regional design and research competitions. An end-of-year festival gave students another opportunity to share their work with the school community."
+      ],
+      "sourceUrls": [
+        "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-jackie-nichols"
+      ],
+      "sourceLabel": "ASAP teacher highlight",
+      "school": "Lauffer Middle School",
+      "subjects": [
+        "Engineering and STEM"
+      ],
+      "imageUrl": "/images/fellow-jackie-nichols.jpg",
+      "imageAlt": "A student building a model future city"
+    },
+    {
+      "slug": "laura-mitchell",
+      "name": "Laura Mitchell",
+      "summary": "Laura Mitchell helped turn a long-held idea for a Family STEM Night into a school-community event.",
+      "paragraphs": [
+        "Laura Mitchell’s ASAP project brought a fifth-grade Family STEM Night to Hopi Elementary. Students shared projects alongside hands-on making stations, mathematical games, science demonstrations, and a visiting high school robotics team.",
+        "The event drew students, family members, staff, and volunteers into shared STEM activities. The highlight also describes hands-on classroom resources for forces and motion and a Pi Day celebration extending the learning beyond that evening."
+      ],
+      "sourceUrls": [
+        "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-laura-mitchell"
+      ],
+      "sourceLabel": "ASAP teacher highlight",
+      "school": "Hopi Elementary",
+      "subjects": [
+        "Science"
+      ],
+      "imageUrl": "/images/fellow-laura-mitchell.png",
+      "imageAlt": "Graphic from Laura Mitchell’s Family STEM Night highlight"
+    },
+    {
+      "slug": "nancy-parra-quinlan",
+      "name": "Nancy Parra-Quinlan",
+      "summary": "Nancy Parra-Quinlan uses aerospace experiences to help students explore flight, space, and future careers.",
+      "paragraphs": [
+        "Nancy Parra-Quinlan’s highlight describes aerospace learning at Kino Junior High School through flight simulation, wind tunnels, model rockets, and conversations with people working in aviation and space-related fields.",
+        "Her SIMI project connects scientific ideas with career exploration. The profile also describes an Aerospace Academy camp and aims to help students recognize attainable pathways across technical training, college, and aerospace careers."
+      ],
+      "sourceUrls": [
+        "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nancy-parra-quinlan"
+      ],
+      "sourceLabel": "ASAP teacher highlight",
+      "school": "Kino Junior High School",
+      "subjects": [
+        "STEM/CTE"
+      ],
+      "imageUrl": "/images/fellow-nancy-parra-quinlan.jpg",
+      "imageAlt": "Teacher holding a model airplane in an open field"
+    },
+    {
+      "slug": "nathan-stumpf",
+      "name": "Nathan Stumpf",
+      "summary": "Nathan Stumpf’s project connects biology lessons with the techniques and questions of microbiology research.",
+      "paragraphs": [
+        "Biology educator Nathan Stumpf describes his ASAP project at Pinnacle High School as a way to expand engaging, hands-on laboratory work. His published plan introduces the CRISPR-Cas defense system through an extended investigation of bacteria and bacteriophages.",
+        "The proposed laboratory sequence uses controlled experiments, sterile technique, and evidence-based reasoning. Its goal is to help students connect classroom science with the practices of research laboratories and possible STEM pathways."
+      ],
+      "sourceUrls": [
+        "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nathan"
+      ],
+      "sourceLabel": "ASAP teacher highlight",
+      "school": "Pinnacle High School",
+      "subjects": [
+        "Biology"
+      ],
+      "imageUrl": "/images/fellow-nathan-stumpf.jpg",
+      "imageAlt": "Students taking part in a science experiment"
+    },
+    {
+      "slug": "kaitlin-mcgill",
+      "name": "Kaitlin McGill",
+      "summary": "Kaitlin McGill brings agriculture, water conservation, and space exploration into a connected learning experience.",
+      "paragraphs": [
+        "Kaitlin McGill’s ASAP highlight describes an agriculture-science classroom at Crane Middle School where students explore hydroponics, local farming, and water conservation. Her project connects those experiences with questions about growing food on Mars.",
+        "The published plan combines research about Earth and Mars with observation, modeling, gardening, and robotics. Collaboration with Lowell Observatory’s ORBITS program was intended to connect students with astronomers and subject-matter expertise."
+      ],
+      "sourceUrls": [
+        "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill"
+      ],
+      "sourceLabel": "ASAP teacher highlight",
+      "school": "Crane Middle School",
+      "subjects": [
+        "Science"
+      ],
+      "imageUrl": "/images/kaitlin-mcgill-project.jpg",
+      "imageAlt": "Lettuce growing in a classroom agriculture project"
+    },
+    {
+      "slug": "andrea-pineda",
+      "name": "Andrea Pineda",
+      "summary": "Andrea connects middle-school science, robotics, and engineering with questions that matter to students and their community in Whiteriver.",
+      "paragraphs": [
+        "Andrea Pineda brings experience in materials engineering and university research to mathematics and science learning at Canyon Day Jr. High School. This approach connects students’ knowledge of their community and environment with scientific inquiry, robotics, and engineering.",
+        "An Arduino-based aquaponics project brings biology, environmental science, coding, sensors, and data collection into one living system. Through robotics, research mentoring, and the STEM In A Backpack initiative, Andrea works to expand hands-on opportunities in rural Whiteriver. The profile describes ASAP as strengthening a commitment to inquiry, student-designed solutions, and equitable access to STEM."
+      ],
+      "sourceUrls": [
+        "https://drive.google.com/file/d/1vWQajTgjEgeR19grlCKNnpkbJYNmoUCD/view"
+      ],
+      "sourceLabel": "November 2026 teacher profile",
+      "featured": true,
+      "school": "Canyon Day Jr. High School",
+      "location": "Whiteriver, Arizona · White Mountain Apache Reservation",
+      "subjects": [
+        "Mathematics",
+        "Science",
+        "STEM",
+        "Engineering",
+        "Technology",
+        "Robotics"
+      ],
+      "imageUrl": "/images/andrea-pineda.png",
+      "imageAlt": "Andrea Pineda"
+    },
+    {
+      "slug": "kim-alvin-de-lara",
+      "name": "Kim Alvin De Lara",
+      "summary": "Kim helps accelerated second graders become problem-solvers through engineering, environmental learning, robotics, and creative design.",
+      "paragraphs": [
+        "Kim Alvin De Lara teaches accelerated second grade and coordinates STEM learning at Hartford Sylvia Encinas Elementary School. His projects connect classroom subjects with engineering, environmental questions, and opportunities for children to create and improve their own designs.",
+        "One project, inspired by The Wild Robot, combines prosthetics, robotics, artificial intelligence, literacy, and engineering design. His ASAP work also includes a lesson about honey bees. Kim credits professional learning with bringing new STEM practices and connections into his classroom, and encourages educators to give students room to ask questions, make mistakes, and redesign."
+      ],
+      "sourceUrls": [
+        "https://docs.google.com/document/d/1hjL3x2lSydKQs699MiW0saY7UnRaUC7XooNRw4qHdL8/edit"
+      ],
+      "sourceLabel": "October 2026 teacher profile",
+      "featured": true,
+      "school": "Hartford Sylvia Encinas Elementary School",
+      "location": "Arizona",
+      "subjects": [
+        "Science",
+        "Mathematics",
+        "Reading",
+        "Writing",
+        "Social Studies",
+        "STEM"
+      ],
+      "imageUrl": "/images/kim-alvin-de-lara.jpg",
+      "imageAlt": "Kim Alvin De Lara"
+    },
+    {
+      "slug": "jay-morganstern",
+      "name": "Jay Morganstern",
+      "summary": "Jay combines literature, research, media, and real-world exploration to help students investigate ideas across disciplines.",
+      "paragraphs": [
+        "Jay Morganstern connects English Language Arts with research, science, technology, media, and storytelling at Maricopa Institute of Technology. An ASAP Fellow since the program’s inaugural year in 2022, he describes the fellowship as changing how he designs learning and creates opportunities for students.",
+        "His profile highlights experiences ranging from soil sampling in Hiroshima and biodiversity exploration in Costa Rica to student research presentations and environmental video projects. Across these activities, students practice communicating complex ideas, experimenting independently, and connecting knowledge from different subjects. His work shows how interdisciplinary STEM learning can grow from a literature classroom."
+      ],
+      "sourceUrls": [
+        "https://docs.google.com/document/d/10Bn4zAv7-7flVK33_nXm8OTvxC4Mbo7ehKwanpnAxgI/edit"
+      ],
+      "sourceLabel": "September 2026 teacher profile",
+      "featured": true,
+      "school": "Maricopa Institute of Technology",
+      "subjects": [
+        "English Language Arts",
+        "Literature",
+        "Writing",
+        "Research",
+        "Interdisciplinary STEM"
+      ]
+    },
+    {
+      "slug": "jessica-austin",
+      "name": "Jessica Austin",
+      "summary": "Jessica connects third-grade STEM with Navajo knowledge, community life, and practical engineering challenges.",
+      "paragraphs": [
+        "Jessica Austin teaches third grade and leads the grade-level team at Debbie Braff Elementary School in Kayenta. Classroom STEM lessons connect scientific ideas with Navajo traditions and ways of learning, including making blue corn mush and exploring constellations through storytelling.",
+        "At a school STEM Night, Jessica guided students and families through building, testing, and adjusting hydraulic lifts while connecting their models with everyday machines. The profile credits ASAP professional learning and collaboration with strengthening confidence in hands-on teaching, and encourages educators to begin with small activities that make STEM relevant to students’ culture and experiences."
+      ],
+      "sourceUrls": [
+        "https://docs.google.com/document/d/1Hs0Xh-MORFDlrP9ddRf6zbajeH3lilWncTwqnXAkj_M/edit"
+      ],
+      "sourceLabel": "December 2026 teacher profile",
+      "featured": false,
+      "school": "Debbie Braff Elementary School",
+      "location": "Kayenta, Arizona · Navajo Nation",
+      "subjects": [
+        "Reading",
+        "Writing",
+        "Mathematics",
+        "Science",
+        "Social Studies"
+      ],
+      "imageUrl": "/images/jessica-austin.png",
+      "imageAlt": "Jessica Austin"
+    },
+    {
+      "slug": "zel-fowler",
+      "name": "Zel Fowler",
+      "summary": "Zel connects gifted education, STEM partnerships, and educator leadership to expand opportunities for students.",
+      "paragraphs": [
+        "Zel Fowler’s work brings together gifted education, student advocacy, educator leadership, and hands-on STEAM learning. Her profile describes partnerships with universities, engineering professionals, businesses, and community organizations that connect students with opportunities beyond the classroom.",
+        "As an ASAP Fellow and a leader in the Arizona Alliance of Black School Educators, she supports collaboration among educators and institutions. Her initiatives include STEAM enrichment, robotics and engineering programs, and the Teacher Leadership Summit. Across this work, she emphasizes helping students discover their strengths and helping teachers create opportunities that continue beyond a single school year."
+      ],
+      "sourceUrls": [
+        "https://docs.google.com/document/d/1nIZYKDE05tg33x0qiHIpWn14BXUrpdwdSlZu8BKMzbY/edit"
+      ],
+      "sourceLabel": "August 2026 teacher profile",
+      "featured": false,
+      "location": "Arizona",
+      "subjects": [
+        "Gifted Education",
+        "STEAM",
+        "Robotics",
+        "Engineering"
+      ],
+      "imageUrl": "/images/zel-fowler.png",
+      "imageAlt": "Zel Fowler"
+    },
+    {
+      "slug": "callie-mattus",
+      "name": "Callie Mattus",
+      "summary": "Callie connects hands-on science with her community through plants, aquaponics, hydroponics, and student investigation.",
+      "paragraphs": [
+        "Callie Mattus teaches second grade at Elgin Elementary School, where she helps children build confidence through inquiry, collaboration, and hands-on learning. Her Farm to Table unit connects science with a community shaped by agriculture and ranching.",
+        "Students explore plant life cycles, ecosystems, and sustainability through aquaponics and hydroponics, collecting data and observing how living systems interact. Callie describes ASAP as strengthening her confidence in trying new approaches and letting students solve problems alongside her. She also contributed Exploring Ecosystems and Natural Disasters, a lesson combining research, biome models, informative writing, and technology for grades two and three."
+      ],
+      "sourceUrls": [
+        "https://docs.google.com/document/d/1jB7G9auZlXeKhpxtsKAe5tp8vD3tlLC9baDHbIbkxT0/edit"
+      ],
+      "sourceLabel": "July 2026 teacher profile",
+      "featured": false,
+      "school": "Elgin Elementary School",
+      "location": "Elgin, Arizona",
+      "subjects": [
+        "Science",
+        "STEM"
+      ],
+      "imageUrl": "/images/callie-mattus.png",
+      "imageAlt": "Callie Mattus"
+    }
+  ],
+  "fellowsIntro": [
+    "ASAP fellows strengthen STEM learning in Arizona classrooms and communities.",
+    "The published program overview reports support for more than 700 teacher fellows. Funding, guidance, professional development and participation stipends help teachers develop lessons, lead STEM projects and obtain classroom materials."
+  ],
+  "fellowsSections": [
+    {
+      "title": "Teacher Highlights",
+      "paragraphs": [
+        "Explore six classroom stories, from robotics and biology to aerospace, agriculture and family learning."
+      ],
+      "links": [
+        {
+          "label": "Elizabeth Colton",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-elizabeth-colton",
+          "profileSlug": "elizabeth-colton"
+        },
+        {
+          "label": "Jackie Nichols",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-jackie-nichols",
+          "profileSlug": "jackie-nichols"
+        },
+        {
+          "label": "Laura Mitchell",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-laura-mitchell",
+          "profileSlug": "laura-mitchell"
+        },
+        {
+          "label": "Nancy Parra-Quinlan",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nancy-parra-quinlan",
+          "profileSlug": "nancy-parra-quinlan"
+        },
+        {
+          "label": "Nathan Stumpf",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nathan",
+          "profileSlug": "nathan-stumpf"
+        },
+        {
+          "label": "Kaitlin McGill",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill",
+          "profileSlug": "kaitlin-mcgill"
+        }
+      ]
+    },
+    {
+      "title": "Fellow Contributions",
+      "paragraphs": [
+        "Fellows share practical teaching ideas and build connections with other educators and professional development partners."
+      ]
+    },
+    {
+      "title": "The ASAP STEM Exchange",
+      "paragraphs": [
+        "On June 21, 2024, more than 300 educators and professional development partners gathered at ASU Skysong. Supported by the APS Foundation, the conference featured over 30 fellow-led breakout sessions, STEM supplies and a keynote by DaNel Hogan of Waters Systems Thinking.",
+        "Participant Rose Bockian highlighted hands-on learning, shared resources, and support for educators."
+      ]
+    },
+    {
+      "title": "District Recognition",
+      "paragraphs": [
+        "A district-news item recognizes five teachers from Westar, Freedom, and Liberty elementary schools for completing the fellowship’s first year."
+      ],
+      "links": [
+        {
+          "label": "Buckeye and Goodyear fellows recognition",
+          "url": "https://stemteachers.asu.edu/article-category/news/buckeye-goodyear-school-district-honors-stem-fellows"
+        },
+        {
+          "label": "Original community news article",
+          "url": "https://www.yourvalley.net/stories/buckeye-goodyear-school-district-honors-stem-fellow-teachers,449243"
+        }
+      ]
+    }
+  ],
+  "fellowsHero": {
+    "imageUrl": "/images/fellows-celebration.jpg",
+    "alt": "Celebrating Fellows"
+  },
+  "fellowsGallery": [
+    {
+      "imageUrl": "/images/fellows-professional-learning.jpg",
+      "alt": "Educators watch a presenter beside a projected slide about physics at an indoor professional learning session.",
+      "caption": "Educators come together to explore physics."
+    },
+    {
+      "imageUrl": "/images/fellows-stem-exchange.png",
+      "alt": "ASAP STEM Exchange graphic with the phrase “Dare Mighty Things,” surrounded by rockets, planets, plants, equations, and classroom activities.",
+      "caption": "ASAP STEM Exchange: Dare Mighty Things."
+    }
+  ],
+  "awards": [
+    {
+      "title": "President’s Medal for Social Embeddedness",
+      "year": 2024,
+      "summary": "ASU recognized ASAP’s collaboration with Arizona educators and community partners to expand STEM learning through teacher support, funding and shared classroom resources.",
+      "sourceUrl": "https://community.asu.edu/presidents-medal-social-embeddedness"
+    },
+    {
+      "title": "Governor’s Celebration of Innovation — Judges Award",
+      "year": 2024,
+      "summary": "ASAP received the Judges Award at the 2024 Governor’s Celebration of Innovation, which recognizes contributions to Arizona’s technology and innovation community.",
+      "sourceUrl": "https://www.aztechcouncil.org/news/arizona-technology-council-announces-2024-governors-celebration-of-innovation-award-recipients/"
+    }
+  ],
+  "lessonSubmissionUrl": "https://docs.google.com/forms/d/e/1FAIpQLSegDxk7wwQHbwCP8P_TXnGRkeiGUPebb7N-vBiDrrTCHytvEQ/viewform",
+  "partnersIntro": [
+    "ASAP works with Arizona organizations to connect teachers with STEM expertise and classroom resources."
+  ],
+  "partnersSections": [
+    {
+      "title": "Why professional learning matters",
+      "paragraphs": [
+        "Professional learning helps educators strengthen teaching practice, refresh subject knowledge, and build professional connections."
+      ],
+      "links": [
+        {
+          "label": "STEMteachersPHX: For Teachers, By Teachers, About Teaching",
+          "url": "https://www.youtube.com/watch?v=ZBktASt6VVY"
+        }
+      ]
+    },
+    {
+      "title": "Benefits and Naval Science & Technology Focus Areas",
+      "paragraphs": [
+        "ONR-supported workshops connect classroom learning with the 11 Naval Science and Technology focus areas."
+      ]
+    },
+    {
+      "title": "Connecting Partners & Fellows",
+      "paragraphs": [
+        "ASAP connects fellows with specialist providers and supports wider access, particularly in rural and underserved communities. Funding and participant support depend on the specific program."
+      ]
+    }
+  ],
+  "focusAreas": [
+    {
+      "title": "Autonomy / Artificial Intelligence (AI)",
+      "summary": "AI, autonomous systems, and human–machine decisions."
+    },
+    {
+      "title": "Naval Aerospace",
+      "summary": "Flight, aerodynamics, structures, and propulsion."
+    },
+    {
+      "title": "Directed Energy & Kinetic Systems",
+      "summary": "Laser, microwave, and projectile technologies."
+    },
+    {
+      "title": "C5ISR / Naval Space",
+      "summary": "Communications, cybersecurity, sensing, and space capabilities."
+    },
+    {
+      "title": "Human & Biological Systems",
+      "summary": "Biology, performance, biosensors, and human–machine systems."
+    },
+    {
+      "title": "Manufacturing",
+      "summary": "Production methods, digital twins, and repair."
+    },
+    {
+      "title": "Materials / Electronics",
+      "summary": "Durable materials and efficient electronic components."
+    },
+    {
+      "title": "Naval Engineering",
+      "summary": "Ships, submarines, and marine-platform design."
+    },
+    {
+      "title": "Ocean, Atmosphere, & Space",
+      "summary": "Weather, ocean processes, and environmental sensing."
+    },
+    {
+      "title": "Power & Energy",
+      "summary": "Energy generation, storage, and distribution."
+    },
+    {
+      "title": "Undersea Systems",
+      "summary": "Sonar, underwater vehicles, and undersea capabilities."
+    }
+  ],
+  "partnersHero": {
+    "imageUrl": "/images/partners-luncheon.jpg",
+    "alt": "Educators gathered at an ASAP luncheon"
+  },
+  "partnersGallery": [
+    {
+      "imageUrl": "/images/partners-learning.jpg",
+      "alt": "A speaker with a microphone addresses a seated audience at an ASU gathering.",
+      "caption": "Connecting through shared professional learning."
+    }
+  ],
+  "aboutIntro": [
+    "Founded in 2022, ASAP funds materials, professional learning, and partnerships that expand STEM opportunities in Arizona schools.",
+    "Historical figures and cohort details are reported by the original About page."
+  ],
+  "aboutSections": [
+    {
+      "title": "Purpose",
+      "paragraphs": [
+        "A grassroots response to learning loss and unequal STEM access."
+      ]
+    },
+    {
+      "title": "ASU collaborators",
+      "paragraphs": [
+        "Two ASU collaborators:"
+      ],
+      "links": [
+        {
+          "label": "Center for Science and the Imagination",
+          "url": "https://csi.asu.edu/"
+        },
+        {
+          "label": "Mary Lou Fulton College for Teaching and Learning Innovation",
+          "url": "https://education.asu.edu/"
+        }
+      ]
+    },
+    {
+      "title": "Highlights",
+      "paragraphs": [
+        "Permanently free library: 2,000+ teacher-created K–12 lessons.",
+        "30+ development partners funded free or reduced-cost workshops, emphasizing rural and underserved communities.",
+        "247,000+ students reached since launch.",
+        "Research with ASU’s University Office of Evaluation and Educational Effectiveness examines STEM funding.",
+        "STEM Exchange: free resources and training for nearly 300 educators.",
+        "2024 recognition: ASU President’s Medal for Social Embeddedness; Arizona Tech Council Judges Award for the Governor’s Award of Technology and Innovation."
+      ]
+    },
+    {
+      "title": "Fellows statewide",
+      "paragraphs": [
+        "900+ fellowships supported; blue map dots locate fellows’ schools.",
+        "An APS Foundation cohort described on the original About page supported 75 Arizona K–12 teachers through stipends and professional learning, prioritizing rural and tribal communities."
+      ]
+    },
+    {
+      "title": "Teacher perspective",
+      "paragraphs": [
+        "Michael Angelo DeLa Cruz, Arizona’s 2023 Science Teacher of the Year, credits ASAP’s resources, training, and support network."
+      ]
+    },
+    {
+      "title": "Development organizations",
+      "paragraphs": [
+        "Arizona nonprofit providers offer professional learning and educator resources."
+      ],
+      "links": [
+        {
+          "label": "Explore partners",
+          "url": "https://stemteachers.asu.edu/pd-partners"
+        }
+      ]
+    }
+  ],
+  "aboutHero": {
+    "imageUrl": "/images/about-educators.jpg",
+    "alt": "Educators reimagining STEM"
+  },
+  "aboutGallery": [
+    {
+      "imageUrl": "/images/about-program-1.jpg",
+      "alt": "A silver propeller aircraft on a runway, with mountains in the background.",
+      "caption": "Exploring aviation through STEM."
+    },
+    {
+      "imageUrl": "/images/about-program-2.jpg",
+      "alt": "Four participants work together with colorful cups, straws, and a plate during a hands-on activity.",
+      "caption": "Learning through hands-on collaboration."
+    },
+    {
+      "imageUrl": "/images/about-program-3.jpg",
+      "alt": "A facilitator holds a coiled snake while two participants observe it closely.",
+      "caption": "A close encounter with life science."
+    },
+    {
+      "imageUrl": "/images/about-program-4.jpg",
+      "alt": "Participants hold radio controllers and look toward the sky on an outdoor playing field.",
+      "caption": "Taking STEM learning outdoors."
+    },
+    {
+      "imageUrl": "/images/about-program-5.png",
+      "alt": "STEM for Arizona collage featuring an aircraft demonstration, participants celebrating, a solar-system model, and an outdoor model built with colorful rods.",
+      "caption": "Many ways to explore STEM across Arizona."
+    },
+    {
+      "imageUrl": "/images/about-fellows-map.png",
+      "alt": "Map showing ASAP fellows’ school locations across Arizona, including rural communities and the Phoenix and Tucson areas.",
+      "caption": "ASAP fellows’ school locations, as shown on the original About page."
     }
   ]
 }

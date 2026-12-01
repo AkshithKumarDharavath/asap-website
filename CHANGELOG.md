@@ -1,5 +1,17 @@
 # Changelog
 
+## Upcoming review release — Expanded pages and opportunity calendar
+
+- Combined 23 opportunity/resource notices into a month-grouped calendar with native expandable details and no opportunity search. Source review classifies one upcoming February 12, 2027 event, 19 archived notices, and three ongoing resources. Five historical notices retain an unknown year rather than inventing one.
+- Moved fellowship information into Opportunities at `#fellowship`, removed its separate menu entry, and retained the legacy fellowship route.
+- Added Our Fellows navigation, original Fellows program sections, and 12 individual profile pages: six public highlights plus six selected newsletter profiles. Held an inaccessible June shortcut and future January/February 2027 sources. Jay Morganstern uses initials because an individual portrait was not established.
+- Restored the Partners page's 35 linked logo/program entries, all 11 Naval Science & Technology areas, and contextual sections. Entries are not treated as 35 unique organizations.
+- Expanded About to cover the original page's substantive topics and photographs; added two source-verified 2024 awards and a fourth genuine reflection from Rose Bockian.
+- Added the existing published lesson-submission Google Form at `/lessons/submit/`, alongside an external form link and lesson-library call to action.
+- Kept the indexed lesson count at 2,137 and retained external teaching-document permissions.
+
+A targeted 31-test subset passed. Complete image staging, the final full test/build run, and this expanded release's hosted HTTPS/browser checks are pending; the prior successful release below does not establish their outcome.
+
 ## Review update — December 1, 2026 — Full catalog and impact-first redesign
 
 - Expanded the public library to 2,137 indexed lessons: 2,131 explicitly Published/On rows from the December 15, 2024 catalog snapshot, plus six newer individually reviewed resources. Excluded draft and archived catalog rows and retained the historical snapshot provenance.

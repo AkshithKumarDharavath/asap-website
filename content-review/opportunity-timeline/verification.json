@@ -1,0 +1,201 @@
+{
+  "asOf": "2026-12-01",
+  "timezone": "America/Phoenix",
+  "originalHomepageUniqueRecordCount": 22,
+  "uniqueRecordCount": 23,
+  "notes": {
+    "srp-energizing-education-grant-2026": {
+      "provider": "Salt River Project; distribution through Arizona Educational Foundation",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "",
+      "sourceRefs": [
+        "turn392390619view2",
+        "turn608720401view0"
+      ]
+    },
+    "arizona-stem-adventure-2026": {
+      "provider": "SARSEF",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Public attendee schedule is 9 a.m.–1 p.m.; original ASAP exhibitor listing said 8 a.m.–1:30 p.m. These concern different roles. Do not merge into one universal shift. Day cutoff is internal, not a claimed event finish.",
+      "sourceRefs": [
+        "turn198776171view0",
+        "turn181994051view0"
+      ]
+    },
+    "aps-phoenix-suns-stem-grants-2026": {
+      "provider": "APS and Phoenix Suns/Phoenix Mercury Foundation",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Homepage repeats this record in both Current and Previous; represented once. Deadline clock time is not published; stored end-of-day is a classification cutoff. Program project window January–May 2027 appears in original ASAP listing.",
+      "sourceRefs": [
+        "turn198776171view1"
+      ]
+    },
+    "fiesta-wishes-for-teachers-2026": {
+      "provider": "Fiesta Sports Foundation",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "",
+      "sourceRefs": [
+        "turn490023874view1",
+        "turn445696052search6"
+      ]
+    },
+    "educate-to-innovate-september-2026": {
+      "provider": "Arizona Science Center",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "2026 event corroborated by CSTA Arizona official organizer/partner page and provider indexed fall event. Do not overwrite this historical event with the 2027 event now at the same provider URL.",
+      "sourceRefs": [
+        "turn536537375view0",
+        "turn536537375search2",
+        "turn149017721view0"
+      ]
+    },
+    "sarsef-fair-director-conferences-2026": {
+      "provider": "SARSEF",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "ASAP lists the series in both sections; deduplicated. Show Low date and tentative locations are ASAP-only. Provider page now says no upcoming conferences.",
+      "sourceRefs": [
+        "turn894618192view3",
+        "turn608720401view1",
+        "turn181994051view0"
+      ]
+    },
+    "ssvec-teacher-microgrants-2026": {
+      "provider": "SSVEC Foundation",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Corrects ASAP 11:50 p.m. typo to provider 11:59 p.m. Early closure date itself is not given; do not invent one.",
+      "sourceRefs": [
+        "turn490023874view0"
+      ]
+    },
+    "aps-foundation-asap-fellowship-2026-2027": {
+      "provider": "Arizona STEM Acceleration Project; APS Foundation support",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Move standalone Fellowship navigation into Opportunities. Application clock time was not published. A source-linked application form resolves from CSTA: https://docs.google.com/forms/d/e/1FAIpQLSeniJUjt6S9fwDpq6u_HjfunHXEvHaVQ_aSrxZzJ67RzFkYMA/viewform ; closed application must not use Apply now button.",
+      "sourceRefs": [
+        "turn181994051view0",
+        "turn536537375view0"
+      ]
+    },
+    "aps-supply-my-class-2026": {
+      "provider": "Arizona Public Service",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Corrects ASAP opening date July6 to official July8. Homepage cycle omitted year; official provider establishes2026.",
+      "sourceRefs": [
+        "turn894618192view1"
+      ]
+    },
+    "cspd-week-2026": {
+      "provider": "CSTA Arizona, ADE, Arizona Science Center, and GCU",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Original shortened form redirects to https://forms.gle/AHFT29xAKd5BvSBC8 but tool could not read it. Known dates are event dates, not application deadline. Day cutoff is internal.",
+      "sourceRefs": [
+        "turn392390619view1"
+      ]
+    },
+    "asap-fellowship-information-webinar-june-2026": {
+      "provider": "Arizona STEM Acceleration Project",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "End time unknown; internal day cutoff does not assert webinar duration.",
+      "sourceRefs": [
+        "turn181994051view0"
+      ]
+    },
+    "microspark-tucson-may-2026": {
+      "provider": "ASU Prep Global",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Year independently confirmed by TREC event page; original ASAP entry omitted year. Organizer form: https://docs.google.com/forms/d/e/1FAIpQLSdPkPSLiX9G62RPO0okv9S2PL9fPEaqzqX9vZkz0_0g47uzKg/viewform",
+      "sourceRefs": [
+        "turn392390619view0"
+      ]
+    },
+    "aps-stem-teacher-grants-2024-archive": {
+      "provider": "APS and Phoenix Suns/Phoenix Mercury Foundation",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Distinct annual cycle from2026; retain historical record, not a duplicate active grant. Date is from old ASAP notice; current provider page describes2026. No verified2024 clocktime.",
+      "sourceRefs": [
+        "turn181994051view0"
+      ]
+    },
+    "drone-integration-early-fall-2026": {
+      "provider": "Professionals and Educators Around Cochise",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Archived seasonal notice, not a new current event. No day, registrationdeadline, or event URL recovered. Public listing contact: nmannisk@azscience.org. Do not invent an exact date to sort this record.",
+      "sourceRefs": [
+        "turn181994051view0"
+      ]
+    },
+    "aef-sensors-lake-havasu-year-unverified": {
+      "provider": "Arizona Educational Foundation",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Homepage Previous section; year/hours absent. Provider background page does not verify historical date.",
+      "sourceRefs": [
+        "turn181994051view0"
+      ]
+    },
+    "aef-maritime-robotics-year-unverified": {
+      "provider": "Arizona Educational Foundation",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Homepage Previous section; year absent. Original location326E.CoronadoRdSuite207Phoenix85004. Do not infer2026 from weekday.",
+      "sourceRefs": [
+        "turn181994051view0"
+      ]
+    },
+    "biofuels-workshop-year-unverified": {
+      "provider": "Canyon Professional Development / Grand Canyon University",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Homepage Previous section; year/hours absent. Facilitator named as MarniLandry. No event-specific providerpage recovered.",
+      "sourceRefs": [
+        "turn181994051view0"
+      ]
+    },
+    "nau-weather-oceans-space-year-unverified": {
+      "provider": "Northern Arizona University",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Homepage Previous section; year/hours absent. Public contact ron.gray@nau.edu. NAU background page about Model-Based Inquiry does not establish this event date.",
+      "sourceRefs": [
+        "turn181994051view0"
+      ]
+    },
+    "cybersecurity-workshop-year-unverified": {
+      "provider": "Canyon Professional Development / Grand Canyon University",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Homepage Previous section; year/hours absent. Facilitator named as MarniLandry. No event-specific providerpage recovered.",
+      "sourceRefs": [
+        "turn181994051view0"
+      ]
+    },
+    "arizona-teacher-registered-apprenticeship": {
+      "provider": "Arizona Department of Education and participating LEAs/EPPs",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "An evergreen pathway resource, not proof of an open position at every participating employer.",
+      "sourceRefs": [
+        "turn894618192view2",
+        "turn149017721view3"
+      ]
+    },
+    "asap-mailing-list": {
+      "provider": "Arizona STEM Acceleration Project",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Official signup link loads. This review did not submit a form or verify recipient delivery.",
+      "sourceRefs": [
+        "turn198776171view5"
+      ]
+    },
+    "asap-partner-programs": {
+      "provider": "ASAP professional development partners",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "Evergreen directory; do not claim all listed partners currently have free events.",
+      "sourceRefs": [
+        "turn198776171view6"
+      ]
+    },
+    "educate-to-innovate-february-2027": {
+      "provider": "Arizona Science Center",
+      "originalListingUrl": "https://stemteachers.asu.edu/",
+      "verificationNotes": "New independently verified upcoming lead, additional to original homepage inventory. Provider page contains registration links and Coming Soon text; avoid Register now claim. Read provider details is appropriate source action.",
+      "sourceRefs": [
+        "turn149017721view0"
+      ]
+    }
+  }
+}

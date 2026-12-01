@@ -364,3 +364,143 @@ dd { margin: 0; color: var(--muted); }
 }
 .stat-qualifier { display: block; min-height: 18px; margin-bottom: 9px; font-size: 13px; line-height: 18px; letter-spacing: .015em; font-weight: normal; }
 .stat-digits { display: block; }
+
+/* A dated calendar with native, keyboard-operated disclosure controls. */
+summary { cursor: pointer; touch-action: manipulation; }
+summary:focus-visible { outline: 3px solid #1761a0; outline-offset: -5px; border-radius: 10px; }
+.section-jumps { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 18px; }
+.section-jumps a { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 11px 18px; border: 1px solid var(--line); border-radius: 30px; background: white; text-decoration: none; font-size: 13px; font-weight: bold; }
+.section-jumps a:hover { border-color: var(--maroon); }
+.section-jumps span { display: grid; place-items: center; min-width: 24px; height: 24px; padding-inline: 6px; border-radius: 50%; background: var(--pink); color: var(--maroon); font-size: 11px; }
+.calendar-hint { font-size: 13px; color: var(--muted); }
+.calendar-section { padding-top: 72px; scroll-margin-top: 24px; }
+.calendar-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 28px; }
+.calendar-section-heading .eyebrow { margin-bottom: 16px; }
+.calendar-section-heading h2 { margin-bottom: 0; font-size: clamp(30px,3.5vw,46px); }
+.calendar-section-heading p:not(.eyebrow) { margin: 18px 0 0; max-width: 650px; color: var(--muted); font-size: 14px; }
+.calendar-count { flex-shrink: 0; font-size: 12px; color: var(--muted); }
+.timeline-month { display: grid; grid-template-columns: 160px minmax(0,1fr); gap: 28px; padding-block: 28px; border-top: 1px solid var(--line); }
+.timeline-month-label { position: relative; margin: 20px 0 0; padding-left: 20px; font-size: 18px; line-height: 1.45; }
+.timeline-month-label::before { content: ''; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--maroon); }
+.timeline-entries { display: grid; gap: 16px; align-content: start; }
+.opportunity-entry { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: white; scroll-margin-top: 120px; }
+.opportunity-entry[open] { border-color: #b47388; }
+.opportunity-entry:target { box-shadow: 0 0 0 3px #ffc62780; }
+.opportunity-entry summary { display: flex; gap: 28px; justify-content: space-between; align-items: center; list-style: none; padding: 26px 28px; }
+.opportunity-entry summary::-webkit-details-marker { display: none; }
+.opportunity-summary { display: block; min-width: 0; }
+.opportunity-kicker { display: block; color: var(--maroon); font-size: 11px; font-weight: bold; margin-bottom: 12px; }
+.opportunity-status { color: #315d49; }
+.opportunity-status.is-past { color: var(--muted); }
+.opportunity-title { display: block; color: var(--ink); font-size: 24px; font-weight: bold; letter-spacing: -.025em; line-height: 1.24; margin-bottom: 12px; overflow-wrap: anywhere; }
+.opportunity-date { display: block; color: var(--muted); font-size: 12px; }
+.accordion-icon { flex: 0 0 32px; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; color: var(--maroon); font-size: 23px; line-height: 1; }
+.accordion-icon::before { content: '+'; }
+.opportunity-entry[open] .accordion-icon { background: var(--maroon); border-color: var(--maroon); color: white; }
+.opportunity-entry[open] .accordion-icon::before { content: '−'; }
+.opportunity-entry .opportunity-content { padding: 6px 28px 0; }
+.opportunity-content>p { color: var(--muted); font-size: 15px; }
+.opportunity-facts { margin: 28px 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.opportunity-facts>div { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding-block: 12px; }
+.opportunity-facts dt, .opportunity-facts dd { font-size: 13px; }
+.fact-zone { display: block; font-size: 11px; }
+.opportunity-permalink { display: inline-flex; min-height: 44px; align-items: center; margin: 0 28px 18px; font-size: 12px; }
+.fellowship-calendar-note { margin-top: 28px; scroll-margin-top: 120px; }
+.fellowship-calendar-note h3 { font-size: 27px; }
+
+/* Recognition and the educators behind the program. */
+.awards-section { padding-block: 72px; }
+.awards-grid { display: grid; gap: 24px; }
+.award-card { display: grid; grid-template-columns: 140px 1fr; gap: 40px; padding: 36px; border: 1px solid #e6d4ad; border-radius: var(--radius); background: #fffaf0; }
+.award-year { font-size: 47px; line-height: 1; font-weight: bold; letter-spacing: -.06em; color: var(--maroon); }
+.award-card h3 { font-size: 29px; }
+.award-card p { color: var(--muted); max-width: 800px; margin-bottom: 8px; }
+.fellows-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
+.fellow-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--cream); }
+.fellow-portrait { display: grid; place-items: center; aspect-ratio: 1.25; overflow: hidden; background: #eadbdc; }
+.fellow-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .5s ease; }
+.fellow-card:hover .fellow-portrait img, .fellow-card:focus-within .fellow-portrait img { transform: scale(1.035); }
+.fellow-card-copy { display: flex; flex-direction: column; flex: 1; padding: 28px; }
+.fellow-card-copy .eyebrow { margin-bottom: 12px; font-size: 9px; }
+.fellow-card-copy h3 { font-size: 28px; }
+.fellow-card-copy h3 a { color: var(--ink); text-decoration: none; }
+.fellow-card-copy h3 a:hover { color: var(--maroon); text-decoration: underline; }
+.fellow-card-copy>p:not(.eyebrow) { color: var(--muted); font-size: 14px; }
+.fellow-card-copy .fellow-school { font-size: 12px; font-weight: bold; margin-top: -4px; }
+.fellow-card-copy .text-link { margin-top: auto; padding-top: 8px; font-size: 12px; }
+.fellows-intro-copy { max-width: 860px; color: var(--muted); font-size: 18px; }
+.fellows-hero { margin: 44px 0 18px; }
+.fellows-hero img { display: block; width: 100%; max-height: 650px; object-fit: cover; border-radius: var(--radius); }
+.fellows-hero figcaption, .fellows-action-photo figcaption { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 14px; }
+.fellows-story-section, .editorial-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; }
+.prose-copy { color: var(--muted); font-size: 17px; line-height: 1.8; overflow-wrap: anywhere; }
+.prose-copy h2 { color: var(--ink); }
+.fellows-action-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
+.fellows-action-photo { margin: 0; min-width: 0; }
+.fellows-action-photo img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.fellow-profile-heading { display: grid; grid-template-columns: 1.25fr .75fr; gap: 64px; align-items: center; margin: 36px 0 64px; }
+.fellow-profile-heading .page-heading { margin: 0; }
+.fellow-profile-heading.no-portrait { grid-template-columns: 1fr; max-width: 900px; }
+.fellow-profile-school { font-size: 19px; font-weight: bold; }
+.fellow-profile-portrait { margin: 0; overflow: hidden; border-radius: var(--radius); }
+.fellow-profile-portrait img { display: block; width: 100%; max-height: 580px; object-fit: cover; }
+.fellow-profile-body { max-width: 780px; margin-inline: auto; font-size: 19px; }
+.subject-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 24px 0 0; }
+.subject-tags li { color: var(--maroon); background: var(--pink); padding: 6px 12px; border-radius: 16px; font-size: 12px; }
+.profile-sources { padding: 36px 0 20px; border-top: 1px solid var(--line); margin-top: 40px; }
+.profile-sources h2 { font-size: 30px; }
+
+/* Professional learning topics and lesson sharing. */
+.focus-areas-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.focus-area-card { padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+.focus-area-index { display: block; color: var(--maroon); font-size: 12px; font-weight: bold; margin-bottom: 24px; }
+.focus-area-card h3 { font-size: 25px; }
+.focus-area-card p { color: var(--muted); font-size: 14px; margin-bottom: 0; }
+.partner-image { display: block; height: 160px; margin-bottom: 26px; }
+.partner-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.partner-programs { padding-left: 20px; margin: 8px 0 0; font-size: 14px; }
+.partner-programs li { margin-bottom: 12px; }
+.lesson-share-panel { display: flex; justify-content: space-between; align-items: center; gap: 36px; padding: 32px; margin-bottom: 36px; border-radius: 18px; background: #efe8d7; }
+.lesson-share-panel .eyebrow { font-size: 9px; margin-bottom: 12px; }
+.lesson-share-panel h2 { font-size: 28px; margin-bottom: 12px; }
+.lesson-share-panel p:last-child { max-width: 650px; color: var(--muted); font-size: 13px; margin: 0; }
+.lesson-share-panel .button { flex-shrink: 0; }
+.submission-panel { padding: 36px; border: 1px solid var(--line); background: white; border-radius: var(--radius); }
+.submission-panel h2 { font-size: 32px; }
+.lesson-submission-frame { display: block; width: 100%; min-height: 1800px; border: 0; background: white; border-radius: 16px; margin-top: 32px; }
+@media (max-width:1000px) {
+  .fellows-grid, .focus-areas-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .fellows-story-section, .editorial-section { gap: 40px; }
+  .fellow-profile-heading { gap: 36px; }
+  .fellow-profile-heading h1 { font-size: 52px; }
+  .lesson-share-panel { align-items: flex-start; flex-direction: column; gap: 22px; }
+}
+@media (max-width:760px) {
+  .calendar-section { padding-top: 48px; }
+  .calendar-section-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .calendar-section-heading h2 { font-size: 34px; }
+  .timeline-month { grid-template-columns: 1fr; gap: 20px; }
+  .timeline-month-label { margin-top: 0; }
+  .opportunity-entry { scroll-margin-top: 165px; }
+  .opportunity-entry summary { padding: 24px 20px; gap: 16px; }
+  .opportunity-title { font-size: 21px; }
+  .opportunity-entry .opportunity-content { padding-inline: 20px; }
+  .opportunity-permalink { margin-inline: 20px; }
+  .opportunity-facts>div { grid-template-columns: 1fr; gap: 4px; }
+  .award-card { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+  .award-card h3 { font-size: 26px; }
+  .fellows-grid, .focus-areas-grid, .fellows-story-section, .editorial-section, .fellows-action-grid { grid-template-columns: 1fr; }
+  .fellows-story-section, .editorial-section { gap: 12px; }
+  .fellows-hero { margin-top: 28px; }
+  .fellow-profile-heading { grid-template-columns: 1fr; margin-block: 28px 40px; }
+  .fellow-profile-heading h1 { font-size: 48px; }
+  .fellow-profile-portrait { max-width: 500px; }
+  .fellow-profile-body { font-size: 17px; }
+  .lesson-share-panel { padding: 26px; }
+  .submission-panel { padding: 26px; }
+  .lesson-submit-page .submission-panel { padding-inline: 16px; }
+  .lesson-submission-frame { min-height: 2100px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fellow-card:hover .fellow-portrait img, .fellow-card:focus-within .fellow-portrait img { transform: none; }
+}

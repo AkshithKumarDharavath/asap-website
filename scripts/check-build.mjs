@@ -9,6 +9,8 @@ const requiredPages = [
   'opportunities/index.html',
   'opportunities/archive/index.html',
   'lessons/index.html',
+  'lessons/submit/index.html',
+  'our-fellows/index.html',
   'fellowship/index.html',
   'about/index.html',
   'partners/index.html',
@@ -33,11 +35,20 @@ async function walk(directory) {
 
 try {
   const release = JSON.parse(await readFile(join(output, 'release.json'), 'utf8'));
+  const site = JSON.parse(await readFile(join(projectRoot, 'src/data/site.json'), 'utf8'));
+  let submissionFrame;
+  if (site.lessonSubmissionUrl) {
+    const form = new URL(site.lessonSubmissionUrl);
+    if (form.protocol === 'https:' && form.hostname === 'docs.google.com' &&
+        /^\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform$/.test(form.pathname) && !form.username && !form.password) {
+      form.search = '?embedded=true'; form.hash = ''; submissionFrame = form.href;
+    }
+  }
   const basePath = release.basePath || '/';
   if (!/^\/(?:[a-zA-Z0-9_-]+\/)*$/.test(basePath)) throw new Error('Invalid release base path.');
   for (const page of requiredPages) {
     if (!await exists(join(output, page))) {
-      throw new Error(`Missing built page: ${page}. Complete a successful Astro build first.`);
+      throw new Error(`Missing built page: ${page}. Complete a successful site build first.`);
     }
   }
   const files = await walk(output);
@@ -60,6 +71,10 @@ try {
       const target = new URL(raw.replace(/&amp;/g, '&'), base);
       if (target.origin !== base.origin) {
         if (match[1].toLowerCase() === 'src') {
+          const tagStart = html.lastIndexOf('<', match.index);
+          const openingTag = html.slice(tagStart, match.index);
+          if (name === 'lessons/submit/index.html' && /^<iframe\b/i.test(openingTag) &&
+              submissionFrame && target.href === submissionFrame) continue;
           throw new Error(`${name}: runtime asset depends on external host ${target.hostname}.`);
         }
         continue;

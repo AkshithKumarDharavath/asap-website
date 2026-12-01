@@ -1,0 +1,132 @@
+{
+  "reviewedAt": "2026-12-01",
+  "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+  "fellowsIntro": [
+    "ASAP fellows strengthen STEM learning in Arizona classrooms and communities.",
+    "The published program overview reports support for more than 700 teacher fellows. Funding, guidance, professional development and participation stipends help teachers develop lessons, lead STEM projects and obtain classroom materials."
+  ],
+  "fellowsSections": [
+    {
+      "title": "Teacher Highlights",
+      "paragraphs": [
+        "Explore six classroom stories, from robotics and biology to aerospace, agriculture and family learning."
+      ],
+      "links": [
+        {
+          "label": "Elizabeth Colton",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-elizabeth-colton",
+          "profileSlug": "elizabeth-colton"
+        },
+        {
+          "label": "Jackie Nichols",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-jackie-nichols",
+          "profileSlug": "jackie-nichols"
+        },
+        {
+          "label": "Laura Mitchell",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-laura-mitchell",
+          "profileSlug": "laura-mitchell"
+        },
+        {
+          "label": "Nancy Parra-Quinlan",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nancy-parra-quinlan",
+          "profileSlug": "nancy-parra-quinlan"
+        },
+        {
+          "label": "Nathan Stumpf",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nathan",
+          "profileSlug": "nathan-stumpf"
+        },
+        {
+          "label": "Kaitlin McGill",
+          "url": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill",
+          "profileSlug": "kaitlin-mcgill"
+        }
+      ],
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows"
+    },
+    {
+      "title": "Fellow Contributions",
+      "paragraphs": [
+        "Fellows share practical teaching ideas and build connections with other educators and professional development partners."
+      ],
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows"
+    },
+    {
+      "title": "The ASAP STEM Exchange",
+      "paragraphs": [
+        "On June 21, 2024, more than 300 educators and professional development partners gathered at ASU Skysong. Supported by the APS Foundation, the conference featured over 30 fellow-led breakout sessions, STEM supplies and a keynote by DaNel Hogan of Waters Systems Thinking."
+      ],
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+      "quote": {
+        "text": "It was a truly amazing experience. Lots of hands-on & resources to share. Thank you for your support to educators!",
+        "author": "Rose Bockian",
+        "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+        "isExcerpt": false
+      }
+    },
+    {
+      "title": "Fellows In Action",
+      "paragraphs": [],
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+      "editorNote": "The heading appears on the retrieved page, but the public text extraction exposes no following captions, image links or additional prose. Do not invent a gallery."
+    },
+    {
+      "title": "District Recognition",
+      "paragraphs": [
+        "A district-news item recognizes five teachers from Westar, Freedom, and Liberty elementary schools for completing the fellowship’s first year."
+      ],
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/buckeye-goodyear-school-district-honors-stem-fellows",
+      "links": [
+        {
+          "label": "Buckeye and Goodyear fellows recognition",
+          "url": "https://stemteachers.asu.edu/article-category/news/buckeye-goodyear-school-district-honors-stem-fellows"
+        },
+        {
+          "label": "Original community news article",
+          "url": "https://www.yourvalley.net/stories/buckeye-goodyear-school-district-honors-stem-fellow-teachers,449243"
+        }
+      ],
+      "recordType": "district-news"
+    }
+  ],
+  "statistics": [
+    {
+      "value": "700+",
+      "label": "Teacher fellows supported",
+      "context": "Historical count in the published fellows overview; the page does not state its reporting date. Do not label this a current lifetime total.",
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows"
+    }
+  ],
+  "fellowsHero": {
+    "imageUrl": "https://stemteachers.asu.edu/sites/default/files/2023-02/fellows-hero.jpg",
+    "imageAlt": "Celebrating Fellows",
+    "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+    "imageRole": "page-hero",
+    "altStatus": "Original source alt text"
+  },
+  "fellowsGallery": [
+    {
+      "imageUrl": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-08/DaNelHogan2_0.jpg?itok=blExmavU",
+      "imageAlt": "ASAP fellowship program",
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+      "imageRole": "program-image",
+      "altStatus": "Context-only provisional alt; source has empty alt text. Inspect downloaded image before writing a detailed visual description."
+    },
+    {
+      "imageUrl": "https://stemteachers.asu.edu/sites/default/files/styles/block_image_med/public/2024-08/ASAPSTEMExchange.png?itok=qrXSeUcu",
+      "imageAlt": "ASAP STEM Exchange",
+      "sourceUrl": "https://stemteachers.asu.edu/our-fellows",
+      "imageRole": "stem-exchange-image",
+      "altStatus": "Context-only provisional alt; source has empty alt text. Inspect downloaded image before writing a detailed visual description."
+    }
+  ],
+  "contentNotes": [
+    "This file paraphrases every substantive program and event block exposed by the retrieved public Our Fellows page. Individual article biographies and the district story are sourced separately.",
+    "All six linked individual profiles have complete original summaries in profiles.json. The district recognition remains a group news story.",
+    "No pagination link was exposed. Explicit page-query requests were unavailable; hidden or unpublished pages are outside the reviewed coverage.",
+    "The direct HTML request returned HTTP 403. The browser reader retrieved the program text and public image URLs; no Fellows In Action gallery was exposed.",
+    "The three image URLs are the original public source assets, not yet downloaded or assigned new detailed captions. The second image filename mentions DaNel Hogan; its visual contents were not inspectable in this text-only tool response.",
+    "Rose Bockian is the only direct quotation selected from this source page, remaining below the 25-word source quotation limit."
+  ]
+}

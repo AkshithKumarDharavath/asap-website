@@ -17,6 +17,25 @@ window.addEventListener('scroll', requestReadingPosition, { passive: true });
 window.addEventListener('resize', requestReadingPosition, { passive: true });
 updateReadingPosition();
 
+// Keep direct links to calendar disclosures useful, including the fellowship CTA.
+function openLinkedOpportunity() {
+  let id;
+  try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (target instanceof HTMLDetailsElement && target.classList.contains('opportunity-entry')) {
+    target.open = true;
+    requestReadingPosition();
+  }
+}
+window.addEventListener('hashchange', openLinkedOpportunity);
+document.addEventListener('click', event => {
+  const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+  if (anchor instanceof HTMLAnchorElement && anchor.origin === location.origin && anchor.pathname === location.pathname && anchor.hash === location.hash) openLinkedOpportunity();
+});
+document.addEventListener('toggle', requestReadingPosition, true);
+openLinkedOpportunity();
+
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {

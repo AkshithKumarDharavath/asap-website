@@ -10,6 +10,7 @@ assert.equal(base.protocol, 'https:', 'SITE_URL must be the deployed HTTPS addre
 assert(!base.username && !base.password && !base.search && !base.hash);
 if (!base.pathname.endsWith('/')) base.pathname += '/';
 const route = value => new URL(value, base).href;
+const textValue = value => String(value).replace(/\s+/gu, ' ').trim();
 const original = JSON.parse(await readFile(new URL('../content-bundle.json', import.meta.url), 'utf8'));
 const site = JSON.parse(await readFile(new URL('../src/data/site.json', import.meta.url), 'utf8'));
 const errors = [];
@@ -48,6 +49,36 @@ try {
   const footer = await page.locator('footer').textContent();
   for (const removed of ['Generation time does not mean every source was reverified', 'No production availability or automatic failover is represented']) assert(!footer.includes(removed));
 
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  assert.equal(await navigation.getByRole('link', { name: 'Fellowship', exact: true }).count(), 0);
+  assert.equal(await navigation.getByRole('link', { name: 'Our Fellows', exact: true }).count(), 1);
+  assert((site.awards?.length ?? 0) >= 2, 'Both program awards must be included.');
+  assert.equal(await page.locator('.award-card').count(), site.awards.length);
+  for (let index = 0; index < site.awards.length; index++) assert.equal(await page.locator('.award-card h3').nth(index).textContent(), site.awards[index].title);
+  const fellowshipLink = page.getByRole('link', { name: 'Explore the fellowship', exact: true });
+  assert.equal(await fellowshipLink.getAttribute('href'), new URL('opportunities/#fellowship', base).pathname + '#fellowship');
+  await fellowshipLink.click();
+  await page.waitForFunction(() => document.getElementById('fellowship')?.open === true);
+  assert.equal(new URL(page.url()).hash, '#fellowship');
+  assert.equal(await page.locator('.opportunities-page input[type="search"], .opportunities-page select, .opportunities-page [data-filter-root]').count(), 0);
+  for (const id of ['current', 'ongoing', 'previous']) assert.equal(await page.locator(`section#${id}`).count(), 1);
+  const publicOpportunities = original.opportunities.filter(record => record.publicationStatus !== 'draft');
+  assert.equal(await page.locator('.opportunity-entry').count(), publicOpportunities.length);
+  assert(await page.locator('.timeline-month-label').count() > 0);
+  for (const record of publicOpportunities) {
+    const id = record.slug === 'aps-foundation-asap-fellowship-2026-2027' ? 'fellowship' : `opportunity-${record.slug}`;
+    const entry = page.locator(`details#${id}`);
+    assert.equal(await entry.count(), 1, record.slug);
+    assert.equal(await entry.locator('.opportunity-title').textContent(), record.title);
+    const text = textValue(await entry.locator('.opportunity-content').textContent());
+    for (const paragraph of record.description?.length ? record.description : [record.summary]) assert(text.includes(textValue(paragraph)), `Missing full opportunity text: ${record.slug}`);
+  }
+  const accordion = page.locator('#fellowship'), summary = accordion.locator(':scope > summary');
+  await summary.focus(); await page.keyboard.press('Enter');
+  assert.equal(await accordion.evaluate(element => element.open), false);
+  await page.keyboard.press('Enter'); assert.equal(await accordion.evaluate(element => element.open), true);
+  assert(await accordion.locator('.opportunity-content').isVisible());
+
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Lesson plans', exact: true }).click();
   await page.waitForSelector('[data-filter-fields]:not([disabled])');
   const records = await page.locator('[data-search-item]').evaluateAll(items => items.map(item => ({ text: item.dataset.searchText.toLowerCase(), grades: JSON.parse(item.dataset.gradeValues || JSON.stringify([item.dataset.grade])), subjects: JSON.parse(item.dataset.subjectValues || JSON.stringify([item.dataset.subject])), href: item.querySelector('h3 a').getAttribute('href') })));
@@ -78,10 +109,35 @@ try {
   await page.waitForSelector('[data-filter-empty]:not([hidden])'); assert.equal(await visible.count(), 0);
   await page.getByRole('button', { name: 'Clear filters', exact: true }).click(); await waitCount(Math.min(records.length, pageSize));
 
+  const submitLink = page.locator('.lesson-share-panel a[href$="/lessons/submit/"]');
+  assert.equal(await submitLink.count(), 1); await submitLink.click();
+  assert(site.lessonSubmissionUrl, 'The verified lesson submission route must be configured.');
+  assert.equal(await page.locator('.submission-panel > a').first().getAttribute('href'), site.lessonSubmissionUrl);
+
+  const profiles = site.teacherProfiles ?? [];
+  assert(profiles.length >= 12, 'Original teacher profiles and newsletter profiles must be included.');
+  await page.goto(route('our-fellows/'), { waitUntil: 'load' });
+  assert.equal(await page.locator('#meet-our-fellows .fellow-card').count(), profiles.length);
+  for (const section of site.fellowsSections ?? []) assert((await page.locator('main').textContent()).includes(section.title));
+  await loadedImages(page);
+  for (const profile of profiles) {
+    await page.goto(route(`our-fellows/${profile.slug}/`), { waitUntil: 'load' });
+    assert.equal(await page.locator('h1').textContent(), profile.name);
+    const body = textValue(await page.locator('.fellow-profile-body').textContent());
+    for (const paragraph of profile.paragraphs) assert(body.includes(textValue(paragraph)), `Missing profile text for ${profile.name}`);
+    const links = await page.locator('.profile-sources a').evaluateAll(items => items.map(item => item.getAttribute('href')));
+    for (const source of profile.sourceUrls) assert(links.includes(new URL(source).href), `Missing profile source for ${profile.name}`);
+    if (profile.imageUrl) await loadedImages(page);
+  }
+  await page.goto(route('about/'), { waitUntil: 'load' });
+  assert.equal(await page.locator('.focus-area-card').count(), 11);
+  await loadedImages(page);
+  await page.goto(route('partners/'), { waitUntil: 'load' }); await loadedImages(page);
+
   const detail = new URL(records.find(item => item.text.includes('confidentiality'))?.href ?? records[0].href, base).href;
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const url of [base.href, route('lessons/'), detail, route('contact/')]) {
+    for (const url of [base.href, route('lessons/'), detail, route('opportunities/'), route('our-fellows/'), route(`our-fellows/${profiles[0].slug}/`), route('partners/'), route('about/'), route('contact/')]) {
       await page.goto(url, { waitUntil: 'load' });
       const dimensions = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth }));
       assert(dimensions.page <= dimensions.viewport + 1, `Horizontal overflow at ${width}px on ${url}: ${JSON.stringify(dimensions)}`);
@@ -107,6 +163,13 @@ try {
   const plain = await noScript.newPage(); watch(plain); await plain.goto(route('lessons/'));
   assert.equal(await plain.locator('[data-search-item]').count(), records.length);
   assert(await plain.locator('#lesson-search').isDisabled());
+  await plain.goto(route('opportunities/'));
+  const nativeEntry = plain.locator('.opportunity-entry').first();
+  assert.equal(await nativeEntry.evaluate(element => element.open), false);
+  await nativeEntry.locator(':scope > summary').click(); assert.equal(await nativeEntry.evaluate(element => element.open), true);
+  assert(await nativeEntry.locator('.opportunity-content').isVisible());
+  await nativeEntry.locator(':scope > summary').focus(); await plain.keyboard.press('Enter');
+  assert.equal(await nativeEntry.evaluate(element => element.open), false);
   await plain.goto(route('contact/')); assert.equal(await plain.locator('.team-card a[href^="mailto:"]').count(), site.contact.team.length);
   assert(await plain.locator('[name="firstName"]').isDisabled());
   const reduced = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
@@ -130,6 +193,6 @@ try {
   const chunks = []; for await (const chunk of stream) chunks.push(chunk);
   assert.equal(digest(JSON.parse(Buffer.concat(chunks).toString('utf8'))), digest(original), 'The full catalog and attribution must survive an offline roundtrip.');
   assert.deepEqual(errors, [], 'Pages must not raise uncaught JavaScript errors.');
-  console.log(`Browser checks passed: ${records.length} records, pagination, multi-value facets, impact/reflections, team/photos, 320/390/1440px reflow, keyboard, no-JS/reduced-motion, offline editor roundtrip.`);
+  console.log(`Browser checks passed: ${records.length} lessons, ${publicOpportunities.length} native opportunity accordions, ${profiles.length} full profiles, awards, focus areas, submission route, pagination/facets, photos, responsive layouts, no-JS/reduced-motion, and full editorial roundtrip.`);
   console.log('Functional checks do not establish full WCAG conformance or pedagogical review.');
 } finally { await browser.close(); }

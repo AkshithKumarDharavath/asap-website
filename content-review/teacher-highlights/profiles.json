@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-01",
+  "coverage": {
+    "individualProfiles": 6,
+    "relatedGroupStories": 1,
+    "sourceIndexes": [
+      "https://stemteachers.asu.edu/our-fellows",
+      "https://stemteachers.asu.edu/impact",
+      "https://stemteachers.asu.edu/tags/asap-teacher-highlights"
+    ],
+    "visibleIndexPagesRead": 3,
+    "paginationLinksExposed": 0,
+    "explicitPaginationRequests": [
+      {
+        "url": "https://stemteachers.asu.edu/our-fellows?page=0",
+        "result": "Unavailable to access currently"
+      },
+      {
+        "url": "https://stemteachers.asu.edu/our-fellows?page=1",
+        "result": "Unavailable to access currently"
+      },
+      {
+        "url": "https://stemteachers.asu.edu/tags/asap-teacher-highlights?page=1",
+        "result": "Unavailable to access currently"
+      }
+    ],
+    "completeness": "All six individually named teacher-highlight articles linked from the three retrieved public indexes were opened and summarized. No additional pagination link was exposed. Hidden, unpublished, or inaccessible pages are not claimed as reviewed."
+  },
+  "profiles": [
+    {
+      "slug": "elizabeth-colton",
+      "name": "Elizabeth Colton",
+      "school": "Crane Middle School",
+      "district": "Crane Elementary District",
+      "gradeBand": "7–8",
+      "subject": "STEM electives",
+      "projectTitle": "Cougars Clash Robotics",
+      "studentsRecorded": 340,
+      "summary": "Coding, robotics, and creative design came together in Elizabeth Colton’s student-led classroom tournaments.",
+      "bio": [
+        "Elizabeth Colton’s ASAP highlight describes STEM electives at Crane Middle School where students programmed Edison Robots, developed team identities, and designed upgrades before competing in classroom robotics tournaments.",
+        "Her work also included game-design prototypes and student proposals for improving the school landscape. These projects combined making tools with opportunities to present ideas to school leaders and local expertise."
+      ],
+      "projectStatus": "The source describes activities that took place.",
+      "quote": null,
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-elizabeth-colton",
+      "imageUrl": "https://stemteachers.asu.edu/sites/default/files/inline-images/CougarsClash.png",
+      "imageAlt": "Cougars Clash robotics tournament",
+      "imageRole": "project photograph",
+      "sourceHeroImageUrl": "https://stemteachers.asu.edu/sites/default/files/styles/story_hero/public/2023-09/CougarsClash.png?itok=exjjoxOW",
+      "reviewedAt": "2026-12-01",
+      "publicationStatus": "published",
+      "recordType": "public-teacher-highlight",
+      "photoNote": "Image belongs to the original teacher-highlight page. A project photo is not described as a teacher headshot."
+    },
+    {
+      "slug": "jackie-nichols",
+      "name": "Jackie Nichols",
+      "school": "Lauffer Middle School",
+      "district": "Sunnyside Unified",
+      "gradeBand": "6–8",
+      "subject": "Engineering and STEM",
+      "projectTitle": "Future City Design & The Climate Change Challenge",
+      "studentsRecorded": 200,
+      "summary": "Jackie Nichols connected engineering design with sustainability, community issues, and students’ ideas for the future.",
+      "bio": [
+        "In Jackie Nichols’ Future City project at Lauffer Middle School, small teams imagined cities a century ahead and designed infrastructure responding to climate change. Research, model-making, collaboration, and presentations helped students develop and communicate their ideas.",
+        "The published highlight describes community mentors, high school STEM mentors, guest speakers, and participation in regional design and research competitions. An end-of-year festival gave students another opportunity to share their work with the school community."
+      ],
+      "projectStatus": "The source describes activities and participation that took place.",
+      "quote": null,
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-jackie-nichols",
+      "imageUrl": "https://stemteachers.asu.edu/sites/default/files/inline-images/Image3.jpg",
+      "imageAlt": "A student building a model future city",
+      "imageRole": "project photograph",
+      "sourceHeroImageUrl": "https://stemteachers.asu.edu/sites/default/files/styles/story_hero/public/2023-08/Image4_0.jpg?itok=33yHaU8h",
+      "relatedLinks": [
+        {
+          "title": "Project interview",
+          "url": "https://youtu.be/o7oY2x0N6PU"
+        }
+      ],
+      "reviewedAt": "2026-12-01",
+      "publicationStatus": "published",
+      "recordType": "public-teacher-highlight",
+      "photoNote": "Image belongs to the original teacher-highlight page. A project photo is not described as a teacher headshot."
+    },
+    {
+      "slug": "laura-mitchell",
+      "name": "Laura Mitchell",
+      "school": "Hopi Elementary",
+      "district": "Scottsdale Unified District",
+      "gradeBand": "5",
+      "subject": "Science",
+      "projectTitle": "Family STEM Night",
+      "studentsRecorded": 150,
+      "summary": "Laura Mitchell helped turn a long-held idea for a Family STEM Night into a school-community event.",
+      "bio": [
+        "Laura Mitchell’s ASAP project brought a fifth-grade Family STEM Night to Hopi Elementary. Students shared projects alongside hands-on making stations, mathematical games, science demonstrations, and a visiting high school robotics team.",
+        "The event drew students, family members, staff, and volunteers into shared STEM activities. The highlight also describes hands-on classroom resources for forces and motion and a Pi Day celebration extending the learning beyond that evening."
+      ],
+      "projectStatus": "The source reports a completed event and related classroom activities.",
+      "quote": {
+        "text": "an amazingly successful evening and we hope to continue it in the future…",
+        "author": "Laura Mitchell",
+        "isExcerpt": true,
+        "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-laura-mitchell"
+      },
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-laura-mitchell",
+      "imageUrl": "https://stemteachers.asu.edu/sites/default/files/styles/story_hero/public/2023-07/STEMNightGraphic.png?itok=f0W9BjfN",
+      "imageAlt": "Graphic from Laura Mitchell’s Family STEM Night highlight",
+      "imageRole": "article illustration",
+      "reviewedAt": "2026-12-01",
+      "publicationStatus": "published",
+      "recordType": "public-teacher-highlight",
+      "photoNote": "Image belongs to the original teacher-highlight page. A project photo is not described as a teacher headshot."
+    },
+    {
+      "slug": "nancy-parra-quinlan",
+      "name": "Nancy Parra-Quinlan",
+      "school": "Kino Junior High School",
+      "district": "Mesa Unified School District",
+      "gradeBand": "Middle school",
+      "subject": "STEM/CTE",
+      "projectTitle": "SIMI — The STEM Institute for Manufacturing and Innovation",
+      "studentsRecorded": 180,
+      "summary": "Nancy Parra-Quinlan uses aerospace experiences to help students explore flight, space, and future careers.",
+      "bio": [
+        "Nancy Parra-Quinlan’s highlight describes aerospace learning at Kino Junior High School through flight simulation, wind tunnels, model rockets, and conversations with people working in aviation and space-related fields.",
+        "Her SIMI project connects scientific ideas with career exploration. The profile also describes an Aerospace Academy camp and aims to help students recognize attainable pathways across technical training, college, and aerospace careers."
+      ],
+      "projectStatus": "The source combines existing activities with project goals and anticipated outcomes.",
+      "quote": {
+        "text": "My goal with ASAP is to expose students to new STEM careers and pathways.",
+        "author": "Nancy Parra-Quinlan",
+        "isExcerpt": true,
+        "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nancy-parra-quinlan"
+      },
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nancy-parra-quinlan",
+      "imageUrl": "https://stemteachers.asu.edu/sites/default/files/inline-images/Picture1_0.jpg",
+      "imageAlt": "Teacher holding a model airplane in an open field",
+      "imageRole": "photograph in the teacher’s published gallery",
+      "sourceHeroImageUrl": "https://stemteachers.asu.edu/sites/default/files/styles/story_hero/public/2023-07/Rocket_0.jpg?itok=d_FFjmgw",
+      "reviewedAt": "2026-12-01",
+      "publicationStatus": "published",
+      "recordType": "public-teacher-highlight",
+      "photoNote": "Image belongs to the original teacher-highlight page. A project photo is not described as a teacher headshot."
+    },
+    {
+      "slug": "nathan-stumpf",
+      "name": "Nathan Stumpf",
+      "school": "Pinnacle High School",
+      "district": "Paradise Valley Unified School District",
+      "gradeBand": "High school",
+      "subject": "Biology",
+      "projectTitle": "Exploring the CRISPR-Cas defense system",
+      "studentsRecorded": 153,
+      "summary": "Nathan Stumpf’s project connects biology lessons with the techniques and questions of microbiology research.",
+      "bio": [
+        "Biology educator Nathan Stumpf describes his ASAP project at Pinnacle High School as a way to expand engaging, hands-on laboratory work. His published plan introduces the CRISPR-Cas defense system through an extended investigation of bacteria and bacteriophages.",
+        "The proposed laboratory sequence uses controlled experiments, sterile technique, and evidence-based reasoning. Its goal is to help students connect classroom science with the practices of research laboratories and possible STEM pathways."
+      ],
+      "projectStatus": "The source describes planned activities and anticipated results; these are not presented here as verified completed outcomes.",
+      "quote": {
+        "text": "I want students to like science and be engaged in inquiry learning.",
+        "author": "Nathan Stumpf",
+        "isExcerpt": true,
+        "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nathan"
+      },
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-nathan",
+      "imageUrl": "https://stemteachers.asu.edu/sites/default/files/inline-images/Picture1.jpg",
+      "imageAlt": "Students taking part in a science experiment",
+      "imageRole": "project photograph",
+      "sourceHeroImageUrl": "https://stemteachers.asu.edu/sites/default/files/styles/story_hero/public/2023-07/Bacteria_0.jpg?itok=PrIkA5E3",
+      "reviewedAt": "2026-12-01",
+      "publicationStatus": "published",
+      "recordType": "public-teacher-highlight",
+      "photoNote": "Image belongs to the original teacher-highlight page. A project photo is not described as a teacher headshot."
+    },
+    {
+      "slug": "kaitlin-mcgill",
+      "name": "Kaitlin McGill",
+      "school": "Crane Middle School",
+      "district": "Crane Elementary School District",
+      "gradeBand": "Middle school",
+      "subject": "Science",
+      "projectTitle": "Extraterrestrial Agricultural",
+      "studentsRecorded": 120,
+      "summary": "Kaitlin McGill brings agriculture, water conservation, and space exploration into a connected learning experience.",
+      "bio": [
+        "Kaitlin McGill’s ASAP highlight describes an agriculture-science classroom at Crane Middle School where students explore hydroponics, local farming, and water conservation. Her project connects those experiences with questions about growing food on Mars.",
+        "The published plan combines research about Earth and Mars with observation, modeling, gardening, and robotics. Collaboration with Lowell Observatory’s ORBITS program was intended to connect students with astronomers and subject-matter expertise."
+      ],
+      "projectStatus": "The source combines existing classroom agriculture work with planned space-themed activities.",
+      "quote": null,
+      "existingHomepageQuoteSource": "The previously selected 23-word Kaitlin excerpt may remain on the homepage; do not expand the same-page quote total.",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/asap-teacher-highlight-kaitlin-mcgill",
+      "imageUrl": "https://stemteachers.asu.edu/sites/default/files/inline-images/KM_Picture2.jpg",
+      "imageAlt": "Lettuce growing in a classroom agriculture project",
+      "imageRole": "project photograph",
+      "sourceHeroImageUrl": "https://stemteachers.asu.edu/sites/default/files/styles/story_hero/public/2023-07/px870229-image-kwvxdb9m.jpg?itok=4PlLHpB_",
+      "reviewedAt": "2026-12-01",
+      "publicationStatus": "published",
+      "recordType": "public-teacher-highlight",
+      "photoNote": "Image belongs to the original teacher-highlight page. A project photo is not described as a teacher headshot."
+    }
+  ],
+  "relatedStories": [
+    {
+      "slug": "buckeye-goodyear-stem-fellows",
+      "title": "Buckeye, Goodyear School District Honors STEM Fellows",
+      "summary": "A district-news item recognizes five teachers from Westar, Freedom, and Liberty elementary schools for completing the fellowship’s first year.",
+      "sourceUrl": "https://stemteachers.asu.edu/article-category/news/buckeye-goodyear-school-district-honors-stem-fellows",
+      "externalArticleUrl": "https://www.yourvalley.net/stories/buckeye-goodyear-school-district-honors-stem-fellow-teachers,449243",
+      "recordType": "district-news",
+      "individualBioCreated": false,
+      "reason": "This is a group recognition article, not an individual teacher biography.",
+      "reviewedAt": "2026-12-01"
+    }
+  ],
+  "notes": [
+    "School, grade, subject, and student counts are historical information recorded in the original published profile, not a new verification of current employment or enrollment.",
+    "Biographies are original concise summaries; quotes are optional short attributed excerpts and are not invented.",
+    "Students recorded per project are not added into an overall ASAP impact total.",
+    "No private Drive or contact information was used."
+  ]
+}

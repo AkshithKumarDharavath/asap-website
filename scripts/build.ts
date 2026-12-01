@@ -79,7 +79,11 @@ async function buildSiteUnlocked(options: BuildOptions = {}) {
       formatVersion: 1, generatedAt: now.toISOString(), basePath, contentReviewedAt,
       publicOpportunityCount: publicOpportunities.length, publishedLessonCount: publicLessons.length,
       mode: 'independent-preview',
-      externalDependencies: [...new Set([site.newsletterUrl, site.fellowship.sourceUrl, ...site.partners.map(record => record.url), ...publicOpportunities.map(record => record.sourceUrl), ...publicLessons.map(record => record.sourceUrl)])],
+      externalDependencies: [...new Set([site.newsletterUrl, site.fellowship.sourceUrl,
+        ...(site.lessonSubmissionUrl ? [site.lessonSubmissionUrl] : []),
+        ...(site.teacherProfiles ?? []).flatMap(record => record.sourceUrls),
+        ...(site.awards ?? []).map(record => record.sourceUrl),
+        ...site.partners.map(record => record.url), ...publicOpportunities.map(record => record.sourceUrl), ...publicLessons.map(record => record.sourceUrl)])],
     };
     await fs.writeFile(path.join(staging, 'release.json'), JSON.stringify(release, null, 2) + '\n');
     try {
