@@ -23,6 +23,22 @@ const lesson = (changes: Record<string, unknown> = {}) => ({
   sample: true, reviewedAt: '2026-12-01', ...changes,
 });
 
+test('lesson chronology uses source dates newest first, keeps unknown dates last, and preserves the original bundle order', () => {
+  const records = validateLessons([
+    lesson({ slug: 'old-record', title: 'A lesson', sourceDate: '2023-04-15T16:00:00-07:00', sourceDateKind: 'cms-created' }),
+    lesson({ slug: 'undated-record', title: 'B lesson' }),
+    lesson({ slug: 'new-record', title: 'Z lesson', sourceDate: '2026-10-15T21:09:00.000Z', sourceDateKind: 'resource-created' }),
+    lesson({ slug: 'private-draft', publicationStatus: 'draft', sourceDate: '2027-01-01', sourceDateKind: 'published' }),
+  ]);
+  const sourceOrder = records.map(record => record.slug);
+  assert.deepEqual(getPublicLessons(records).map(record => record.slug), ['new-record', 'old-record', 'undated-record']);
+  assert.deepEqual(records.map(record => record.slug), sourceOrder);
+  for (const value of ['2026-02-30', '2026-12-01T25:00:00Z', '2026-12-01T12:00:00', '2026-12-01T12:00:00+14:30']) {
+    assert.throws(() => validateLessons([lesson({ sourceDate: value, sourceDateKind: 'cms-created' })]), /sourceDate/);
+  }
+  assert.throws(() => validateLessons([lesson({ sourceDate: '2026-12-01' })]), /supplied together/);
+});
+
 test('a Phoenix deadline closes at the exact instant, independently of host timezone', () => {
   const records = validateOpportunities([opportunity()]);
   const before = new Date('2027-01-15T23:59:59.999Z');

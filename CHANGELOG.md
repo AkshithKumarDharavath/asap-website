@@ -1,5 +1,12 @@
 # Changelog
 
+## Chronology and navigation update — December 1, 2026
+
+- Ordered lessons newest first using verified source creation timestamps, preserving date provenance and the complete editable bundle.
+- Placed Our Fellows between Opportunities and Lesson plans; removed the homepage profile preview.
+- Corrected the browser assertion to check the 11 focus areas on Partners, alongside its 35 original provider/program cards.
+- Added free-hosting, ASU domain, and mobile/computer sharing instructions.
+
 ## Upcoming review release — Expanded pages and opportunity calendar
 
 - Combined 23 opportunity/resource notices into a month-grouped calendar with native expandable details and no opportunity search. Source review classifies one upcoming February 12, 2027 event, 19 archived notices, and three ongoing resources. Five historical notices retain an unknown year rather than inventing one.

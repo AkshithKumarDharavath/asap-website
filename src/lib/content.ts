@@ -43,6 +43,8 @@ export interface Lesson {
   gradeLevels?: string[];
   subjects?: string[];
   catalogSnapshotDate?: string;
+  sourceDate?: string;
+  sourceDateKind?: 'cms-created' | 'published' | 'resource-created';
 }
 
 type RecordValue = Record<string, unknown>;
@@ -96,6 +98,18 @@ function calendarDate(value: string, label: string): string {
 
 function reviewedAt(record: RecordValue): string {
   return calendarDate(text(record, 'reviewedAt', 10), 'reviewedAt');
+}
+
+function sourceDate(record: RecordValue): string {
+  const value = text(record, 'sourceDate', 40);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return calendarDate(value, 'sourceDate');
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+  if (!match || !Number.isFinite(Date.parse(value))) throw new Error('sourceDate must be a calendar date or ISO timestamp with an explicit offset.');
+  calendarDate(match[1], 'sourceDate');
+  const hours = match[5] === 'Z' ? 0 : Number(match[5].slice(1, 3));
+  const minutes = match[5] === 'Z' ? 0 : Number(match[5].slice(4, 6));
+  if (Number(match[2]) > 23 || Number(match[3]) > 59 || Number(match[4] ?? 0) > 59 || hours > 14 || minutes > 59 || (hours === 14 && minutes !== 0)) throw new Error('sourceDate must contain a valid clock time and offset.');
+  return value;
 }
 
 function labels(record: RecordValue, key: string): string[] {
@@ -223,6 +237,7 @@ export function validateOpportunities(value: unknown): Opportunity[] {
 
 export function validateLessons(value: unknown): Lesson[] {
   return validateList<Lesson>(value, 'lessons', (record) => {
+    if ((record.sourceDate === undefined) !== (record.sourceDateKind === undefined)) throw new Error('sourceDate and sourceDateKind must be supplied together.');
     if (record.durationMinutes !== null && (typeof record.durationMinutes !== 'number' || !Number.isInteger(record.durationMinutes) ||
       record.durationMinutes < 1 || record.durationMinutes > 1440)) {
       throw new Error('durationMinutes must be null when unknown, or a whole number from 1 to 1440.');
@@ -245,6 +260,7 @@ export function validateLessons(value: unknown): Lesson[] {
       ...(record.gradeLevels === undefined ? {} : { gradeLevels: labels(record, 'gradeLevels') }),
       ...(record.subjects === undefined ? {} : { subjects: labels(record, 'subjects') }),
       ...(record.catalogSnapshotDate === undefined ? {} : { catalogSnapshotDate: calendarDate(text(record, 'catalogSnapshotDate', 10), 'catalogSnapshotDate') }),
+      ...(record.sourceDate === undefined ? {} : { sourceDate: sourceDate(record), sourceDateKind: choice(record, 'sourceDateKind', ['cms-created', 'published', 'resource-created'] as const) }),
     };
   });
 }
@@ -280,5 +296,6 @@ export function getUndatedOpportunities(records: readonly Opportunity[], now: Da
 
 export function getPublicLessons(records: readonly Lesson[]): Lesson[] {
   return records.filter((record) => record.publicationStatus === 'published')
-    .sort((a, b) => a.title.localeCompare(b.title));
+    .sort((a, b) => (b.sourceDate ? Date.parse(b.sourceDate) : -Infinity) -
+      (a.sourceDate ? Date.parse(a.sourceDate) : -Infinity) || a.title.localeCompare(b.title));
 }

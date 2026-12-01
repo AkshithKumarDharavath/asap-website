@@ -61,6 +61,8 @@ const lessonFields=[
  {key:'gradeLevels',label:'Grade labels — optional, one per line',list:true,optional:true,area:true,full:true,help:'Retain separate catalog labels on separate lines. Up to 30 labels, 80 characters each.'},
  {key:'subjects',label:'Subject labels — optional, one per line',list:true,optional:true,area:true,full:true,help:'Use one complete catalog label per line; commas within a label are preserved.'},
  {key:'catalogSnapshotDate',label:'Catalog snapshot date — preserved from import',type:'date',optional:true,readOnly:true,help:'The maintainer updates this provenance only when importing a new catalog snapshot.'},
+ {key:'sourceDate',label:'Recorded lesson date — preserved from source',max:40,optional:true,readOnly:true,full:true,help:'Original lesson-record or teaching-file date; never replace this with an import or review date.'},
+ {key:'sourceDateKind',label:'Recorded date type — preserved from source',max:30,optional:true,readOnly:true,full:true},
 ];
 function descriptors(type=kind){return [...common.map(field=>field.key==='title'?{...field,max:type==='lessons'?240:120}:field),...(type==='opportunities'?opportunityFields:lessonFields)];}
 function error(message){$('#error').textContent=message;}
@@ -82,6 +84,20 @@ function validateRecord(value,type){
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.slug))throw Error('The page slug must use lowercase letters, numbers, and single hyphens.');
  record.sourceUrl=safeUrl(record.sourceUrl);if(record.sourcePageUrl)record.sourcePageUrl=safeUrl(record.sourcePageUrl);validateDate(record.reviewedAt,'Review date');if(record.catalogSnapshotDate)validateDate(record.catalogSnapshotDate,'Catalog snapshot date');
  if(typeof value.sample!=='boolean')throw Error('The example-content flag must be true or false.');record.sample=value.sample;
+ if(type==='lessons'){
+  if((record.sourceDate===undefined)!==(record.sourceDateKind===undefined))throw Error('Recorded lesson date and its type must be supplied together.');
+  if(record.sourceDate){
+   if(!['cms-created','published','resource-created'].includes(record.sourceDateKind))throw Error('Choose a valid recorded lesson date type.');
+   const value=record.sourceDate;
+   if(/^\d{4}-\d{2}-\d{2}$/.test(value))validateDate(value,'Recorded lesson date');
+   else{
+    const m=/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+    if(!m||!Number.isFinite(Date.parse(value)))throw Error('Recorded lesson date needs a calendar date or timestamp with offset.');
+    validateDate(m[1],'Recorded lesson date');const h=m[5]==='Z'?0:Number(m[5].slice(1,3)),n=m[5]==='Z'?0:Number(m[5].slice(4,6));
+    if(Number(m[2])>23||Number(m[3])>59||Number(m[4]||0)>59||h>14||n>59||(h===14&&n!==0))throw Error('Check the recorded lesson time and offset.');
+   }
+  }
+ }
  if(type==='opportunities'){
   if(record.startDate)validateDate(record.startDate,'Start date');if(record.endDate)validateDate(record.endDate,'End date');if(record.startDate&&record.endDate&&record.endDate<record.startDate)throw Error('The end date cannot precede the start date.');
   try{new Intl.DateTimeFormat('en-US',{timeZone:record.timezone});}catch{throw Error('Use a recognized named timezone such as America/Phoenix.');}

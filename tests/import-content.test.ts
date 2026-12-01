@@ -142,7 +142,7 @@ test('offline edit preserves structured catalog labels, long titles, and an exis
   const html = await fs.readFile(new URL('../tools/content-studio/index.html', import.meta.url), 'utf8');
   const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
   assert(script);
-  const record = { ...lesson, title: 'A'.repeat(131), gradeLevels: ['6', '7'], subjects: ['Science', 'Engineering, design and technology'], catalogSnapshotDate: '2026-11-24' };
+  const record = { ...lesson, title: 'A'.repeat(131), gradeLevels: ['6', '7'], subjects: ['Science', 'Engineering, design and technology'], catalogSnapshotDate: '2026-11-24', sourceDate: '2024-06-30T19:25:38.000Z', sourceDateKind: 'cms-created' };
   const controls = new Map<string, { value: string; checked?: boolean }>();
   const context = vm.createContext({ URL, Intl, Date, Set, Error, document: { querySelector: (selector: string) => controls.get(selector) } });
   vm.runInContext(script.slice(0, script.indexOf("$('#bundle-file').addEventListener")), context);

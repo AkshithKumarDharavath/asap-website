@@ -52,6 +52,8 @@ try {
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   assert.equal(await navigation.getByRole('link', { name: 'Fellowship', exact: true }).count(), 0);
   assert.equal(await navigation.getByRole('link', { name: 'Our Fellows', exact: true }).count(), 1);
+  assert.deepEqual(await navigation.locator('a').allTextContents(), ['Home', 'Opportunities', 'Our Fellows', 'Lesson plans', 'Partners', 'About', 'Contact']);
+  assert.equal(await page.locator('main .fellows-preview, main .fellow-card').count(), 0, 'Fellow profiles belong on Our Fellows, not the homepage.');
   assert((site.awards?.length ?? 0) >= 2, 'Both program awards must be included.');
   assert.equal(await page.locator('.award-card').count(), site.awards.length);
   for (let index = 0; index < site.awards.length; index++) assert.equal(await page.locator('.award-card h3').nth(index).textContent(), site.awards[index].title);
@@ -81,9 +83,27 @@ try {
 
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Lesson plans', exact: true }).click();
   await page.waitForSelector('[data-filter-fields]:not([disabled])');
-  const records = await page.locator('[data-search-item]').evaluateAll(items => items.map(item => ({ text: item.dataset.searchText.toLowerCase(), grades: JSON.parse(item.dataset.gradeValues || JSON.stringify([item.dataset.grade])), subjects: JSON.parse(item.dataset.subjectValues || JSON.stringify([item.dataset.subject])), href: item.querySelector('h3 a').getAttribute('href') })));
+  const records = await page.locator('[data-search-item]').evaluateAll(items => items.map(item => ({ text: item.dataset.searchText.toLowerCase(), title: item.querySelector('h3 a').textContent, date: item.dataset.sourceDate || '', grades: JSON.parse(item.dataset.gradeValues || JSON.stringify([item.dataset.grade])), subjects: JSON.parse(item.dataset.subjectValues || JSON.stringify([item.dataset.subject])), href: item.querySelector('h3 a').getAttribute('href') })));
   assert.equal(records.length, original.lessons.filter(item => item.publicationStatus === 'published').length);
   assert(records.length > 0, 'The deployed catalog must contain published resources.');
+  const sources = new Map(original.lessons.filter(item => item.publicationStatus === 'published').map(item => [item.slug, item]));
+  let previousDate = Infinity, unknownDatesStarted = false;
+  for (let index = 0; index < records.length; index++) {
+    const record = records[index], slug = new URL(record.href, base).pathname.split('/').filter(Boolean).at(-1);
+    assert.equal(record.date, sources.get(slug)?.sourceDate ?? '', `Source date changed for ${slug}`);
+    const timestamp = record.date ? Date.parse(record.date) : -Infinity;
+    if (record.date) { assert(!unknownDatesStarted, 'Undated lessons must appear after dated lessons.'); assert(Number.isFinite(timestamp)); }
+    else unknownDatesStarted = true;
+    assert(timestamp <= previousDate, `Lesson dates must run newest first: ${record.title}`);
+    if (index && timestamp === previousDate) assert(records[index - 1].title.localeCompare(record.title) <= 0, 'Lessons sharing a source date use the title fallback.');
+    previousDate = timestamp;
+  }
+  assert(records[0].date, 'The first catalog item must show its newest recorded source date.');
+  const firstSource = sources.get(new URL(records[0].href, base).pathname.split('/').filter(Boolean).at(-1));
+  const sourceLabels = { 'cms-created': 'Added to ASAP', published: 'Published', 'resource-created': 'Teaching file created' };
+  const firstCard = page.locator('[data-search-item]').first();
+  assert.equal(await firstCard.locator('.lesson-date time').getAttribute('datetime'), firstSource.sourceDate);
+  assert((await firstCard.locator('.lesson-date').textContent()).includes(sourceLabels[firstSource.sourceDateKind] || 'Recorded lesson date'));
   const pageSize = Number(await page.locator('[data-filter-root]').getAttribute('data-page-size')) || 24;
   const visible = page.locator('[data-search-item]:not([hidden])');
   const waitCount = n => page.waitForFunction(n => document.querySelectorAll('[data-search-item]:not([hidden])').length === n, n);
@@ -130,9 +150,11 @@ try {
     if (profile.imageUrl) await loadedImages(page);
   }
   await page.goto(route('about/'), { waitUntil: 'load' });
-  assert.equal(await page.locator('.focus-area-card').count(), 11);
   await loadedImages(page);
-  await page.goto(route('partners/'), { waitUntil: 'load' }); await loadedImages(page);
+  await page.goto(route('partners/'), { waitUntil: 'load' });
+  assert.equal(await page.locator('.focus-area-card').count(), 11);
+  assert.equal(await page.locator('.partner-card').count(), 35);
+  await loadedImages(page);
 
   const detail = new URL(records.find(item => item.text.includes('confidentiality'))?.href ?? records[0].href, base).href;
   for (const width of [320, 390, 1440]) {

@@ -89,3 +89,11 @@ jobs:
       # GitHub's Ubuntu runner includes stable Chrome and its system dependencies.
       - name: Check browser interaction and responsive layouts
         run: node scripts/check-browser.mjs
+      - name: Capture visual comparison with the original public website
+        run: node scripts/capture-visuals.mjs
+      - name: Retain visual review images
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          name: visual-review
+          path: verification-screenshots
+          retention-days: 1

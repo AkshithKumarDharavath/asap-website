@@ -1,0 +1,34 @@
+import { mkdir } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const base = new URL(process.env.SITE_URL);
+if (base.protocol !== 'https:' || base.username || base.password) throw new Error('Use the checked HTTPS deployment address.');
+if (!base.pathname.endsWith('/')) base.pathname += '/';
+await mkdir('verification-screenshots', { recursive: true });
+const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const cases = [
+    ['reference-home', 'https://stemteachers.asu.edu/'],
+    ['reference-lessons', 'https://stemteachers.asu.edu/stem-lesson-plans'],
+    ['site-home', base.href],
+    ['site-lessons', new URL('lessons/', base).href],
+    ['site-fellows', new URL('our-fellows/', base).href],
+    ['site-partners', new URL('partners/', base).href],
+  ];
+  for (const [name, url] of cases) {
+    try {
+      const response = await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+      if (!response?.ok()) throw new Error(`HTTP ${response?.status()}`);
+      await page.screenshot({ path: `verification-screenshots/${name}.png`, animations: 'disabled', timeout: 15000 });
+      console.log(`Captured visual review: ${name}`);
+    } catch (error) {
+      if (!name.startsWith('reference-')) throw error;
+      console.log(`Original source visual unavailable: ${name}: ${error.message.split('\n')[0]}`);
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base.href, { waitUntil: 'load' });
+  await page.screenshot({ path: 'verification-screenshots/site-home-mobile.png', animations: 'disabled' });
+} finally { await browser.close(); }
