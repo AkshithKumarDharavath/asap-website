@@ -6,6 +6,7 @@ const pages = [
   'https://stemteachers.asu.edu/',
   'https://stemteachers.asu.edu/pd-partners',
   'https://stemteachers.asu.edu/our-fellows',
+  'https://stemteachers.asu.edu/about-asap',
   'https://docs.google.com/forms/d/1_YOxuj5TSRA9Akro1NvTGV29OVTXujZ_qRctMJJq40Q/viewform',
 ];
 const decode = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#039;', "'");
