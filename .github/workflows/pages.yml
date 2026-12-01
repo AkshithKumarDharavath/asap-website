@@ -73,6 +73,7 @@ jobs:
       contents: read
     env:
       SITE_URL: ${{ needs.deploy.outputs.site_url }}
+      PLAYWRIGHT_CHANNEL: chrome
     steps:
       - name: Check out verification scripts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -86,7 +87,6 @@ jobs:
       # These packages are for runner-only browser checks, not website builds.
       - name: Install pinned browser verification tools
         run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.65.1
-      - name: Install test browser
-        run: npx playwright install --with-deps chromium
+      # GitHub's Ubuntu runner includes stable Chrome and its system dependencies.
       - name: Check browser interaction and responsive layouts
         run: node scripts/check-browser.mjs

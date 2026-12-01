@@ -10,7 +10,8 @@ assert(!base.username && !base.password && !base.search && !base.hash);
 if (!base.pathname.endsWith('/')) base.pathname += '/';
 const route = value => new URL(value, base).href;
 const errors = [];
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+console.log('Browser version:', browser.version());
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
